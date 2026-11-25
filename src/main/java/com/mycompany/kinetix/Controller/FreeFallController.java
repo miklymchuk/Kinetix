@@ -1,5 +1,6 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.Controller;
 
+import com.mycompany.kinetix.Model.MechanicsUtility;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -108,7 +109,7 @@ public class FreeFallController implements Initializable {
     
     @FXML
     private void returnButtonPressed(ActionEvent event) {
-        switchScene("LinearMotionSelection.fxml");
+        switchScene("linearMotionSelection.fxml");
     }
     
     /**
@@ -117,7 +118,7 @@ public class FreeFallController implements Initializable {
      */
     private void switchScene(String fxml) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mycompany/kinetix/View/" + fxml));
             Stage stage = (Stage) exitBtn.getScene().getWindow();
             stage.setScene(new Scene(loader.load()));
             stage.show();
