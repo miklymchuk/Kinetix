@@ -72,3 +72,13 @@
     -fx-scale-y: 0.98;
     -fx-background-color: #dfe3ff;
 }
+
+/*------------------------ Select Page (unit selection) -----------------------------------*/
+
+.select-title {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 60px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -kx-ink;
+    -fx-padding: 30 0 0 0;
+}
