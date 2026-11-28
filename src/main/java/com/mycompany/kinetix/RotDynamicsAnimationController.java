@@ -93,7 +93,10 @@ public class RotDynamicsAnimationController implements Initializable {
         updateReadouts();
     }
 
-    /** Resizes the wheel and keeps the rope hugging it at every size. */
+    /** 
+     * Resizes the wheel and keeps the rope hugging it at every size.
+     * @param radiusMeters the radius of the wheel + the rope, in meters
+     */
     private void applyRadius(double radiusMeters) {
         double scale = radiusMeters / BASE_RADIUS_M;
 
@@ -110,33 +113,36 @@ public class RotDynamicsAnimationController implements Initializable {
         ropeArc.setRadiusX(ropeR);
         ropeArc.setRadiusY(ropeR);
 
-        // Left side is always vertical and tangent to the wheel
-        ropeRight.setStartX(centerX - ropeR);
-        ropeRight.setEndX(centerX - ropeR);
+        // Right side is fixed: always vertical and tangent to the wheel
+        ropeRight.setStartX(centerX + ropeR);
+        ropeRight.setEndX(centerX + ropeR);
         ropeRight.setStartY(centerY + ROPE_LENGTH_PX);
         ropeRight.setEndY(centerY);
 
-        // Right side depends on the pull angle
+        // Left side is the controlled rope and depends on the pull angle
         applyAngle(angleSlider.getValue());
     }
 
     /**
-     * Tilts the pulled (right) rope. θ is the angle between the pull and the
+     * Tilts the pulled (left) rope. θ is the angle between the pull and the
      * wheel's radius: 90° = straight down (tangent), 0° = straight outward.
      */
     private void applyAngle(double angleDeg) {
         double theta = Math.toRadians(angleDeg);
 
-        // The rope leaves the wheel at the right end of the arc
-        double contactX = centerX + ropeR;
+        // The rope leaves the wheel at the left end of the arc
+        double contactX = centerX - ropeR;
         double contactY = centerY;
 
         ropeLeft.setEndX(contactX);
         ropeLeft.setEndY(contactY);
-        ropeLeft.setStartX(contactX + ROPE_LENGTH_PX * Math.cos(theta));
+        ropeLeft.setStartX(contactX - ROPE_LENGTH_PX * Math.cos(theta));
         ropeLeft.setStartY(contactY + ROPE_LENGTH_PX * Math.sin(theta));
     }
 
+    /**
+     * 
+     */
     private void updateReadouts() {
         double r = radiusSlider.getValue();
         double force = forceSlider.getValue();
