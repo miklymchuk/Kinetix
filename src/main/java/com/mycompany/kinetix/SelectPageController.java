@@ -37,12 +37,12 @@ public class SelectPageController {
 
     @FXML
     void projectileMotionButtonPressed(ActionEvent event) {
-
+        switchScene("TwoDKinematics.fxml");
     }
 
     @FXML
     void rotDynamicsButtonPressed(ActionEvent event) {
-
+         switchScene("RotDynamicsAnimation.fxml");
     }
     
     @FXML
