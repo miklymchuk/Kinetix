@@ -10,10 +10,15 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.RadialGradient?>
+<?import javafx.scene.paint.Stop?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.FreeFallController">
+<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" styleClass="free-fall" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.FreeFallController">
    <right>
       <VBox fx:id="fieldsBox" alignment="CENTER" prefHeight="200.0" prefWidth="400.0" spacing="25.0" BorderPane.alignment="CENTER">
          <children>
@@ -97,7 +102,42 @@
    <center>
       <Pane fx:id="simulationPane" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Circle fx:id="freeFallObject" centerX="760.0" centerY="630.0" radius="50.0" stroke="BLACK" strokeType="INSIDE" />
+            <Circle fx:id="freeFallObject" centerX="760.0" centerY="630.0" radius="50.0" stroke="BLACK" strokeType="INSIDE">
+               <fill>
+                  <RadialGradient centerX="0.30662983425414364" centerY="0.2725118483412322" radius="0.5">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.24214181303977966" green="0.2869913578033447" blue="0.32894736528396606" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </RadialGradient>
+               </fill></Circle>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="660.0" layoutX="210.0" layoutY="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="2.0" width="290.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" height="650.0" layoutX="220.0" layoutY="30.0" stroke="BLACK" strokeType="INSIDE" width="270.0">
+               <fill>
+                  <LinearGradient endX="0.2369668246445498" endY="0.5165876777251185">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="1.0" green="1.0" blue="1.0" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.47685185074806213" green="0.7733024954795837" blue="1.0" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </fill>
+            </Rectangle>
          </children>
       </Pane>
    </center>

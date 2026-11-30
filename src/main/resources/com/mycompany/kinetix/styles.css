@@ -72,3 +72,7 @@
     -fx-scale-y: 0.98;
     -fx-background-color: #dfe3ff;
 }
+
+.free-fall {
+    -fx-background-color: rgb(200, 230, 255);
+}

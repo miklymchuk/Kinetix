@@ -299,6 +299,7 @@ public class LinearMomentumController implements Initializable {
         postCollision = false;
         
         massTwoGroup.translateXProperty().addListener(cl -> {
+            System.out.println(massTwoGroup.getTranslateX());
             if ((massOneCircle.getLayoutX() + massOneGroup.getTranslateX() + 100 > massTwoCircle.getLayoutX() + massTwoGroup.getTranslateX()) && postCollision == false) {
                 preCollisionTransition.stop();
                 double oldVelocityOne = velocityOne;
