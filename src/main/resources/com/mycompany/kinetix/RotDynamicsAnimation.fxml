@@ -151,8 +151,14 @@
                   <Font size="24.0" />
                </font>
             </Label>
-            <Label fx:id="calculatedTorqueLabel" alignment="CENTER" prefHeight="18.0" prefWidth="57.0" GridPane.columnIndex="1" />
-            <Label fx:id="momentOfInertiaLabel" alignment="CENTER" prefHeight="18.0" prefWidth="57.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label fx:id="calculatedTorqueLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="57.0" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+               <font>
+                  <Font size="24.0" />
+               </font></Label>
+            <Label fx:id="momentOfInertiaLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="57.0" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+               <font>
+                  <Font size="24.0" />
+               </font></Label>
          </children>
       </GridPane>
    </children>

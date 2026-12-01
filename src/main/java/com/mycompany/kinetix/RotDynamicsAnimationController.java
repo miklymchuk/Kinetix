@@ -7,6 +7,7 @@ package com.mycompany.kinetix;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.animation.AnimationTimer;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -15,9 +16,13 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Line;
+import javafx.scene.shape.Shape;
+import javafx.scene.shape.StrokeLineCap;
 import javafx.stage.Stage;
 
 /**
@@ -37,26 +42,29 @@ public class RotDynamicsAnimationController implements Initializable {
     @FXML private Slider angleSlider;
     @FXML private Label momentOfInertiaLabel;
 
-    // Rope pieces
+    // Base rope pieces (solid)
     @FXML private Arc ropeArc;
     @FXML private Line ropeLeft;
     @FXML private Line ropeRight;
 
-    // The wheel as drawn in the FXML corresponds to this radius in meters.
-    private static final double BASE_RADIUS_M = 0.5;
-    private static final double DISK_MASS_KG = 2.0; // placeholder, change as needed
+    // Moving texture layer drawn on top of the solid rope
+    private Line ropeLeftTex;
+    private Line ropeRightTex;
+    private Arc ropeArcTex;
 
-    // Wheel geometry as drawn in the FXML (outer radius in pixels)
+    // Physics constants
+    private static final double BASE_RADIUS_M = 0.5;
+    private static final double DISK_MASS_KG = 2.0;
+    private static final double PULL_DURATION_S = 0.2;
+    private static final double TIME_SCALE = 0.25;
+
+    // Geometry constants
     private static final double WHEEL_BASE_PX = 152.0;
-    // Length of the hanging rope sides in pixels (contact point down to y=775)
     private static final double ROPE_LENGTH_PX = 386.0;
 
-    // Wheel center in scene coordinates, captured at startup
     private double centerX;
     private double centerY;
     private double ropeHalfStroke;
-
-    // Current rope centerline radius (updated by applyRadius)
     private double ropeR;
 
     // Starting slider values, used by Reset
@@ -64,14 +72,44 @@ public class RotDynamicsAnimationController implements Initializable {
     private double defaultForce;
     private double defaultAngle;
 
+    // Animation state
+    private double alpha;
+    private double omega;
+    private double wheelAngle;
+    private double pullElapsed;
+    private long lastNanos;
+
+    private final AnimationTimer timer = new AnimationTimer() {
+        @Override
+        public void handle(long now) {
+            if (lastNanos == 0) {
+                lastNanos = now;
+                return;
+            }
+            double realDt = Math.min((now - lastNanos) / 1e9, 0.05);
+            lastNanos = now;
+            double dt = realDt * TIME_SCALE;
+
+            if (pullElapsed < PULL_DURATION_S) {
+                double step = Math.min(dt, PULL_DURATION_S - pullElapsed);
+                omega += alpha * step;
+                pullElapsed += step;
+            }
+
+            wheelAngle += omega * dt;
+            wheel.setRotate(-Math.toDegrees(wheelAngle) % 360.0);
+            updateRopeMotion();
+        }
+    };
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // StackPane is 304x304, so its center is layout position + 152
         centerX = wheel.getLayoutX() + WHEEL_BASE_PX;
         centerY = wheel.getLayoutY() + WHEEL_BASE_PX;
         ropeHalfStroke = ropeArc.getStrokeWidth() / 2.0;
 
-        // Remember the FXML starting values for Reset
+        buildRopeTexture();
+
         defaultRadius = radiusSlider.getValue();
         defaultForce = forceSlider.getValue();
         defaultAngle = angleSlider.getValue();
@@ -88,49 +126,127 @@ public class RotDynamicsAnimationController implements Initializable {
 
         forceSlider.valueProperty().addListener((obs, oldVal, newVal) -> updateReadouts());
 
-        // Set the initial state
         applyRadius(radiusSlider.getValue());
         updateReadouts();
     }
 
+    // Rope visuals 
+
     /** 
-     * Resizes the wheel and keeps the rope hugging it at every size.
-     * @param radiusMeters the radius of the wheel + the rope, in meters
+     * Makes the base rope solid and adds a moving dark-mark layer on top. 
+     */
+    private void buildRopeTexture() {
+        for (Shape rope : new Shape[] { ropeLeft, ropeRight, ropeArc }) {
+            rope.setStyle("");
+            rope.getStrokeDashArray().clear();
+            rope.setStrokeLineCap(StrokeLineCap.ROUND);
+        }
+
+        ropeLeftTex = texLine(ropeLeft);
+        ropeRightTex = texLine(ropeRight);
+        ropeArcTex = texArc(ropeArc);
+
+        Pane parent = (Pane) ropeLeft.getParent();
+        parent.getChildren().addAll(ropeLeftTex, ropeRightTex, ropeArcTex);
+    }
+
+     /**
+     * Creates a dashed overlay line whose endpoints are bound to the base rope
+     * line, so it follows any resize or re-angle.
+     * @param base the solid rope line to mirror
+     * @return the bound, styled texture line
+     */
+    private Line texLine(Line base) {
+        Line t = new Line();
+        t.startXProperty().bind(base.startXProperty());
+        t.startYProperty().bind(base.startYProperty());
+        t.endXProperty().bind(base.endXProperty());
+        t.endYProperty().bind(base.endYProperty());
+        styleTexture(t, base);
+        return t;
+    }
+
+    /**
+     * Creates a dashed overlay arc whose center and radii are bound to the
+     * base rope arc, so it follows any resize.
+     * @param base the solid rope arc to mirror
+     * @return the bound, styled texture arc
+     */
+    private Arc texArc(Arc base) {
+        Arc t = new Arc();
+        t.centerXProperty().bind(base.centerXProperty());
+        t.centerYProperty().bind(base.centerYProperty());
+        t.radiusXProperty().bind(base.radiusXProperty());
+        t.radiusYProperty().bind(base.radiusYProperty());
+        t.setStartAngle(base.getStartAngle());
+        t.setLength(base.getLength());
+        t.setType(base.getType());
+        t.setFill(Color.TRANSPARENT);
+        styleTexture(t, base);
+        return t;
+    }
+
+    /**
+     * Styles a texture shape as dark, dashed marks, copying the stroke width
+     * and type from the base rope so they line up.
+     * @param t the texture shape to style
+     * @param base the base rope shape to copy stroke settings from
+     */
+    private void styleTexture(Shape t, Shape base) {
+        t.setStroke(Color.web("#5e3f22"));
+        t.setStrokeWidth(base.getStrokeWidth());
+        t.setStrokeType(base.getStrokeType());
+        t.setStrokeLineCap(StrokeLineCap.BUTT);
+        t.getStrokeDashArray().setAll(6.0, 18.0);
+    }
+
+    /**
+     * Slides the texture marks so the rope visibly travels with the rim
+     * (rope length passed = {@code ropeR * wheelAngle}).
+     */
+    private void updateRopeMotion() {
+        double s = ropeR * wheelAngle;
+        ropeLeftTex.setStrokeDashOffset(s);
+        ropeArcTex.setStrokeDashOffset(-s);
+        ropeRightTex.setStrokeDashOffset(-s);
+    }
+
+    // Geometry
+
+    /**
+     * Scales the wheel and repositions the rope so it hugs the wheel at every
+     * size. The left rope is updated through {@link #applyAngle(double)}.
+     * @param radiusMeters the disk radius in meters
      */
     private void applyRadius(double radiusMeters) {
         double scale = radiusMeters / BASE_RADIUS_M;
 
-        // Wheel (scales around its center)
         wheel.setScaleX(scale);
         wheel.setScaleY(scale);
 
-        // Rope centerline = wheel edge + half the rope's thickness
         ropeR = WHEEL_BASE_PX * scale + ropeHalfStroke;
 
-        // Arc shares the wheel's center
         ropeArc.setCenterX(centerX);
         ropeArc.setCenterY(centerY);
         ropeArc.setRadiusX(ropeR);
         ropeArc.setRadiusY(ropeR);
 
-        // Right side is fixed: always vertical and tangent to the wheel
         ropeRight.setStartX(centerX + ropeR);
         ropeRight.setEndX(centerX + ropeR);
         ropeRight.setStartY(centerY + ROPE_LENGTH_PX);
         ropeRight.setEndY(centerY);
 
-        // Left side is the controlled rope and depends on the pull angle
         applyAngle(angleSlider.getValue());
     }
 
     /**
-     * Tilts the pulled (left) rope. θ is the angle between the pull and the
-     * wheel's radius: 90° = straight down (tangent), 0° = straight outward.
+     * Tilts the pulled (left) rope from the wheel's contact point: 90° hangs
+     * straight down, 0° points straight out. Call after {@link #applyRadius(double)}.
+     * @param angleDeg the pull angle in degrees
      */
     private void applyAngle(double angleDeg) {
         double theta = Math.toRadians(angleDeg);
 
-        // The rope leaves the wheel at the left end of the arc
         double contactX = centerX - ropeR;
         double contactY = centerY;
 
@@ -140,49 +256,88 @@ public class RotDynamicsAnimationController implements Initializable {
         ropeLeft.setStartY(contactY + ROPE_LENGTH_PX * Math.sin(theta));
     }
 
+    // Physics
+
     /**
-     * 
+     * Calculates the torque of the spinning wheel.
+     * @return the torque of the spinning wheel
+     */
+    private double computeTorque() {
+        double r = radiusSlider.getValue();
+        double theta = Math.toRadians(angleSlider.getValue());
+        return forceSlider.getValue() * r * Math.sin(theta);
+    }
+
+    /**
+     * Calculates the moment of inertia of the spinning wheel.
+     * @return the moment of inertia of the spinning wheel
+     */
+    private double computeInertia() {
+        double r = radiusSlider.getValue();
+        return 0.5 * DISK_MASS_KG * r * r;
+    }
+
+    /**
+     * Updates the torque and inertia labels upon modification of the input.
      */
     private void updateReadouts() {
-        double r = radiusSlider.getValue();
-        double force = forceSlider.getValue();
-        double thetaRad = Math.toRadians(angleSlider.getValue());
-
-        double inertia = 0.5 * DISK_MASS_KG * r * r;    // solid disk: I = ½mr²
-        double torque = force * r * Math.sin(thetaRad); // τ = rF·sinθ
-
-        calculatedTorqueLabel.setText(String.format("%.2f", torque));
-        momentOfInertiaLabel.setText(String.format("%.3f", inertia));
+        calculatedTorqueLabel.setText(String.format("%.2f", computeTorque()));
+        momentOfInertiaLabel.setText(String.format("%.3f", computeInertia()));
     }
+
+    /**
+     * Disables input controls
+     * @param locked 
+     */
+    private void setControlsLocked(boolean locked) {
+        radiusSlider.setDisable(locked);
+        forceSlider.setDisable(locked);
+        angleSlider.setDisable(locked);
+        pullBtn.setDisable(locked);
+    }
+
+    // Handlers
 
     @FXML
     private void returnBtnPressed(ActionEvent event) {
+        timer.stop();
         switchScene("selectpage.fxml");
     }
 
     @FXML
     private void pullBtnPressed(ActionEvent event) {
+        double torque = computeTorque();
+        if (torque <= 0) {
+            return;
+        }
 
+        alpha = torque / computeInertia();
+        omega = 0;
+        wheelAngle = 0;
+        pullElapsed = 0;
+        lastNanos = 0;
+
+        setControlsLocked(true);
+        timer.start();
     }
 
     @FXML
     private void resetBtnPressed(ActionEvent event) {
-        // Stop any spin and put the wheel back at its starting orientation
+        timer.stop();
+        alpha = 0;
+        omega = 0;
+        wheelAngle = 0;
+        pullElapsed = 0;
+        lastNanos = 0;
         wheel.setRotate(0);
+        updateRopeMotion();
 
-        // Restore the sliders; their listeners rebuild the visuals and readouts
+        setControlsLocked(false);
         radiusSlider.setValue(defaultRadius);
         forceSlider.setValue(defaultForce);
         angleSlider.setValue(defaultAngle);
-
-        // When the pull animation exists, also stop it here and
-        // re-enable the sliders.
     }
 
-    /**
-     * switches the scene of the stage
-     * @param fxml the fxml file
-     */
     public void switchScene(String fxml) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
