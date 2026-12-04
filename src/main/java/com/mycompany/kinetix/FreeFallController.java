@@ -1,4 +1,4 @@
-package com.mycompany.kinetix;
+ package com.mycompany.kinetix;
 
 import java.io.IOException;
 import java.net.URL;
@@ -8,6 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -19,12 +20,15 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class FreeFallController implements Initializable {
-
+    
     @FXML
     private BorderPane root;
     @FXML
@@ -67,6 +71,78 @@ public class FreeFallController implements Initializable {
     private Button exitBtn;
     @FXML
     private ToggleGroup gravityButtons;
+    @FXML
+    private Rectangle building1;
+    @FXML
+    private Rectangle building2;
+    @FXML
+    private Rectangle building1Window;
+    @FXML        
+    private Rectangle building2Window;
+    @FXML
+    private Line vLine1;
+    @FXML
+    private Line vLine2;
+    @FXML
+    private Line vLine3;
+    @FXML
+    private Line hLine1;
+    @FXML
+    private Line hLine2;
+    @FXML
+    private Line hLine3;
+    @FXML
+    private Line hLine4;
+    @FXML
+    private Line hLine5;
+    @FXML
+    private Line hLine6;
+    @FXML
+    private Line hLine7;
+    @FXML
+    private Line hLine8;
+    @FXML
+    private Line hLine9;
+    @FXML
+    private Line hLine10;
+    @FXML
+    private Line hLine11;
+    @FXML
+    private Line hLine12;
+    @FXML
+    private Line hLine13;
+    @FXML
+    private Line hLine14;
+    @FXML
+    private Line hLine15;
+    @FXML
+    private Line hLine16;
+    @FXML
+    private Line hLine17;
+    @FXML
+    private Line hLine18;
+    @FXML
+    private Line hLine19;
+    @FXML
+    private Line hLine20;
+    @FXML
+    private Circle cloudCircle1;
+    @FXML
+    private Circle cloudCircle2;
+    @FXML
+    private Circle cloudCircle3;
+    @FXML
+    private Circle cloudCircle4;
+    @FXML
+    private Circle cloudCircle5;
+    @FXML
+    private Circle cloudCircle6;
+    @FXML
+    private Circle cloudCircle7;
+    @FXML
+    private Circle cloudCircle8;
+    @FXML
+    private Group earthObjectsGroup;
     
     private double height;
     
@@ -135,6 +211,12 @@ public class FreeFallController implements Initializable {
             height = newValue.doubleValue();
         });
         
+        earthObjectsGroup.getChildren().addAll(building1, building2, building1Window, building2Window, vLine1, vLine2, vLine3, 
+                hLine1, hLine2, hLine3, hLine4, hLine5, hLine6, hLine7, hLine8, hLine9, hLine10, hLine11, hLine12, hLine13, 
+                hLine14, hLine15, hLine16, hLine17, hLine18, hLine19, hLine20, cloudCircle1, cloudCircle2, cloudCircle3, 
+                cloudCircle4, cloudCircle5, cloudCircle6, cloudCircle7, cloudCircle8);
+
+        
         freeFallObject.translateYProperty().addListener(change -> {
             currentHeight = (freeFallObject.getTranslateY() / -10);
             String currentHeightText = "" + currentHeight;
@@ -165,10 +247,19 @@ public class FreeFallController implements Initializable {
         gravityButtons.selectedToggleProperty().addListener((ov, oldButton, newButton) -> {
             if (earthRadioBtn.isSelected()) {
                 acceleration = MechanicsUtility.GRAVITY_CONSTANT;
+                earthObjectsGroup.setVisible(true);
+                root.setStyle("");
+                freeFallObject.setStrokeWidth(0);
             } else if (moonRadioBtn.isSelected()) {
                 acceleration = MechanicsUtility.MOON_GRAVITY_CONSTANT;
+                earthObjectsGroup.setVisible(false);
+                root.setStyle("-fx-background-color: black;");
+                freeFallObject.setStrokeWidth(2);
             } else {
                 acceleration = MechanicsUtility.MARS_GRAVITY_CONSTANT;
+                earthObjectsGroup.setVisible(false);
+                root.setStyle("-fx-background-color: linear-gradient(to bottom, #ff933a, #9a5c2f);");
+                freeFallObject.setStrokeWidth(0);
             }
         });
               
