@@ -109,4 +109,7 @@
          </BorderPane.margin>
       </HBox>
    </right>
+   <left>
+      <Circle mouseTransparent="true" radius="96.0" styleClass="twod-sun" translateX="100.0" translateY="-150.0" BorderPane.alignment="CENTER" />
+   </left>
 </BorderPane>

@@ -241,7 +241,7 @@
 /*------------------------ 2D Kinematics Page ---------------------------------------------*/
 
 .twod-page {
-    -fx-background-color: #FAF9F6;
+    -fx-background-color: linear-gradient(to bottom, #7fb8ff 0%, #dcecff 75%, #f4f9ff 100%);
 }
 
 /* the ground is the bottom edge of this pane: a strip of grass the cannon and balls sit in.
@@ -250,6 +250,12 @@
 .twod-ground {
     -fx-background-color: transparent, #8fd45c, linear-gradient(to bottom, #5dbb3f, #2f7d27);
     -fx-background-insets: 0, 184 0 0 0, 188 0 0 0;
+}
+
+/* The sun: a yellow disc with a soft glow around it */
+.twod-sun {
+    -fx-fill: #ffe56a;
+    -fx-effect: dropshadow(gaussian, rgba(255, 229, 106, 0.85), 90, 0.45, 0, 0);
 }
 
 /* Frosted panels holding the readouts and the sliders */
