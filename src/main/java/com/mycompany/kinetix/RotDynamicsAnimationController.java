@@ -60,7 +60,6 @@ public class RotDynamicsAnimationController implements Initializable {
 
     // Geometry constants
     private static final double WHEEL_BASE_PX = 152.0;
-    private static final double ROPE_LENGTH_PX = 386.0;
     private static final double PULL_ROPE_LENGTH_PX = 5000.0;
 
     private double centerX;
@@ -234,7 +233,7 @@ public class RotDynamicsAnimationController implements Initializable {
 
         ropeRight.setStartX(centerX + ropeR);
         ropeRight.setEndX(centerX + ropeR);
-        ropeRight.setStartY(centerY + ROPE_LENGTH_PX);
+        ropeRight.setStartY(centerY + PULL_ROPE_LENGTH_PX);
         ropeRight.setEndY(centerY);
 
         applyAngle(angleSlider.getValue());
