@@ -61,6 +61,7 @@ public class RotDynamicsAnimationController implements Initializable {
     // Geometry constants
     private static final double WHEEL_BASE_PX = 152.0;
     private static final double ROPE_LENGTH_PX = 386.0;
+    private static final double PULL_ROPE_LENGTH_PX = 5000.0;
 
     private double centerX;
     private double centerY;
@@ -252,8 +253,8 @@ public class RotDynamicsAnimationController implements Initializable {
 
         ropeLeft.setEndX(contactX);
         ropeLeft.setEndY(contactY);
-        ropeLeft.setStartX(contactX - ROPE_LENGTH_PX * Math.cos(theta));
-        ropeLeft.setStartY(contactY + ROPE_LENGTH_PX * Math.sin(theta));
+        ropeLeft.setStartX(contactX - PULL_ROPE_LENGTH_PX * Math.cos(theta));
+        ropeLeft.setStartY(contactY + PULL_ROPE_LENGTH_PX * Math.sin(theta));
     }
 
     // Physics
