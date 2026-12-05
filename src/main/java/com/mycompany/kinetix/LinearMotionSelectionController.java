@@ -1,4 +1,4 @@
-package com.mycompany.kinetix.Controller;
+package com.mycompany.kinetix;
 
 import java.io.IOException;
 import java.net.URL;
@@ -55,7 +55,7 @@ public class LinearMotionSelectionController implements Initializable {
      */
     public void switchScene(String fxml) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mycompany/kinetix/View/" + fxml));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
             Stage stage = (Stage) returnBtn.getScene().getWindow();
             stage.setScene(new Scene(loader.load()));
             stage.show();

@@ -28,19 +28,6 @@
         </dependency>
     </dependencies>
     <build>
-        <resources>
-            <!-- normal resources folder (logo, css, sounds) -->
-            <resource>
-                <directory>src/main/resources</directory>
-            </resource>
-            <!-- FXML views kept next to the Java code in com.mycompany.kinetix.View -->
-            <resource>
-                <directory>src/main/java</directory>
-                <includes>
-                    <include>**/*.fxml</include>
-                </includes>
-            </resource>
-        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

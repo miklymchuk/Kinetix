@@ -1,4 +1,4 @@
-package com.mycompany.kinetix.Model;
+package com.mycompany.kinetix;
 import java.lang.Math;
 import javafx.animation.Interpolator;
 

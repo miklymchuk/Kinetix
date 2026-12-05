@@ -1,6 +1,5 @@
-package com.mycompany.kinetix.Controller;
+package com.mycompany.kinetix;
 
-import com.mycompany.kinetix.Model.MechanicsUtility;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -167,7 +166,7 @@ public class CarSimulationController implements Initializable {
      */
     public void switchScene(String fxml) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mycompany/kinetix/View/" + fxml));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
             Stage stage = (Stage) returnBtn.getScene().getWindow();
             stage.setScene(new Scene(loader.load()));
             stage.show();
