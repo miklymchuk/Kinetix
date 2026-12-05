@@ -21,9 +21,8 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="780.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.RotDynamicsAnimationController">
+<AnchorPane id="AnchorPane" prefHeight="780.0" prefWidth="1920.0" styleClass="rot-page" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.RotDynamicsAnimationController">
    <children>
       <Pane>
          <children>
@@ -83,83 +82,45 @@
             </StackPane>
          </children>
       </Pane>
-      <VBox alignment="CENTER" layoutX="1317.0" layoutY="80.0" prefHeight="415.0" prefWidth="320.0" spacing="25.0">
+      <VBox alignment="CENTER" layoutX="1250.0" layoutY="50.0" prefWidth="460.0" spacing="12.0" styleClass="rot-card">
          <children>
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="54.0" prefWidth="146.0" text="Variables" textAlignment="CENTER">
-               <font>
-                  <Font size="36.0" />
-               </font>
-            </Label>
-            <Label alignment="CENTER" contentDisplay="CENTER" text="Angle θ (°)" textAlignment="CENTER">
-               <font>
-                  <Font size="24.0" />
-               </font>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
-            </Label>
-            <Slider fx:id="angleSlider" max="90.0" minorTickCount="5" value="90.0" />
-            <Label alignment="CENTER" contentDisplay="CENTER" text="Force F (N)" textAlignment="CENTER">
-               <font>
-                  <Font size="24.0" />
-               </font>
-            </Label>
-            <Slider fx:id="forceSlider" max="90.0" minorTickCount="5" />
-            <Label alignment="CENTER" contentDisplay="CENTER" text="Disk radius (m)" textAlignment="CENTER">
-               <font>
-                  <Font size="24.0" />
-               </font>
-            </Label>
-            <Slider fx:id="radiusSlider" majorTickUnit="0.1" max="0.8" min="0.2" minorTickCount="5" showTickMarks="true" value="0.5" />
-            <HBox alignment="CENTER" prefHeight="42.0" prefWidth="140.0" spacing="45.0">
+            <Label alignment="CENTER" maxWidth="Infinity" styleClass="rot-title" text="Variables" />
+            <Label alignment="CENTER" maxWidth="Infinity" styleClass="rot-label" text="Angle θ (°)" />
+            <Slider fx:id="angleSlider" max="90.0" minorTickCount="5" styleClass="rot-slider" value="90.0" />
+            <Label alignment="CENTER" maxWidth="Infinity" styleClass="rot-label" text="Force F (N)" />
+            <Slider fx:id="forceSlider" max="90.0" minorTickCount="5" styleClass="rot-slider" />
+            <Label alignment="CENTER" maxWidth="Infinity" styleClass="rot-label" text="Disk radius (m)" />
+            <Slider fx:id="radiusSlider" majorTickUnit="0.1" max="0.8" min="0.2" minorTickCount="5" showTickMarks="true" styleClass="rot-slider" value="0.5" />
+            <HBox alignment="CENTER" spacing="20.0">
                <children>
-                  <Button fx:id="pullBtn" alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#pullBtnPressed" prefHeight="130.0" prefWidth="160.0" text="Pull">
-                     <font>
-                        <Font size="36.0" />
-                     </font>
-                  </Button>
-                  <Button fx:id="resetBtn" alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#resetBtnPressed" prefHeight="130.0" prefWidth="160.0" text="Reset">
-                     <font>
-                        <Font size="36.0" />
-                     </font>
-                  </Button>
+                  <Button fx:id="pullBtn" mnemonicParsing="false" onAction="#pullBtnPressed" prefHeight="64.0" prefWidth="196.0" styleClass="rot-primary-button" text="Pull" />
+                  <Button fx:id="resetBtn" mnemonicParsing="false" onAction="#resetBtnPressed" prefHeight="64.0" prefWidth="196.0" styleClass="rot-secondary-button" text="Reset" />
                </children>
             </HBox>
          </children>
+         <padding>
+            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+         </padding>
       </VBox>
-      <Button fx:id="returnBtn" layoutX="45.0" layoutY="26.0" mnemonicParsing="false" onAction="#returnBtnPressed" prefHeight="78.0" prefWidth="258.0" text="Return">
-         <font>
-            <Font size="36.0" />
-         </font></Button>
-      <GridPane alignment="CENTER" gridLinesVisible="true" layoutX="1230.0" layoutY="558.0" prefHeight="158.0" prefWidth="493.0">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="332.26669921875" minWidth="10.0" prefWidth="321.0666015625" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="206.66669921875" minWidth="2.9333007812500114" prefWidth="156.5333984375" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
+      <Button fx:id="returnBtn" layoutX="45.0" layoutY="26.0" mnemonicParsing="false" onAction="#returnBtnPressed" prefHeight="64.0" prefWidth="220.0" styleClass="rot-secondary-button" text="Return" />
+      <GridPane alignment="CENTER" hgap="10.0" layoutX="1250.0" layoutY="510.0" prefWidth="460.0" styleClass="rot-card" vgap="10.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="290.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="122.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+         </rowConstraints>
          <children>
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="56.0" prefWidth="268.0" text="Torque (N⋅m):" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-               <font>
-                  <Font size="36.0" />
-               </font>
-            </Label>
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="333.0" text="Moment of Inertia (kg⋅m^2):" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
-               <font>
-                  <Font size="24.0" />
-               </font>
-            </Label>
-            <Label fx:id="calculatedTorqueLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="57.0" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-               <font>
-                  <Font size="24.0" />
-               </font></Label>
-            <Label fx:id="momentOfInertiaLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="57.0" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
-               <font>
-                  <Font size="24.0" />
-               </font></Label>
+            <Label styleClass="rot-readout-name" text="Torque (N·m)" GridPane.halignment="LEFT" GridPane.valignment="CENTER" />
+            <Label styleClass="rot-readout-name" text="Moment of Inertia (kg·m²)" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+            <Label fx:id="calculatedTorqueLabel" styleClass="rot-readout-value" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="CENTER" />
+            <Label fx:id="momentOfInertiaLabel" styleClass="rot-readout-value" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
          </children>
+         <padding>
+            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+         </padding>
       </GridPane>
    </children>
 </AnchorPane>
