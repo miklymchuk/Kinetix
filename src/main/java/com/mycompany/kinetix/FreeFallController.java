@@ -108,7 +108,7 @@ public class FreeFallController implements Initializable {
     
     @FXML
     private void returnButtonPressed(ActionEvent event) {
-        switchScene("LinearMotionSelection.fxml");
+        switchScene("linearMotionSelection.fxml");
     }
     
     /**
