@@ -396,10 +396,42 @@
 /* ===== Car Simulation page ===== */
 /* Buttons, title, cards and sliders reuse the twod- classes. */
 .car-page {
-    -fx-background-color: linear-gradient(to bottom, #7fb8ff 0%, #dcecff 75%, #f4f9ff 100%);
+    -fx-background-color: linear-gradient(to bottom, #070b24 0%, #141a4a 45%, #2b2a7a 80%, #4a3d9a 100%);
+}
+
+.car-page .twod-title {
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(140, 150, 255, 0.55), 18, 0.2, 0, 0);
 }
 
 .car-road {
-    -fx-fill: linear-gradient(to bottom, #6b7280, #3b4150);
+    -fx-fill: linear-gradient(to bottom, #3a3f52, #1c1f2b);
     -fx-stroke: transparent;
+}
+
+/* City skyline: far layer is pale, near layer is darker with lit windows */
+.car-building-far {
+    -fx-background-color: #2a2f6b;
+    -fx-background-radius: 4 4 0 0;
+}
+
+.car-building-near {
+    -fx-background-color: #151a47;
+    -fx-background-radius: 4 4 0 0;
+    -fx-border-color: #232a6b;
+    -fx-border-width: 2 2 0 2;
+    -fx-border-radius: 4 4 0 0;
+}
+
+.car-window {
+    -fx-fill: #ffe98a;
+    -fx-arc-width: 3;
+    -fx-arc-height: 3;
+    -fx-effect: dropshadow(gaussian, rgba(255, 233, 138, 0.7), 8, 0.3, 0, 0);
+}
+
+/* Moon: give a Circle the style class car-moon */
+.car-moon {
+    -fx-fill: radial-gradient(center 40% 40%, radius 70%, #fffdf0, #e8e6d0);
+    -fx-effect: dropshadow(gaussian, rgba(230, 235, 255, 0.75), 70, 0.4, 0, 0);
 }
