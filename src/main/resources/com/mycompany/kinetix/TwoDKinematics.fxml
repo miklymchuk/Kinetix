@@ -14,6 +14,9 @@
 <?import javafx.scene.shape.Rectangle?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" styleClass="twod-page" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.TwoDKinematicsController">
+   <left>
+      <Circle mouseTransparent="true" radius="96.0" styleClass="twod-sun" translateX="100.0" translateY="-150.0" BorderPane.alignment="CENTER" />
+   </left>
    <bottom>
       <Pane fx:id="groundLevel" prefHeight="200.0" styleClass="twod-ground" BorderPane.alignment="CENTER">
          <children>
@@ -109,7 +112,4 @@
          </BorderPane.margin>
       </HBox>
    </right>
-   <left>
-      <Circle mouseTransparent="true" radius="96.0" styleClass="twod-sun" translateX="100.0" translateY="-150.0" BorderPane.alignment="CENTER" />
-   </left>
 </BorderPane>
