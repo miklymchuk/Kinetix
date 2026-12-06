@@ -435,3 +435,54 @@
     -fx-fill: radial-gradient(center 40% 40%, radius 70%, #fffdf0, #e8e6d0);
     -fx-effect: dropshadow(gaussian, rgba(230, 235, 255, 0.75), 70, 0.4, 0, 0);
 }
+
+/* Horn button (amber) with animated sound waves */
+.car-horn-button {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+    -fx-background-color: linear-gradient(to bottom, #ffd84d, #f5a800);
+    -fx-text-fill: -kx-ink;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(245, 168, 0, 0.45), 22, 0.15, 0, 8);
+}
+
+.car-horn-button:hover {
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+    -fx-background-color: linear-gradient(to bottom, #ffe27a, #ffb914);
+    -fx-effect: dropshadow(gaussian, rgba(245, 168, 0, 0.70), 30, 0.25, 0, 10);
+}
+
+.car-horn-button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #f5a800, #d98c00);
+    -fx-effect: dropshadow(gaussian, rgba(245, 168, 0, 0.30), 12, 0.1, 0, 3);
+}
+
+.car-horn-icon {
+    -fx-fill: -kx-ink;
+    -fx-stroke: -kx-ink;
+    -fx-stroke-width: 1.5;
+    -fx-stroke-line-join: round;
+}
+
+.car-horn-shine {
+    -fx-fill: #fff6cc;
+}
+
+.car-horn-ring {
+    -fx-fill: #fff6cc;
+    -fx-stroke: -kx-ink;
+    -fx-stroke-width: 1.4;
+}
+
+.car-horn-wave {
+    -fx-fill: transparent;
+    -fx-stroke: -kx-ink;
+    -fx-stroke-width: 3;
+    -fx-stroke-line-cap: round;
+}
