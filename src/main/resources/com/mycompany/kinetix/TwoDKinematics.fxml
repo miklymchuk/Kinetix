@@ -60,6 +60,7 @@
                   <DropShadow />
                </effect>
             </Line>
+            <Label layoutX="4.0" layoutY="111.0" text="Click me!" />
          </children>
       </Pane>
    </bottom>
