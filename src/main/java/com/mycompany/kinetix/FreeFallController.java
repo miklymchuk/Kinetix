@@ -21,6 +21,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Ellipse;
@@ -55,7 +57,7 @@ public class FreeFallController implements Initializable {
     @FXML
     private Slider heightSlider;
     @FXML
-    private TextField heightValue;
+    private Label heightValue;
     @FXML
     private VBox gravityVBox;
     @FXML
@@ -225,6 +227,12 @@ public class FreeFallController implements Initializable {
     
     long startTime = System.currentTimeMillis();
     
+    private MediaPlayer bounceSound;
+    
+    private Button[] buttons = new Button[3];
+    
+    private Label[] infoLabels = new Label[3];
+    
     @FXML
     private void startButtonPressed(ActionEvent event) {
         freeFallObject.setTranslateY(height * -10);
@@ -271,7 +279,24 @@ public class FreeFallController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        heightValue.textProperty().bind(heightSlider.valueProperty().asString("%.1f m"));
+        buttons[0] = startBtn;
+        buttons[1] = resetBtn;
+        buttons[2] = exitBtn;
+        
+        infoLabels[0] = heightInfo;
+        infoLabels[1] = velocityInfo;
+        infoLabels[2] = accelerationInfo;
+        
+        // Link to the sound: https://pixabay.com/sound-effects/search/ball%20bounce/
+        URL soundLink = getClass().getResource("/com/mycompany/kinetix/sounds/bounce.mp3");
+        
+        if (soundLink != null) {
+            Media media = new Media(soundLink.toExternalForm());
+            bounceSound = new MediaPlayer(media);
+        }
+        
+        
+        heightValue.textProperty().bind(heightSlider.valueProperty().asString("%.1fm"));
         heightSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
             height = newValue.doubleValue();
         });
@@ -292,6 +317,9 @@ public class FreeFallController implements Initializable {
                 currentHeightText = currentHeightText.substring(0, 4);
             } else if (currentHeight == 0) {
                 currentHeightText = "0";
+                bounceSound.stop();
+                bounceSound.seek(Duration.ZERO);
+                bounceSound.play();
             } else {
                 currentHeightText = currentHeightText.substring(0, 3);
             }
@@ -320,6 +348,18 @@ public class FreeFallController implements Initializable {
                 sun.setVisible(true);
                 marsMountains.setVisible(false);
                 root.setStyle("");
+                for (int a = 0; a < 3; a++) {
+                    buttons[a].getStyleClass().remove("free-fall-button-moon");
+                    buttons[a].getStyleClass().remove("free-fall-button-mars");
+                    buttons[a].getStyleClass().add("free-fall-button");
+                }              
+                fieldsBox.getStyleClass().remove("free-fall-box-moon");
+                fieldsBox.getStyleClass().remove("free-fall-box-mars");
+                fieldsBox.getStyleClass().add("free-fall-box");
+                for (int a = 0; a < 3; a++) {
+                    infoLabels[a].setStyle("");
+                }
+                heightSlider.lookup(".track").setStyle("-fx-background-color: #b3dcff;");
                 freeFallObject.setStrokeWidth(0);
             } else if (moonRadioBtn.isSelected()) {
                 acceleration = MechanicsUtility.MOON_GRAVITY_CONSTANT;
@@ -328,6 +368,18 @@ public class FreeFallController implements Initializable {
                 sun.setVisible(true);
                 marsMountains.setVisible(false);
                 root.setStyle("-fx-background-color: black;");
+                for (int a = 0; a < 3; a++) {
+                    buttons[a].getStyleClass().remove("free-fall-button");
+                    buttons[a].getStyleClass().remove("free-fall-button-mars");
+                    buttons[a].getStyleClass().add("free-fall-button-moon");
+                }              
+                fieldsBox.getStyleClass().remove("free-fall-box");
+                fieldsBox.getStyleClass().remove("free-fall-box-mars");
+                fieldsBox.getStyleClass().add("free-fall-box-moon");
+                for (int a = 0; a < 3; a++) {
+                    infoLabels[a].setStyle("-fx-text-fill: white;");
+                }
+                heightSlider.lookup(".track").setStyle("-fx-background-color: #f0f0f0;");
                 freeFallObject.setStrokeWidth(2);
             } else {
                 acceleration = MechanicsUtility.MARS_GRAVITY_CONSTANT;
@@ -336,6 +388,18 @@ public class FreeFallController implements Initializable {
                 marsMountains.setVisible(true);
                 sun.setVisible(false);
                 root.setStyle("-fx-background-color: linear-gradient(to bottom, #ff933a, #9a5c2f);");
+                for (int a = 0; a < 3; a++) {
+                    buttons[a].getStyleClass().remove("free-fall-button-moon");
+                    buttons[a].getStyleClass().remove("free-fall-button");
+                    buttons[a].getStyleClass().add("free-fall-button-mars");
+                }              
+                fieldsBox.getStyleClass().remove("free-fall-box-moon");
+                fieldsBox.getStyleClass().remove("free-fall-box");
+                fieldsBox.getStyleClass().add("free-fall-box-mars");
+                for (int a = 0; a < 3; a++) {
+                    infoLabels[a].setStyle("");
+                }
+                heightSlider.lookup(".track").setStyle("-fx-background-color: #ffeccf;");
                 freeFallObject.setStrokeWidth(0);
             }
         });

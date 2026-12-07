@@ -4,6 +4,12 @@
     -kx-indigo: #3a1fd1;
     -kx-indigo-light: #6a4dff;
     -kx-indigo-dark: #2a12a8;
+    -kx-blue-light: #54a8ff;
+    -kx-blue: #007dff;
+    -kx-blue-dark: #0057ab;
+    -kx-orange-light: #f2c263;
+    -kx-orange: #de9b1b;
+    -kx-orange-dark: #C48200;
     -kx-ink: #14103a;
     -kx-bg-start: #d6dbff;
     -kx-bg-end: #a9b4ff;
@@ -70,9 +76,160 @@
 .main-menu-exit-button:pressed {
     -fx-scale-x: 0.98;
     -fx-scale-y: 0.98;
-    -fx-background-color: #dfe3ff;
+    -fx-background-color: linear-gradient(to bottom, -kx-indigo, -kx-indigo-dark);
 }
 
 .free-fall {
     -fx-background-color: rgb(200, 230, 255);
+}
+
+.free-fall-button {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 24;
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-radius: 22;
+    -fx-background-color: linear-gradient(to bottom, -kx-blue-light, -kx-blue);
+    -fx-text-fill: white;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(2, 97, 194, 0.40), 22, 0.15, 0, 8);
+}
+
+.free-fall-button:hover {
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+    -fx-background-color: linear-gradient(to bottom, #87c2ff, -kx-blue-light);
+    -fx-effect: dropshadow(gaussian, rgba(48, 117, 179, 0.60), 30, 0.25, 0, 10);
+}
+
+.free-fall-button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-background-color: linear-gradient(to bottom, -kx-blue, -kx-blue-dark);
+}
+
+.free-fall-box {
+    -fx-background-color: #4d98e3;
+    -fx-background-radius: 25;
+    -fx-border-color: black;
+    -fx-border-width: 5;
+    -fx-border-radius: 22;
+}
+
+.free-fall-slider {
+    
+}
+
+.free-fall-button-moon {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 24;
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-radius: 22;
+    -fx-background-color: linear-gradient(to bottom, darkgrey, grey);
+    -fx-text-fill: white;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.40), 22, 0.15, 0, 8);
+}
+
+.free-fall-button-moon:hover {
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+    -fx-background-color: linear-gradient(to bottom, grey, darkgrey);
+    -fx-effect: dropshadow(gaussian, rgba(199, 199, 199, 0.60), 30, 0.25, 0, 10);
+}
+
+.free-fall-button-moon:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-background-color: linear-gradient(to bottom, #4d4d4d, #333232);
+}
+
+.free-fall-box-moon {
+    -fx-background-color: #454545;
+    -fx-background-radius: 25;
+    -fx-border-color: white;
+    -fx-border-width: 5;
+    -fx-border-radius: 22;
+}
+
+.free-fall-button-mars {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 24;
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-radius: 22;
+    -fx-background-color: linear-gradient(to bottom, -kx-orange-light, -kx-orange);
+    -fx-text-fill: white;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(120, 80, 0, 0.40), 22, 0.15, 0, 8);
+}
+
+.free-fall-button-mars:hover {
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+    -fx-background-color: linear-gradient(to bottom, #fad17f, -kx-orange-light);
+    -fx-effect: dropshadow(gaussian, rgba(200, 160, 0, 0.60), 30, 0.25, 0, 10);
+}
+
+.free-fall-button-mars:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-background-color: linear-gradient(to bottom, -kx-orange, -kx-orange-dark);;
+}
+
+.free-fall-box-mars {
+    -fx-background-color: #d1911b;
+    -fx-background-radius: 25;
+    -fx-border-color: black;
+    -fx-border-width: 5;
+    -fx-border-radius: 22;
+}
+
+.height-slider .track {
+    -fx-background-color: #b3dcff;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-padding: 4px;
+}
+
+.height-slider .thumb {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-background-insets: 0;
+    -fx-padding: 11px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.40), 10, 0.15, 0, 3);
+}
+
+.height-slider .thumb:hover {
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+    -fx-background-color: #e6e6e6;
+}
+
+.height-slider .thumb:pressed {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+    -fx-background-color: #a1a1a1;
+}
+
+.height-slider:focused .thumb {
+    -fx-background-insets: 0;
+}
+
+.height-slider .axis {
+    -fx-tick-label-fill: white;
 }
