@@ -92,11 +92,11 @@ public class RotDynamicsAnimationController implements Initializable {
 
             if (pullElapsed < PULL_DURATION_S) {
                 double step = Math.min(dt, PULL_DURATION_S - pullElapsed);
-                omega += alpha * step;
+                omega = MechanicsUtility.finalVelocity(omega, alpha, step);   // ω = ω₀ + αt
                 pullElapsed += step;
             }
 
-            wheelAngle += omega * dt;
+            wheelAngle += MechanicsUtility.finalPosition(omega, dt);          // Δθ = ωt
             wheel.setRotate(-Math.toDegrees(wheelAngle) % 360.0);
             updateRopeMotion();
         }
@@ -246,7 +246,6 @@ public class RotDynamicsAnimationController implements Initializable {
      */
     private void applyAngle(double angleDeg) {
         double theta = Math.toRadians(angleDeg);
-
         double contactX = centerX - ropeR;
         double contactY = centerY;
 
@@ -263,9 +262,8 @@ public class RotDynamicsAnimationController implements Initializable {
      * @return the torque of the spinning wheel
      */
     private double computeTorque() {
-        double r = radiusSlider.getValue();
-        double theta = Math.toRadians(angleSlider.getValue());
-        return forceSlider.getValue() * r * Math.sin(theta);
+        return MechanicsUtility.torque(forceSlider.getValue(), radiusSlider.getValue(),
+                Math.toRadians(angleSlider.getValue()));
     }
 
     /**
@@ -273,8 +271,7 @@ public class RotDynamicsAnimationController implements Initializable {
      * @return the moment of inertia of the spinning wheel
      */
     private double computeInertia() {
-        double r = radiusSlider.getValue();
-        return 0.5 * DISK_MASS_KG * r * r;
+        return MechanicsUtility.diskMomentOfInertia(DISK_MASS_KG, radiusSlider.getValue());
     }
 
     /**
@@ -311,7 +308,7 @@ public class RotDynamicsAnimationController implements Initializable {
             return;
         }
 
-        alpha = torque / computeInertia();
+        alpha = MechanicsUtility.angularAcceleration(torque, computeInertia());
         omega = 0;
         wheelAngle = 0;
         pullElapsed = 0;

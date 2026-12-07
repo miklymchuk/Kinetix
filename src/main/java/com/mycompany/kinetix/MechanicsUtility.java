@@ -177,4 +177,25 @@ public class MechanicsUtility {
     public static double torque(double force, double radius, double angleRad) {
         return radius * force * Math.sin(angleRad);
     }
+    
+    /**
+     * calculates the moment of inertia of a solid disk
+     * @param mass the mass of the disk
+     * @param radius the radius of the disk
+     * @return the moment of inertia of the disk
+     */
+    public static double diskMomentOfInertia(double mass, double radius) {
+        return 0.5 * mass * radius * radius;
+    }
+
+    /**
+     * calculates the angular acceleration of an object
+     * @param torque the net torque on the object
+     * @param momentOfInertia the moment of inertia of the object
+     * @return the angular acceleration of the object
+     */
+    public static double angularAcceleration(double torque, double momentOfInertia) {
+        return torque / momentOfInertia;
+    }
+    
 }
