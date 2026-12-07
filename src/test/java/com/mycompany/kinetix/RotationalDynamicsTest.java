@@ -9,7 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 /**
- *
+ * Unit tests for the Rotational Dynamics methods of {@link MechanicsUtility}.
+ * 
  * @author Paul Djeudo
  */
 public class RotationalDynamicsTest {
