@@ -1,4 +1,4 @@
- package com.mycompany.kinetix;
+package com.mycompany.kinetix;
 
 import java.io.IOException;
 import java.net.URL;
@@ -16,12 +16,14 @@ import javafx.scene.control.RadioButton;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Ellipse;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
@@ -122,10 +124,6 @@ public class FreeFallController implements Initializable {
     @FXML
     private Line hLine18;
     @FXML
-    private Line hLine19;
-    @FXML
-    private Line hLine20;
-    @FXML
     private Circle cloudCircle1;
     @FXML
     private Circle cloudCircle2;
@@ -142,7 +140,67 @@ public class FreeFallController implements Initializable {
     @FXML
     private Circle cloudCircle8;
     @FXML
+    private Circle cloudCircle9;
+    @FXML
+    private Circle cloudCircle10;
+    @FXML
+    private Circle cloudCircle11;
+    @FXML
+    private Circle cloudCircle12;
+    @FXML
+    private Rectangle antenna1;
+    @FXML
+    private Rectangle antenna2;
+    @FXML
+    private Ellipse outerDish1;
+    @FXML
+    private Ellipse outerDish2;
+    @FXML
+    private Ellipse outerDish3;
+    @FXML
+    private Ellipse outerDish4;
+    @FXML
+    private Ellipse innerDish1;
+    @FXML
+    private Ellipse innerDish2;
+    @FXML
+    private Ellipse innerDish3;
+    @FXML
+    private Ellipse innerDish4;
+    @FXML
+    private ImageView kinetixLogoView;
+    @FXML
+    private Rectangle moonFlag;
+    @FXML
+    private Rectangle moonFlagpole;
+    @FXML
+    private ImageView moonFlagView;
+    @FXML
+    private Circle earth;
+    @FXML
+    private Circle land1;
+    @FXML
+    private Circle land2;
+    @FXML
+    private Circle land3;
+    @FXML
+    private Circle land4;
+    @FXML
+    private Circle land5;
+    @FXML
+    private Circle land6;
+    @FXML
+    private Circle cloud1;
+    @FXML
+    private Circle cloud2;
+    @FXML
+    private Circle cloud3;
+    @FXML
+    private Circle cloud4;
+    @FXML
     private Group earthObjectsGroup;
+    @FXML
+    private Group moonObjectsGroup;
     
     private double height;
     
@@ -213,9 +271,12 @@ public class FreeFallController implements Initializable {
         
         earthObjectsGroup.getChildren().addAll(building1, building2, building1Window, building2Window, vLine1, vLine2, vLine3, 
                 hLine1, hLine2, hLine3, hLine4, hLine5, hLine6, hLine7, hLine8, hLine9, hLine10, hLine11, hLine12, hLine13, 
-                hLine14, hLine15, hLine16, hLine17, hLine18, hLine19, hLine20, cloudCircle1, cloudCircle2, cloudCircle3, 
-                cloudCircle4, cloudCircle5, cloudCircle6, cloudCircle7, cloudCircle8);
-
+                hLine14, hLine15, hLine16, hLine17, hLine18, cloudCircle1, cloudCircle2, cloudCircle3, cloudCircle4, cloudCircle5, 
+                cloudCircle6, cloudCircle7, cloudCircle8, cloudCircle9, cloudCircle10, cloudCircle11, cloudCircle12, antenna1,
+                antenna2, outerDish1, outerDish2, outerDish3, outerDish4, innerDish1, innerDish2, innerDish3, innerDish4, kinetixLogoView);
+        
+        moonObjectsGroup.getChildren().addAll(moonFlag, moonFlagpole, moonFlagView, earth, land1, land2, land3, land4, land5, land6,
+                cloud1, cloud2, cloud3, cloud4);
         
         freeFallObject.translateYProperty().addListener(change -> {
             currentHeight = (freeFallObject.getTranslateY() / -10);
@@ -248,16 +309,19 @@ public class FreeFallController implements Initializable {
             if (earthRadioBtn.isSelected()) {
                 acceleration = MechanicsUtility.GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(true);
+                moonObjectsGroup.setVisible(false);
                 root.setStyle("");
                 freeFallObject.setStrokeWidth(0);
             } else if (moonRadioBtn.isSelected()) {
                 acceleration = MechanicsUtility.MOON_GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(false);
+                moonObjectsGroup.setVisible(true);
                 root.setStyle("-fx-background-color: black;");
                 freeFallObject.setStrokeWidth(2);
             } else {
                 acceleration = MechanicsUtility.MARS_GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(false);
+                moonObjectsGroup.setVisible(false);
                 root.setStyle("-fx-background-color: linear-gradient(to bottom, #ff933a, #9a5c2f);");
                 freeFallObject.setStrokeWidth(0);
             }
