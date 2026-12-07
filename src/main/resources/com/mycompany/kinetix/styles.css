@@ -85,9 +85,9 @@
 
 /*------------------------ Rotational Dynamics Page ---------------------------------------*/
 
-/* Same diagonal indigo gradient as the main menu */
+/* Soft indigo gradient, same colors as the main menu */
 .rot-page {
-    -fx-background-color: #FAF9F6;
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -kx-bg-start, -kx-bg-end);
 }
 
 /* Frosted panels holding the sliders and the readouts */
