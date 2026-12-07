@@ -122,24 +122,7 @@
                   </RadialGradient>
                </fill></Circle>
             <Rectangle fx:id="building1" arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="660.0" layoutX="210.0" layoutY="20.0" stroke="BLACK" strokeType="INSIDE" width="290.0" />
-            <Rectangle fx:id="building1Window" arcHeight="5.0" arcWidth="5.0" height="650.0" layoutX="220.0" layoutY="30.0" stroke="BLACK" strokeType="INSIDE" width="270.0">
-               <fill>
-                  <LinearGradient endX="0.2369668246445498" endY="0.5165876777251185">
-                     <stops>
-                        <Stop>
-                           <color>
-                              <Color red="1.0" green="1.0" blue="1.0" />
-                           </color>
-                        </Stop>
-                        <Stop offset="1.0">
-                           <color>
-                              <Color red="0.47685185074806213" green="0.7733024954795837" blue="1.0" />
-                           </color>
-                        </Stop>
-                     </stops>
-                  </LinearGradient>
-               </fill>
-            </Rectangle>
+            <Rectangle fx:id="building1Window" arcHeight="5.0" arcWidth="5.0" fill="#5c96bf" height="650.0" layoutX="220.0" layoutY="30.0" stroke="BLACK" strokeType="INSIDE" width="270.0" />
             <Line fx:id="hLine12" endX="268.0" layoutX="221.0" layoutY="630.0" />
             <Line fx:id="hLine11" endX="268.0" layoutX="221.0" layoutY="580.0" />
             <Line fx:id="hLine10" endX="268.0" layoutX="221.0" layoutY="530.0" />
@@ -154,43 +137,42 @@
             <Line fx:id="hLine1" endX="268.0" layoutX="221.0" layoutY="80.0" />
             <Line fx:id="vLine1" endY="650.0" layoutX="310.0" layoutY="31.0" />
             <Line fx:id="vLine2" endY="650.0" layoutX="400.0" layoutY="31.0" />
-            <Rectangle fx:id="building2" arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="460.0" layoutX="1126.0" layoutY="220.0" stroke="BLACK" strokeType="INSIDE" width="200.0" />
-            <Rectangle fx:id="building2Window" arcHeight="5.0" arcWidth="5.0" height="450.0" layoutX="1136.0" layoutY="230.0" stroke="BLACK" strokeType="INSIDE" width="180.0">
+            <Rectangle fx:id="building2" arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="460.0" layoutX="1126.0" layoutY="220.0" stroke="BLACK" strokeType="INSIDE" visible="false" width="200.0" />
+            <Rectangle fx:id="building2Window" arcHeight="5.0" arcWidth="5.0" height="450.0" layoutX="1136.0" layoutY="230.0" stroke="#c9cbcd" strokeType="INSIDE" strokeWidth="0.0" width="180.0">
                <fill>
                   <LinearGradient endX="0.2369668246445498" endY="0.5165876777251185">
                      <stops>
                         <Stop>
                            <color>
-                              <Color red="1.0" green="1.0" blue="1.0" />
+                              <Color red="0.8157894611358643" green="0.8157894611358643" blue="0.8157894611358643" />
                            </color>
                         </Stop>
                         <Stop offset="1.0">
                            <color>
-                              <Color red="0.47685185074806213" green="0.7733024954795837" blue="1.0" />
+                              <Color red="0.08552631735801697" green="0.4347587823867798" blue="0.6842105388641357" />
                            </color>
                         </Stop>
                      </stops>
                   </LinearGradient>
                </fill>
             </Rectangle>
-            <Line fx:id="hLine20" endX="178.0" layoutX="1137.0" layoutY="630.0" />
-            <Line fx:id="hLine19" endX="178.0" layoutX="1137.0" layoutY="580.0" />
-            <Line fx:id="hLine18" endX="178.0" layoutX="1137.0" layoutY="530.0" />
-            <Line fx:id="hLine17" endX="178.0" layoutX="1137.0" layoutY="480.0" />
-            <Line fx:id="hLine16" endX="178.0" layoutX="1137.0" layoutY="430.0" />
-            <Line fx:id="hLine15" endX="178.0" layoutX="1137.0" layoutY="380.0" />
-            <Line fx:id="hLine14" endX="178.0" layoutX="1137.0" layoutY="330.0" />
-            <Line fx:id="hLine13" endX="178.0" layoutX="1137.0" layoutY="280.0" />
-            <Line fx:id="vLine3" endY="449.0" layoutX="1226.0" layoutY="231.0" />
-            <Circle fx:id="cloudCircle1" fill="WHITE" layoutX="885.0" layoutY="130.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" />
-            <Circle fx:id="cloudCircle3" fill="WHITE" layoutX="920.0" layoutY="155.0" radius="35.0" stroke="WHITE" strokeType="INSIDE" />
-            <Circle fx:id="cloudCircle2" fill="WHITE" layoutX="925.0" layoutY="105.0" radius="40.0" stroke="WHITE" strokeType="INSIDE" />
-            <Circle fx:id="cloudCircle5" fill="WHITE" layoutX="965.0" layoutY="160.0" radius="40.0" stroke="WHITE" strokeType="INSIDE" />
-            <Circle fx:id="cloudCircle4" fill="WHITE" layoutX="980.0" layoutY="91.0" radius="40.0" stroke="WHITE" strokeType="INSIDE" />
-            <Circle fx:id="cloudCircle7" fill="WHITE" layoutX="1020.0" layoutY="145.0" radius="35.0" stroke="WHITE" strokeType="INSIDE" />
-            <Circle fx:id="cloudCircle6" fill="WHITE" layoutX="1030.0" layoutY="105.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" />
-            <Circle fx:id="cloudCircle8" fill="WHITE" layoutX="1055.0" layoutY="131.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle1" fill="WHITE" layoutX="717.0" layoutY="173.0" radius="43.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle3" fill="WHITE" layoutX="774.0" layoutY="200.0" radius="50.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle2" fill="WHITE" layoutX="760.0" layoutY="145.0" radius="53.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle5" fill="WHITE" layoutX="846.0" layoutY="216.0" radius="47.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle4" fill="WHITE" layoutX="810.0" layoutY="102.0" radius="47.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle7" fill="WHITE" layoutX="901.0" layoutY="187.0" radius="40.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle6" fill="WHITE" layoutX="861.0" layoutY="147.0" radius="70.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle8" fill="WHITE" layoutX="941.0" layoutY="149.0" radius="38.0" stroke="WHITE" strokeType="INSIDE" />
             <Group fx:id="earthObjectsGroup" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="450.0" layoutX="1136.0" layoutY="230.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="36.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="450.0" layoutX="1208.0" layoutY="230.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="36.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="450.0" layoutX="1280.0" layoutY="230.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="36.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="50.0" layoutX="1136.0" layoutY="580.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="180.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="50.0" layoutX="1136.0" layoutY="480.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="180.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="50.0" layoutX="1136.0" layoutY="380.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="180.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="50.0" layoutX="1136.0" layoutY="280.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="180.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="50.0" layoutX="1136.0" layoutY="180.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="180.0" />
          </children>
       </Pane>
    </center>

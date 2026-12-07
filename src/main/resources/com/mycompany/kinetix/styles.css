@@ -76,3 +76,12 @@
 .free-fall {
     -fx-background-color: rgb(200, 230, 255);
 }
+
+.free-fall-start-button {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+}
