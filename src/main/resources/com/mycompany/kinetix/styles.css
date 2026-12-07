@@ -486,3 +486,16 @@
     -fx-stroke-width: 3;
     -fx-stroke-line-cap: round;
 }
+
+/* Mountain range behind the grass: far = hazy blue, near = deeper blue, snow on the tall peaks */
+.twod-mountain-far {
+    -fx-fill: #a7bcea;
+}
+
+.twod-mountain-near {
+    -fx-fill: #7f9bd8;
+}
+
+.twod-snow {
+    -fx-fill: white;
+}

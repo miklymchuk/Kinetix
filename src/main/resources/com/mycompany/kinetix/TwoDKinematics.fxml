@@ -8,9 +8,11 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Polygon?>
 <?import javafx.scene.shape.Rectangle?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" styleClass="twod-page" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.TwoDKinematicsController">
@@ -18,7 +20,22 @@
       <Circle mouseTransparent="true" radius="96.0" styleClass="twod-sun" translateX="100.0" translateY="-150.0" BorderPane.alignment="CENTER" />
    </left>
    <bottom>
-      <Pane fx:id="groundLevel" prefHeight="200.0" styleClass="twod-ground" BorderPane.alignment="CENTER">
+      <StackPane>
+         <children>
+            <Pane mouseTransparent="true">
+               <children>
+                  <Polygon points="-40.0, 85.0, 145.0, -107.0, 303.0, 77.0, 487.0, -36.0, 628.0, 77.0, 788.0, -35.0, 924.0, 85.0, 1073.0, -24.0, 1208.0, 74.0, 1389.0, 2.0, 1557.0, 92.0, 1715.0, -28.0, 1884.0, 141.0, 2067.0, -123.0, 2201.0, 135.0, 2201.0, 206.0, -40.0, 206.0" styleClass="twod-mountain-far" />
+                  <Polygon points="145.0, -107.0, 182.9, -62.8, 158.3, -78.3, 149.1, -66.8, 129.5, -76.4, 100.6, -60.9" styleClass="twod-snow" />
+                  <Polygon points="2067.0, -123.0, 2099.2, -61.1, 2078.3, -77.3, 2070.8, -80.8, 2051.6, -75.9, 2023.1, -59.6" styleClass="twod-snow" />
+                  <Polygon points="-40.0, 170.0, 67.0, -10.0, 177.0, 134.0, 273.0, 3.0, 397.0, 152.0, 520.0, 27.0, 668.0, 160.0, 796.0, 73.0, 931.0, 154.0, 1057.0, 102.0, 1194.0, 167.0, 1318.0, 19.0, 1430.0, 146.0, 1560.0, -5.0, 1660.0, 127.0, 1771.0, 62.0, 1914.0, 158.0, 2041.0, 66.0, 2137.0, 168.0, 2137.0, 206.0, -40.0, 206.0" styleClass="twod-mountain-near" />
+                  <Polygon points="67.0, -10.0, 93.4, 24.6, 76.2, 14.0, 69.6, 17.6, 58.0, 22.6, 41.3, 33.2" styleClass="twod-snow" />
+                  <Polygon points="273.0, 3.0, 302.8, 38.8, 283.4, 28.8, 275.6, 28.9, 264.9, 24.5, 250.0, 34.4" styleClass="twod-snow" />
+                  <Polygon points="520.0, 27.0, 555.5, 58.9, 532.4, 50.2, 523.3, 49.8, 509.7, 48.2, 490.5, 57.0" styleClass="twod-snow" />
+                  <Polygon points="1318.0, 19.0, 1344.9, 49.5, 1327.4, 40.3, 1320.8, 42.8, 1307.6, 45.4, 1288.2, 54.5" styleClass="twod-snow" />
+                  <Polygon points="1560.0, -5.0, 1584.0, 26.7, 1568.4, 16.3, 1562.8, 21.9, 1549.1, 20.9, 1528.8, 31.2" styleClass="twod-snow" />
+               </children>
+            </Pane>
+      <Pane fx:id="groundLevel" prefHeight="200.0" styleClass="twod-ground">
          <children>
             <Line endX="-28.0" endY="46.75732421875" layoutX="53.0" layoutY="147.0" startX="2.5" stroke="#865f41" strokeWidth="6.0">
                <effect>
@@ -63,6 +80,8 @@
             <Label layoutX="4.0" layoutY="111.0" text="Click me!" />
          </children>
       </Pane>
+         </children>
+      </StackPane>
    </bottom>
    <top>
       <Pane prefHeight="160.0" BorderPane.alignment="CENTER">
