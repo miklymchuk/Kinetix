@@ -1,20 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Polygon?>
 <?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.TwoDKinematicsController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" styleClass="twod-page" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.TwoDKinematicsController">
+   <left>
+      <Circle mouseTransparent="true" radius="96.0" styleClass="twod-sun" translateX="100.0" translateY="-150.0" BorderPane.alignment="CENTER" />
+   </left>
    <bottom>
-      <Pane fx:id="groundLevel" prefHeight="200.0" BorderPane.alignment="CENTER">
+      <StackPane>
+         <children>
+            <Pane mouseTransparent="true">
+               <children>
+                  <Polygon points="-40.0, 85.0, 145.0, -107.0, 303.0, 77.0, 487.0, -36.0, 628.0, 77.0, 788.0, -35.0, 924.0, 85.0, 1073.0, -24.0, 1208.0, 74.0, 1389.0, 2.0, 1557.0, 92.0, 1715.0, -28.0, 1884.0, 141.0, 2067.0, -123.0, 2201.0, 135.0, 2201.0, 206.0, -40.0, 206.0" styleClass="twod-mountain-far" />
+                  <Polygon points="145.0, -107.0, 182.9, -62.8, 158.3, -78.3, 149.1, -66.8, 129.5, -76.4, 100.6, -60.9" styleClass="twod-snow" />
+                  <Polygon points="2067.0, -123.0, 2099.2, -61.1, 2078.3, -77.3, 2070.8, -80.8, 2051.6, -75.9, 2023.1, -59.6" styleClass="twod-snow" />
+                  <Polygon points="-40.0, 170.0, 67.0, -10.0, 177.0, 134.0, 273.0, 3.0, 397.0, 152.0, 520.0, 27.0, 668.0, 160.0, 796.0, 73.0, 931.0, 154.0, 1057.0, 102.0, 1194.0, 167.0, 1318.0, 19.0, 1430.0, 146.0, 1560.0, -5.0, 1660.0, 127.0, 1771.0, 62.0, 1914.0, 158.0, 2041.0, 66.0, 2137.0, 168.0, 2137.0, 206.0, -40.0, 206.0" styleClass="twod-mountain-near" />
+                  <Polygon points="67.0, -10.0, 93.4, 24.6, 76.2, 14.0, 69.6, 17.6, 58.0, 22.6, 41.3, 33.2" styleClass="twod-snow" />
+                  <Polygon points="273.0, 3.0, 302.8, 38.8, 283.4, 28.8, 275.6, 28.9, 264.9, 24.5, 250.0, 34.4" styleClass="twod-snow" />
+                  <Polygon points="520.0, 27.0, 555.5, 58.9, 532.4, 50.2, 523.3, 49.8, 509.7, 48.2, 490.5, 57.0" styleClass="twod-snow" />
+                  <Polygon points="1318.0, 19.0, 1344.9, 49.5, 1327.4, 40.3, 1320.8, 42.8, 1307.6, 45.4, 1288.2, 54.5" styleClass="twod-snow" />
+                  <Polygon points="1560.0, -5.0, 1584.0, 26.7, 1568.4, 16.3, 1562.8, 21.9, 1549.1, 20.9, 1528.8, 31.2" styleClass="twod-snow" />
+               </children>
+            </Pane>
+      <Pane fx:id="groundLevel" prefHeight="200.0" styleClass="twod-ground">
          <children>
             <Line endX="-28.0" endY="46.75732421875" layoutX="53.0" layoutY="147.0" startX="2.5" stroke="#865f41" strokeWidth="6.0">
                <effect>
@@ -24,11 +45,13 @@
             <Rectangle fx:id="cannon" arcHeight="500.0" arcWidth="10.0" fill="DODGERBLUE" height="83.0" layoutX="57.0" layoutY="105.0" onMouseClicked="#cannonClicked" rotate="25.0" stroke="BLACK" strokeType="INSIDE" width="44.0">
                <effect>
                   <DropShadow />
-               </effect></Rectangle>
+               </effect>
+            </Rectangle>
             <Circle layoutX="66.0" layoutY="170.0" radius="27.0" stroke="BLACK" strokeType="INSIDE">
                <effect>
                   <DropShadow />
-               </effect></Circle>
+               </effect>
+            </Circle>
             <Circle fill="#6a7880" layoutX="66.0" layoutY="170.0" radius="19.0" stroke="BLACK" strokeType="INSIDE">
                <effect>
                   <DropShadow />
@@ -54,79 +77,59 @@
                   <DropShadow />
                </effect>
             </Line>
+            <Label layoutX="4.0" layoutY="111.0" text="Click me!" />
          </children>
       </Pane>
+         </children>
+      </StackPane>
    </bottom>
    <top>
-      <Pane BorderPane.alignment="CENTER">
+      <Pane prefHeight="160.0" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="818.0" text="2D Kinematics">
-               <font>
-                  <Font size="48.0" />
-               </font>
-            </Label>
-            <VBox layoutX="266.0" layoutY="3.0" prefHeight="225.0" prefWidth="442.0">
+            <Button fx:id="returnBtn" layoutX="45.0" layoutY="26.0" mnemonicParsing="false" onAction="#returnBtnPressed" prefHeight="64.0" prefWidth="220.0" styleClass="twod-secondary-button" text="Return" />
+            <Label alignment="CENTER" layoutX="660.0" layoutY="14.0" prefWidth="600.0" styleClass="twod-title" text="2D Kinematics" />
+            <HBox alignment="CENTER" layoutX="452.0" layoutY="88.0" spacing="30.0" styleClass="twod-card">
                <children>
-                  <Label fx:id="height" text="Height: ">
-                     <font>
-                        <Font size="40.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="velocity" text="Velocity:">
-                     <font>
-                        <Font size="40.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="acceleration" text="Acceleration: 9.8 m/s²">
-                     <font>
-                        <Font size="40.0" />
-                     </font>
-                  </Label>
+                  <Label fx:id="height" prefWidth="300.0" styleClass="twod-readout" text="Height: " />
+                  <Label fx:id="velocity" prefWidth="300.0" styleClass="twod-readout" text="Velocity:" />
+                  <Label fx:id="acceleration" prefWidth="300.0" styleClass="twod-readout" text="Acceleration: 9.8 m/s²" />
                </children>
-            </VBox>
-            <Button fx:id="returnBtn" layoutX="9.0" layoutY="7.0" mnemonicParsing="false" onAction="#returnBtnPressed" prefHeight="60.0" prefWidth="117.0" text="Return">
-               <font>
-                  <Font size="27.0" />
-               </font>
-            </Button>
+               <padding>
+                  <Insets bottom="10.0" left="28.0" right="28.0" top="10.0" />
+               </padding>
+            </HBox>
+            <HBox alignment="CENTER_RIGHT" layoutX="1300.0" layoutY="26.0" prefWidth="575.0" spacing="14.0">
+               <children>
+                  <Button fx:id="playBtn" mnemonicParsing="false" onAction="#playBtnPressed" prefHeight="64.0" prefWidth="180.0" styleClass="twod-primary-button" text="Play" />
+                  <Button fx:id="pauseBtn" mnemonicParsing="false" onAction="#pauseBtnPressed" prefHeight="64.0" prefWidth="180.0" styleClass="twod-secondary-button" text="Pause" />
+                  <Button fx:id="resetBtn" mnemonicParsing="false" onAction="#resetBtnPressed" prefHeight="64.0" prefWidth="180.0" styleClass="twod-secondary-button" text="Reset" />
+               </children>
+            </HBox>
          </children>
       </Pane>
    </top>
    <right>
-      <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" maxHeight="-Infinity" spacing="36.0" styleClass="twod-card" BorderPane.alignment="TOP_CENTER">
          <children>
-            <Slider fx:id="angleSlider" layoutX="38.0" layoutY="62.0" orientation="VERTICAL" prefHeight="415.0" prefWidth="70.0" showTickLabels="true" showTickMarks="true" />
-            <Slider fx:id="velocitySlider" layoutX="92.0" layoutY="62.0" orientation="VERTICAL" prefHeight="415.0" prefWidth="70.0" showTickLabels="true" showTickMarks="true" />
-            <Label fx:id="angleSliderLabel" layoutX="31.0" layoutY="31.0" prefHeight="28.0" prefWidth="78.0" text="Angle">
-               <font>
-                  <Font size="19.0" />
-               </font>
-            </Label>
-            <Label fx:id="velocitySliderLabel" layoutX="94.0" layoutY="31.0" prefHeight="28.0" prefWidth="78.0" text="Velocity">
-               <font>
-                  <Font size="19.0" />
-               </font>
-            </Label>
-            <VBox layoutX="-66.0" layoutY="144.0" pickOnBounds="false" prefHeight="200.0" prefWidth="137.0" spacing="20.0">
+            <VBox alignment="CENTER" spacing="10.0">
                <children>
-                  <Button fx:id="playBtn" mnemonicParsing="false" onAction="#playBtnPressed" text="Play">
-                     <font>
-                        <Font size="23.0" />
-                     </font>
-                  </Button>
-                  <Button fx:id="pauseBtn" mnemonicParsing="false" onAction="#pauseBtnPressed" text="Pause">
-                     <font>
-                        <Font size="23.0" />
-                     </font>
-                  </Button>
-                  <Button fx:id="resetBtn" mnemonicParsing="false" onAction="#resetBtnPressed" text="Reset">
-                     <font>
-                        <Font size="23.0" />
-                     </font>
-                  </Button>
+                  <Label fx:id="angleSliderLabel" styleClass="twod-label" text="Angle" />
+                  <Slider fx:id="angleSlider" orientation="VERTICAL" prefHeight="300.0" showTickLabels="true" showTickMarks="true" styleClass="twod-slider" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" spacing="10.0">
+               <children>
+                  <Label fx:id="velocitySliderLabel" styleClass="twod-label" text="Velocity" />
+                  <Slider fx:id="velocitySlider" orientation="VERTICAL" prefHeight="300.0" showTickLabels="true" showTickMarks="true" styleClass="twod-slider" />
                </children>
             </VBox>
          </children>
-      </Pane>
+         <padding>
+            <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+         </padding>
+         <BorderPane.margin>
+            <Insets bottom="10.0" right="40.0" />
+         </BorderPane.margin>
+      </HBox>
    </right>
 </BorderPane>

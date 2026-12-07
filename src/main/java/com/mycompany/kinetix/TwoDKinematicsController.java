@@ -69,7 +69,7 @@ public class TwoDKinematicsController implements Initializable {
     private boolean paused = false;
 
     private static final double BALL_RADIUS = 19;
-    private static final int MAX_BALLS_IN_SCENE = 50;
+    private static final int MAX_BALLS_IN_SCENE = 5;
 
     private static final double PIXELS_PER_METER = 20;
     private static final double MAX_ANGLE = 90;

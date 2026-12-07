@@ -4,8 +4,12 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.animation.Animation;
+import javafx.animation.FadeTransition;
+import javafx.animation.PauseTransition;
 import javafx.animation.ParallelTransition;
 import javafx.animation.RotateTransition;
+import javafx.animation.ScaleTransition;
+import javafx.animation.SequentialTransition;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -15,6 +19,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.scene.shape.Arc;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Polygon;
 import javafx.stage.Stage;
@@ -47,6 +54,31 @@ public class CarSimulationController implements Initializable {
 
     @FXML
     private Circle wheel2;
+
+    @FXML
+    private Button hornBtn;
+
+    @FXML
+    private Arc hornWave1;
+
+    @FXML
+    private Arc hornWave2;
+
+    @FXML
+    private Arc hornWave3;
+
+    private SequentialTransition hornAnimation;
+    
+    private MediaPlayer beepSound;
+
+    @FXML
+    void hornBtnPressed(ActionEvent event) {
+        if (beepSound != null) {
+            beepSound.stop();
+            beepSound.play();
+        }
+        hornAnimation();
+    }
 
     @FXML
     void pauseBtnPressed(ActionEvent event) {
@@ -112,6 +144,13 @@ public class CarSimulationController implements Initializable {
         rotatingWheel2.setInterpolator(MechanicsUtility.accelerationInterpolator);
         
         accelerationSliderLabel.textProperty().bind(accelerationSlider.valueProperty().asString("%.1f m/s²"));
+        //Source: https://youtu.be/pNoGHcIHzYo?si=6q5MYn2D-Qcicfs7
+        URL soundLink = getClass().getResource("/com/mycompany/kinetix/sounds/carSound.mp3");
+
+        if (soundLink != null) {
+            Media media = new Media(soundLink.toExternalForm());
+            beepSound = new MediaPlayer(media);
+        }
     }
     
     /**
@@ -160,6 +199,44 @@ public class CarSimulationController implements Initializable {
         movingCar.setOnFinished(event -> accelerationSlider.setDisable(false));
     }
     
+    /**
+     * plays the "beep beep" animation: the button pops and the sound waves
+     * light up outward, twice, with a short gap in between
+     */
+    private void hornAnimation() {
+        if (hornAnimation != null) {
+            hornAnimation.stop();
+        }
+        hornAnimation = new SequentialTransition(
+                singleBeep(),
+                new PauseTransition(Duration.millis(110)),
+                singleBeep());
+        hornAnimation.play();
+    }
+
+    /**
+     * one beep: the button pops and the three waves flash from inner to outer
+     * @return the animation for a single beep
+     */
+    private ParallelTransition singleBeep() {
+        ScaleTransition pop = new ScaleTransition(Duration.millis(90), hornBtn);
+        pop.setToX(1.10);
+        pop.setToY(1.10);
+        pop.setAutoReverse(true);
+        pop.setCycleCount(2);
+
+        ParallelTransition beep = new ParallelTransition(pop);
+        Arc[] waves = {hornWave1, hornWave2, hornWave3};
+        for (int i = 0; i < waves.length; i++) {
+            FadeTransition flash = new FadeTransition(Duration.millis(200), waves[i]);
+            flash.setFromValue(1.0);
+            flash.setToValue(0.2);
+            flash.setDelay(Duration.millis(i * 50));
+            beep.getChildren().add(flash);
+        }
+        return beep;
+    }
+
     /**
      * switches the scene of the stage
      * @param fxml the fxml file
