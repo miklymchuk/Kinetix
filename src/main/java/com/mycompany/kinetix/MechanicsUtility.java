@@ -29,8 +29,8 @@ public class MechanicsUtility {
     /**
      * calculates the final position of an object with a constant velocity
      * @param v the velocity
-     * @param a the time
-     * @return the time
+     * @param t the time
+     * @return the final position
      */
     public static double finalPosition(double v, double t) {
         return v * t;
