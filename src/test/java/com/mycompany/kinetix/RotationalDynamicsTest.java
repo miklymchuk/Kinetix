@@ -15,7 +15,6 @@ import org.junit.jupiter.api.Test;
 public class RotationalDynamicsTest {
     private static final double DELTA = 1e-9; // to set a margin of error when comparing two double values
 
-    
     // torque tests
     
     @Test
