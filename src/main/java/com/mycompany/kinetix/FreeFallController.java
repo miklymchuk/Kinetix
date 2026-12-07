@@ -25,6 +25,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Ellipse;
 import javafx.scene.shape.Line;
+import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -190,13 +191,19 @@ public class FreeFallController implements Initializable {
     @FXML
     private Circle land6;
     @FXML
-    private Circle cloud1;
+    private Ellipse cloud1;
     @FXML
-    private Circle cloud2;
+    private Ellipse cloud2;
     @FXML
-    private Circle cloud3;
+    private Ellipse cloud3;
     @FXML
-    private Circle cloud4;
+    private Ellipse cloud4;
+    @FXML
+    private Ellipse cloud5;
+    @FXML
+    private Circle sun;
+    @FXML
+    private Polygon marsMountains;
     @FXML
     private Group earthObjectsGroup;
     @FXML
@@ -276,7 +283,7 @@ public class FreeFallController implements Initializable {
                 antenna2, outerDish1, outerDish2, outerDish3, outerDish4, innerDish1, innerDish2, innerDish3, innerDish4, kinetixLogoView);
         
         moonObjectsGroup.getChildren().addAll(moonFlag, moonFlagpole, moonFlagView, earth, land1, land2, land3, land4, land5, land6,
-                cloud1, cloud2, cloud3, cloud4);
+                cloud1, cloud2, cloud3, cloud4, cloud5);
         
         freeFallObject.translateYProperty().addListener(change -> {
             currentHeight = (freeFallObject.getTranslateY() / -10);
@@ -310,18 +317,24 @@ public class FreeFallController implements Initializable {
                 acceleration = MechanicsUtility.GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(true);
                 moonObjectsGroup.setVisible(false);
+                sun.setVisible(true);
+                marsMountains.setVisible(false);
                 root.setStyle("");
                 freeFallObject.setStrokeWidth(0);
             } else if (moonRadioBtn.isSelected()) {
                 acceleration = MechanicsUtility.MOON_GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(false);
                 moonObjectsGroup.setVisible(true);
+                sun.setVisible(true);
+                marsMountains.setVisible(false);
                 root.setStyle("-fx-background-color: black;");
                 freeFallObject.setStrokeWidth(2);
             } else {
                 acceleration = MechanicsUtility.MARS_GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(false);
                 moonObjectsGroup.setVisible(false);
+                marsMountains.setVisible(true);
+                sun.setVisible(false);
                 root.setStyle("-fx-background-color: linear-gradient(to bottom, #ff933a, #9a5c2f);");
                 freeFallObject.setStrokeWidth(0);
             }

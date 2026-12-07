@@ -7,6 +7,7 @@
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.effect.BoxBlur?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -20,10 +21,11 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Ellipse?>
 <?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Polygon?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" styleClass="free-fall" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.FreeFallController">
+<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" styleClass="free-fall" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.FreeFallController">
    <right>
       <VBox fx:id="fieldsBox" alignment="CENTER" prefHeight="200.0" prefWidth="400.0" spacing="25.0" BorderPane.alignment="CENTER">
          <children>
@@ -107,6 +109,11 @@
    <center>
       <Pane fx:id="simulationPane" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
+            <Circle fx:id="cloudCircle12" fill="WHITE" layoutX="663.0" layoutY="312.0" radius="34.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle9" fill="WHITE" layoutX="663.0" layoutY="271.0" radius="41.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle10" fill="WHITE" layoutX="629.0" layoutY="292.0" radius="34.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle11" fill="WHITE" layoutX="703.0" layoutY="292.0" radius="34.0" stroke="WHITE" strokeType="INSIDE" />
+            <Polygon fx:id="marsMountains" fill="#d68127" layoutX="155.0" layoutY="641.0" points="-50.0, 40.0, 1329.0, 40.0, 1218.0, 7.5, 1121.0, -88.5, 1054.0, -49.5, 947.0, -151.5, 885.0, -88.5, 773.0, -235.5, 701.0, -169.5, 627.0, -267.5, 568.0, -194.5, 508.0, -295.0, 422.0, -151.5, 365.0, -243.5, 267.0, -94.5, 220.0, -194.5, 122.0, -151.5, 76.0, -49.5, 18.0, -110.5, -27.0, -60.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" visible="false" />
             <Circle fx:id="freeFallObject" centerX="760.0" centerY="630.0" radius="50.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0">
                <fill>
                   <RadialGradient centerX="0.30662983425414364" centerY="0.2725118483412322" radius="0.5">
@@ -202,10 +209,6 @@
             <Ellipse fx:id="innerDish3" fill="#d0d0d0" layoutX="1211.0" layoutY="183.0" radiusX="12.0" radiusY="15.0" stroke="BLACK" strokeType="INSIDE" />
             <Ellipse fx:id="outerDish4" fill="WHITE" layoutX="1242.0" layoutY="198.0" radiusX="15.0" radiusY="19.0" stroke="BLACK" strokeType="INSIDE" />
             <Ellipse fx:id="innerDish4" fill="#d0d0d0" layoutX="1242.0" layoutY="198.0" radiusX="12.0" radiusY="15.0" stroke="BLACK" strokeType="INSIDE" />
-            <Circle fx:id="cloudCircle9" fill="WHITE" layoutX="663.0" layoutY="271.0" radius="41.0" stroke="WHITE" strokeType="INSIDE" />
-            <Circle fx:id="cloudCircle11" fill="WHITE" layoutX="703.0" layoutY="292.0" radius="34.0" stroke="WHITE" strokeType="INSIDE" />
-            <Circle fx:id="cloudCircle12" fill="WHITE" layoutX="663.0" layoutY="312.0" radius="34.0" stroke="WHITE" strokeType="INSIDE" />
-            <Circle fx:id="cloudCircle10" fill="WHITE" layoutX="629.0" layoutY="292.0" radius="34.0" stroke="WHITE" strokeType="INSIDE" />
             <ImageView fx:id="kinetixLogoView" fitHeight="223.0" fitWidth="209.0" layoutX="254.0" layoutY="145.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@logo.png" />
@@ -219,17 +222,39 @@
                </image>
             </ImageView>
             <Group fx:id="moonObjectsGroup" visible="false" />
-            <Circle fx:id="earth" fill="#3899f5" layoutX="1085.0" layoutY="106.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Circle fx:id="earth" layoutX="1085.0" layoutY="106.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
+               <fill>
+                  <RadialGradient centerX="0.26243093922651933" centerY="0.476303317535545" radius="0.5">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.5138888955116272" green="0.759113073348999" blue="0.9736841917037964" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.1568627506494522" green="0.5176470875740051" blue="0.8549019694328308" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </RadialGradient>
+               </fill></Circle>
             <Circle fx:id="land1" fill="#319022" layoutX="1022.0" layoutY="61.0" radius="23.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
             <Circle fx:id="land2" fill="#319022" layoutX="1010.0" layoutY="79.0" radius="19.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
             <Circle fx:id="land3" fill="#319022" layoutX="1023.0" layoutY="130.0" radius="33.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
             <Circle fx:id="land4" fill="#319022" layoutX="1045.0" layoutY="167.0" radius="27.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
             <Circle fx:id="land5" fill="#319022" layoutX="1139.0" layoutY="88.0" radius="43.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
             <Circle fx:id="land6" fill="#319022" layoutX="1143.0" layoutY="138.0" radius="33.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
-            <Circle fx:id="cloud1" fill="#fefffe" layoutX="1039.0" layoutY="89.0" radius="27.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
-            <Circle fx:id="cloud2" fill="#fefffe" layoutX="1045.0" layoutY="145.0" radius="17.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
-            <Circle fx:id="cloud3" fill="#fefffe" layoutX="1060.0" layoutY="158.0" radius="11.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
-            <Circle fx:id="cloud4" fill="#fefffe" layoutX="1126.0" layoutY="72.0" radius="27.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Circle fx:id="sun" fill="YELLOW" layoutX="98.0" layoutY="64.0" radius="59.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
+               <effect>
+                  <BoxBlur height="25.0" width="25.0" />
+               </effect>
+            </Circle>
+            <Ellipse fx:id="cloud1" fill="WHITE" layoutX="1031.0" layoutY="80.0" opacity="0.85" radiusX="14.0" radiusY="24.0" rotate="21.4" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Ellipse fx:id="cloud2" fill="WHITE" layoutX="1049.0" layoutY="140.0" opacity="0.85" radiusX="14.0" radiusY="14.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Ellipse fx:id="cloud3" fill="#ebebeb" layoutX="1058.0" layoutY="158.0" opacity="0.85" radiusX="10.0" radiusY="11.0" rotate="-29.4" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Ellipse fx:id="cloud4" fill="WHITE" layoutX="1134.0" layoutY="78.0" opacity="0.85" radiusX="22.0" radiusY="31.0" rotate="-21.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Ellipse fx:id="cloud5" fill="WHITE" layoutX="1157.0" layoutY="123.0" opacity="0.85" radiusX="21.0" radiusY="18.0" rotate="41.2" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
          </children>
       </Pane>
    </center>
