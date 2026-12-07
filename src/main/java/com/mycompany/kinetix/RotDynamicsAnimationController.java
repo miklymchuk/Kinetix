@@ -7,6 +7,7 @@ package com.mycompany.kinetix;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.animation.AnimationTimer;
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -14,11 +15,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.media.AudioClip;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.StrokeLineCap;
+import javafx.util.Duration;
 
 /**
  * FXML Controller class
@@ -74,6 +77,15 @@ public class RotDynamicsAnimationController extends SimulationController {
     private long lastNanos;
     private boolean paused = false;
 
+    // The sound has two parts: a short "spin-up" that lasts about as long as the pull,
+    // then a seamless loop that keeps going while the wheel keeps spinning.
+    // AudioClip is used because it starts instantly and loops without gaps.
+    private static final double SPIN_UP_SECONDS = 0.85;   // length of wheelSpinStart.wav
+    private static final double SOUND_OVERLAP_SECONDS = 0.04;   // the loop starts this early, under the end of the spin-up
+    private AudioClip spinUpSound;
+    private AudioClip spinLoopSound;
+    private PauseTransition loopHandoff;
+
     private final AnimationTimer timer = new AnimationTimer() {
         @Override
         public void handle(long now) {
@@ -104,6 +116,17 @@ public class RotDynamicsAnimationController extends SimulationController {
         ropeHalfStroke = ropeArc.getStrokeWidth() / 2.0;
 
         buildRopeTexture();
+
+        URL spinUpLink = getClass().getResource("/com/mycompany/kinetix/sounds/wheelSpinStart.wav");
+        URL spinLoopLink = getClass().getResource("/com/mycompany/kinetix/sounds/wheelSpinLoop.wav");
+        if (spinUpLink != null && spinLoopLink != null) {
+            spinUpSound = new AudioClip(spinUpLink.toExternalForm());
+            spinLoopSound = new AudioClip(spinLoopLink.toExternalForm());
+            spinLoopSound.setCycleCount(AudioClip.INDEFINITE);
+            // start the loop just before the spin-up ends, so there is no gap between them
+            loopHandoff = new PauseTransition(Duration.seconds(SPIN_UP_SECONDS - SOUND_OVERLAP_SECONDS));
+            loopHandoff.setOnFinished(e -> spinLoopSound.play());
+        }
 
         defaultRadius = radiusSlider.getValue();
         defaultForce = forceSlider.getValue();
@@ -293,7 +316,46 @@ public class RotDynamicsAnimationController extends SimulationController {
     @Override
     protected void returnBtnPressed(ActionEvent event) {
         timer.stop();
+        stopWheelSound();
         super.returnBtnPressed(event);
+    }
+
+    /**
+     * stops the wheel sound
+     */
+    private void stopWheelSound() {
+        if (spinUpSound != null) {
+            loopHandoff.stop();
+            spinUpSound.stop();
+            spinLoopSound.stop();
+        }
+    }
+
+    /**
+     * starts the sound from the beginning: spin-up first, then the loop
+     */
+    private void startWheelSound() {
+        if (spinUpSound != null) {
+            stopWheelSound();
+            spinUpSound.play();
+            loopHandoff.playFromStart();
+        }
+    }
+
+    /**
+     * silences the sound (an AudioClip cannot be paused, only stopped)
+     */
+    private void pauseWheelSound() {
+        stopWheelSound();
+    }
+
+    /**
+     * brings the sound back after a pause: straight into the loop, since the wheel is already spinning
+     */
+    private void resumeWheelSound() {
+        if (spinUpSound != null) {
+            spinLoopSound.play();
+        }
     }
 
     @Override
@@ -308,6 +370,7 @@ public class RotDynamicsAnimationController extends SimulationController {
             paused = false;
             lastNanos = 0;
             timer.start();
+            resumeWheelSound();
             return;
         }
 
@@ -324,12 +387,14 @@ public class RotDynamicsAnimationController extends SimulationController {
 
         setControlsLocked(true);
         timer.start();
+        startWheelSound();
     }
 
     @Override
     public void pause() {
         timer.stop();
         paused = true;
+        pauseWheelSound();
     }
 
 
@@ -337,6 +402,7 @@ public class RotDynamicsAnimationController extends SimulationController {
     public void reset() {
         timer.stop();
         paused = false;
+        stopWheelSound();
         alpha = 0;
         omega = 0;
         wheelAngle = 0;
