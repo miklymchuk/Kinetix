@@ -1,6 +1,5 @@
 package com.mycompany.kinetix;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.animation.Animation;
@@ -13,9 +12,6 @@ import javafx.animation.SequentialTransition;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
@@ -24,10 +20,9 @@ import javafx.scene.media.MediaPlayer;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Polygon;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class CarSimulationController implements Initializable {
+public class CarSimulationController extends SimulationController {
 
     @FXML
     private Label accelerationSliderLabel;
@@ -44,7 +39,6 @@ public class CarSimulationController implements Initializable {
     @FXML
     private Button resetBtn;
     
-    @FXML Button returnBtn;
 
     @FXML
     private Slider accelerationSlider;
@@ -80,15 +74,15 @@ public class CarSimulationController implements Initializable {
         hornAnimation();
     }
 
-    @FXML
-    void pauseBtnPressed(ActionEvent event) {
+    @Override
+    public void pause() {
         if (movingCar != null) {
             movingCar.pause();
         }
     }
 
-    @FXML
-    void playBtnPressed(ActionEvent event) {
+    @Override
+    public void play() {
         if (movingCar != null && movingCar.getStatus() == Animation.Status.RUNNING) {
             return;
         }
@@ -101,8 +95,8 @@ public class CarSimulationController implements Initializable {
         carMovement();
     }
 
-    @FXML
-    void resetBtnPressed(ActionEvent event) {
+    @Override
+    public void reset() {
         if (movingCar != null) {
             movingCar.stop();
         }
@@ -114,10 +108,10 @@ public class CarSimulationController implements Initializable {
         wheel2.setRotate(0);
         accelerationSlider.setDisable(false);
     }
-    
-    @FXML
-    void returnBtnPressed(ActionEvent event) {
-        switchScene("linearMotionSelection.fxml");
+
+    @Override
+    protected String getParentPage() {
+        return "linearMotionSelection.fxml";
     }
 
     private TranslateTransition movingCarBody = new TranslateTransition();
@@ -235,20 +229,5 @@ public class CarSimulationController implements Initializable {
             beep.getChildren().add(flash);
         }
         return beep;
-    }
-
-    /**
-     * switches the scene of the stage
-     * @param fxml the fxml file
-     */
-    public void switchScene(String fxml) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-            Stage stage = (Stage) returnBtn.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 }

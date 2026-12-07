@@ -1,14 +1,10 @@
 package com.mycompany.kinetix;
 
-import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.stage.Stage;
 
-public class SelectPageController {
+public class SelectPageController extends PageController {
 
     @FXML
     private Button linMomentumButton;
@@ -27,41 +23,27 @@ public class SelectPageController {
     
     @FXML
     void linMomentumButtonPressed(ActionEvent event) {
-        switchScene("linearMomentum.fxml");
+        switchScene("linearMomentum.fxml", returnButton);
     }
 
     @FXML
     void linearMotionButtonPressed(ActionEvent event) {
-        switchScene("linearMotionSelection.fxml");
+        switchScene("linearMotionSelection.fxml", returnButton);
     }
 
     @FXML
     void projectileMotionButtonPressed(ActionEvent event) {
-        switchScene("TwoDKinematics.fxml");
+        switchScene("TwoDKinematics.fxml", returnButton);
     }
 
     @FXML
     void rotDynamicsButtonPressed(ActionEvent event) {
-         switchScene("RotDynamicsAnimation.fxml");
+         switchScene("RotDynamicsAnimation.fxml", returnButton);
     }
     
     @FXML
     public void returnButtonPressed(ActionEvent event) {
-        switchScene("MainMenu.fxml");
+        switchScene("MainMenu.fxml", returnButton);
     }
     
-    /**
-     * switches the scene of the stage
-     * @param fxml the FXML file
-     */
-    public void switchScene(String fxml) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-            Stage stage = (Stage) returnButton.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 }

@@ -1,14 +1,11 @@
 package com.mycompany.kinetix;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.animation.Animation;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
@@ -20,10 +17,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class FreeFallController implements Initializable {
+public class FreeFallController extends SimulationController {
 
     @FXML
     private BorderPane root;
@@ -64,8 +60,6 @@ public class FreeFallController implements Initializable {
     @FXML
     private Button resetBtn;
     @FXML
-    private Button exitBtn;
-    @FXML
     private ToggleGroup gravityButtons;
     
     private double height;
@@ -84,8 +78,12 @@ public class FreeFallController implements Initializable {
     
     long startTime = System.currentTimeMillis();
     
-    @FXML
-    private void startButtonPressed(ActionEvent event) {
+    @Override
+    public void play() {
+        if (animation.getStatus() == Animation.Status.PAUSED) {
+            animation.play();
+            return;
+        }
         freeFallObject.setTranslateY(height * -10);
         time = MechanicsUtility.time(height, acceleration);
         animation.setNode(freeFallObject);
@@ -95,36 +93,31 @@ public class FreeFallController implements Initializable {
         animation.setInterpolator(MechanicsUtility.accelerationInterpolator);
         animation.play();
     }
+
+    @Override
+    public void pause() {
+        animation.pause();
+    }
+
     
-    @FXML
-    private void resetButtonPressed(ActionEvent event) {
+    @Override
+    public void reset() {
         animation.stop();
         freeFallObject.setTranslateY(0);
         heightInfo.setText("Height: 0m");
         velocityInfo.setText("Velocity: 0m/s");
         accelerationInfo.setText("Acceleration: 0m/s²");
-        
     }
-    
-    @FXML
-    private void returnButtonPressed(ActionEvent event) {
-        switchScene("linearMotionSelection.fxml");
+
+    @Override
+    protected String getParentPage() {
+        return "linearMotionSelection.fxml";
     }
+
     
-    /**
-     * switches the scene of the stage
-     * @param fxml the fxml file
-     */
-    private void switchScene(String fxml) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-            Stage stage = (Stage) exitBtn.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    } 
+
+    
+ 
     /**
      * Initializes the controller class.
      */

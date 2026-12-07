@@ -1,6 +1,5 @@
 package com.mycompany.kinetix;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.animation.Animation.Status;
@@ -9,10 +8,7 @@ import javafx.animation.ParallelTransition;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Group;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
@@ -21,10 +17,9 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.shape.Circle;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class LinearMomentumController implements Initializable {
+public class LinearMomentumController extends SimulationController {
 
     @FXML
     private GridPane buttonGrid;
@@ -65,8 +60,6 @@ public class LinearMomentumController implements Initializable {
     @FXML
     private Button resetBtn;
 
-    @FXML
-    private Button returnBtn;
 
     @FXML
     private BorderPane root;
@@ -146,8 +139,8 @@ public class LinearMomentumController implements Initializable {
     
     private Boolean postCollision;
     
-    @FXML
-    void startBtnPressed(ActionEvent event) {
+    @Override
+    public void play() {
         if ((velocityOne == 0 && velocityTwo == 0) || preCollisionTransition.getStatus() == Status.RUNNING || preCollisionTransition.getStatus() == Status.PAUSED || postCollisionTransition.getStatus() == Status.RUNNING || postCollisionTransition.getStatus() == Status.PAUSED) {
             return;
         }
@@ -171,8 +164,8 @@ public class LinearMomentumController implements Initializable {
         preCollisionTransition.play();
     }
     
-    @FXML
-    void pauseBtnPressed(ActionEvent event) {
+    @Override
+    public void pause() {
         if (postCollision == false && preCollisionTransition.getStatus() == Status.RUNNING) {
             preCollisionTransition.pause();
             pauseBtn.setText("Play");
@@ -188,8 +181,8 @@ public class LinearMomentumController implements Initializable {
         }
     }
     
-    @FXML
-    void resetBtnPressed(ActionEvent event) {
+    @Override
+    public void reset() {
         preCollisionTransition.stop();
         postCollisionTransition.stop();
         massOneSlider.setDisable(false);
@@ -207,25 +200,12 @@ public class LinearMomentumController implements Initializable {
         postCollision = false;
     }
     
-    @FXML
-    void returnBtnPressed(ActionEvent event) {
-        switchScene("selectpage.fxml");
+    @Override
+    protected String getParentPage() {
+        return "selectpage.fxml";
     }
+
     
-    /**
-     * switches the scene of the stage
-     * @param fxml the fxml file
-     */
-    public void switchScene(String fxml) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-            Stage stage = (Stage) returnBtn.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {

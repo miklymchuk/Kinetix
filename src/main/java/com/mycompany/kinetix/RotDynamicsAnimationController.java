@@ -4,15 +4,11 @@
  */
 package com.mycompany.kinetix;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.animation.AnimationTimer;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
@@ -23,16 +19,14 @@ import javafx.scene.shape.Arc;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.StrokeLineCap;
-import javafx.stage.Stage;
 
 /**
  * FXML Controller class
  *
  * @author Paul Djeudo
  */
-public class RotDynamicsAnimationController implements Initializable {
+public class RotDynamicsAnimationController extends SimulationController {
 
-    @FXML private Button returnBtn;
     @FXML private Label calculatedTorqueLabel;
     @FXML private Button pullBtn;
     @FXML private Button resetBtn;
@@ -78,6 +72,7 @@ public class RotDynamicsAnimationController implements Initializable {
     private double wheelAngle;
     private double pullElapsed;
     private long lastNanos;
+    private boolean paused = false;
 
     private final AnimationTimer timer = new AnimationTimer() {
         @Override
@@ -295,14 +290,27 @@ public class RotDynamicsAnimationController implements Initializable {
 
     // Handlers
 
-    @FXML
-    private void returnBtnPressed(ActionEvent event) {
+    @Override
+    protected void returnBtnPressed(ActionEvent event) {
         timer.stop();
-        switchScene("selectpage.fxml");
+        super.returnBtnPressed(event);
     }
 
-    @FXML
-    private void pullBtnPressed(ActionEvent event) {
+    @Override
+    protected String getParentPage() {
+        return "selectpage.fxml";
+    }
+
+
+    @Override
+    public void play() {
+        if (paused) {
+            paused = false;
+            lastNanos = 0;
+            timer.start();
+            return;
+        }
+
         double torque = computeTorque();
         if (torque <= 0) {
             return;
@@ -318,9 +326,17 @@ public class RotDynamicsAnimationController implements Initializable {
         timer.start();
     }
 
-    @FXML
-    private void resetBtnPressed(ActionEvent event) {
+    @Override
+    public void pause() {
         timer.stop();
+        paused = true;
+    }
+
+
+    @Override
+    public void reset() {
+        timer.stop();
+        paused = false;
         alpha = 0;
         omega = 0;
         wheelAngle = 0;
@@ -333,17 +349,6 @@ public class RotDynamicsAnimationController implements Initializable {
         radiusSlider.setValue(defaultRadius);
         forceSlider.setValue(defaultForce);
         angleSlider.setValue(defaultAngle);
-    }
-
-    public void switchScene(String fxml) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-            Stage stage = (Stage) returnBtn.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 
 }
