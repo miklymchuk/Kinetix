@@ -1,26 +1,23 @@
 package com.mycompany.kinetix;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Scene;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.stage.Stage;
 /**
- * FXML Controller class
+ * Controller for the page where the user chooses a 1D motion simulation
  *
- * @author Michael Klymchuk
+ * @author Daniel Savulescu
  */
-public class LinearMotionSelectionController implements Initializable {
+public class LinearMotionSelectionController extends PageController implements Initializable {
 
+    //FXML elements
     @FXML
     private BorderPane root;
     @FXML
@@ -34,43 +31,43 @@ public class LinearMotionSelectionController implements Initializable {
     @FXML
     private Button freeFallBtn;
     
+    /**
+     * goes back to the select page
+     *
+     * @param event the click on the return button
+     */
     @FXML
     void returnButtonPressed(ActionEvent event) {
-        switchScene("selectpage.fxml");
+        switchScene("selectpage.fxml", returnBtn);
     }
     
+    /**
+     * opens the car animation page
+     *
+     * @param event the click on the car animation button
+     */
     @FXML
     void carAnimationBtnPressed(ActionEvent event) {
-        switchScene("CarAnimation.fxml");
+        switchScene("CarAnimation.fxml", returnBtn);
     }
 
+    /**
+     * opens the free fall page
+     *
+     * @param event the click on the free fall button
+     */
     @FXML
     void freeFallButtonPressed(ActionEvent event) {
-        switchScene("freeFall.fxml");
+        switchScene("freeFall.fxml", returnBtn);
     }
-    
+
     /**
-     * switches the scene of the stage
-     * @param fxml the fxml file
-     */
-    public void switchScene(String fxml) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-            Stage stage = (Stage) returnBtn.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-    
-    /**
+     * does nothing, there is nothing to set up on this page
      *
-     * @param url
-     * @param rb
+     * @param url the location used to resolve relative paths
+     * @param rb the resources used to localize the root object
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
-    }    
+    }
 }

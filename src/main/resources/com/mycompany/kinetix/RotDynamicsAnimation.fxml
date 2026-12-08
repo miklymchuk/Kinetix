@@ -93,7 +93,7 @@
             <Slider fx:id="radiusSlider" majorTickUnit="0.1" max="0.8" min="0.2" minorTickCount="5" showTickMarks="true" styleClass="rot-slider" value="0.5" />
             <HBox alignment="CENTER" spacing="20.0">
                <children>
-                  <Button fx:id="pullBtn" mnemonicParsing="false" onAction="#pullBtnPressed" prefHeight="64.0" prefWidth="196.0" styleClass="rot-primary-button" text="Pull" />
+                  <Button fx:id="pullBtn" mnemonicParsing="false" onAction="#playBtnPressed" prefHeight="64.0" prefWidth="196.0" styleClass="rot-primary-button" text="Pull" />
                   <Button fx:id="resetBtn" mnemonicParsing="false" onAction="#resetBtnPressed" prefHeight="64.0" prefWidth="196.0" styleClass="rot-secondary-button" text="Reset" />
                </children>
             </HBox>

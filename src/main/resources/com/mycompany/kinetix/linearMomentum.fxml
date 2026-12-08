@@ -112,7 +112,7 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button fx:id="startBtn" mnemonicParsing="false" onAction="#startBtnPressed" prefWidth="150.0" text="Start">
+                  <Button fx:id="startBtn" mnemonicParsing="false" onAction="#playBtnPressed" prefWidth="150.0" text="Start">
                      <font>
                         <Font size="24.0" />
                      </font>
