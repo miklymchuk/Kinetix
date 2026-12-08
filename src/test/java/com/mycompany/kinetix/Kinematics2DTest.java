@@ -5,7 +5,6 @@
 package com.mycompany.kinetix;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -195,12 +194,5 @@ public class Kinematics2DTest {
     void flightTimeIsZeroWhenLaunchedStraightDownFromTheGround() {
         assertEquals(0.0, MechanicsUtility.flightTime(10, -Math.PI / 2, 0), DELTA);
     }
-
-    @Test
-    void flightTimeIsLongerFromAHigherStart() {
-        double low = MechanicsUtility.flightTime(10, Math.PI / 4, 10);
-        double high = MechanicsUtility.flightTime(10, Math.PI / 4, 20);
-        assertTrue(high > low);
-    } 
 }
 

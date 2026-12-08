@@ -1,76 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.Slider?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.effect.BoxBlur?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.RadialGradient?>
+<?import javafx.scene.paint.Stop?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Ellipse?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.FreeFallController">
+<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" styleClass="free-fall" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.FreeFallController">
    <right>
-      <VBox fx:id="fieldsBox" alignment="CENTER" prefHeight="200.0" prefWidth="400.0" spacing="25.0" BorderPane.alignment="CENTER">
+      <VBox fx:id="fieldsBox" alignment="CENTER" prefHeight="200.0" prefWidth="396.0" spacing="20.0" styleClass="free-fall-box" translateX="-10.0" translateY="-10.0" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="heightLbl" alignment="CENTER" prefHeight="141.0" prefWidth="405.0" text="Height:">
+            <Label fx:id="heightLbl" alignment="CENTER" prefHeight="141.0" prefWidth="405.0" text="Height:" textFill="WHITE">
                <font>
-                  <Font size="64.0" />
+                  <Font name="System Bold" size="64.0" />
                </font>
             </Label>
-            <HBox fx:id="heightSliderHBox" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
+            <HBox fx:id="heightSliderHBox" prefHeight="100.0" prefWidth="400.0" spacing="5.0">
                <children>
-                  <Slider fx:id="heightSlider" max="50.0" maxWidth="300.0" prefWidth="300.0" showTickLabels="true" showTickMarks="true" />
-                  <TextField fx:id="heightValue" prefHeight="25.0" prefWidth="50.0" />
+                  <Slider fx:id="heightSlider" max="50.0" maxWidth="300.0" prefWidth="300.0" showTickLabels="true" showTickMarks="true" styleClass="height-slider" />
+                  <Label fx:id="heightValue" text="Label" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
                </children>
             </HBox>
             <VBox fx:id="gravityVBox" alignment="CENTER" prefHeight="60.0" prefWidth="400.0">
                <children>
-                  <Label fx:id="gravityLbl" text="Choose the gravity of:">
+                  <Label fx:id="gravityLbl" text="Choose the gravity of:" textFill="WHITE">
                      <font>
-                        <Font size="36.0" />
+                        <Font name="System Bold" size="32.0" />
                      </font>
                   </Label>
-                  <RadioButton fx:id="earthRadioBtn" mnemonicParsing="false" selected="true" text="Earth">
+                  <RadioButton fx:id="earthRadioBtn" mnemonicParsing="false" selected="true" text="Earth" textFill="WHITE">
                      <font>
-                        <Font size="24.0" />
+                        <Font name="System Bold" size="24.0" />
                      </font>
                      <toggleGroup>
                         <ToggleGroup fx:id="gravityButtons" />
                      </toggleGroup>
                   </RadioButton>
-                  <RadioButton fx:id="moonRadioBtn" mnemonicParsing="false" text="The Moon" toggleGroup="$gravityButtons">
+                  <RadioButton fx:id="moonRadioBtn" mnemonicParsing="false" text="Moon" textFill="WHITE" toggleGroup="$gravityButtons" translateX="3.0">
                      <font>
-                        <Font size="24.0" />
+                        <Font name="System Bold" size="24.0" />
                      </font>
                   </RadioButton>
-                  <RadioButton fx:id="marsRadioBtn" mnemonicParsing="false" text="Mars" toggleGroup="$gravityButtons">
+                  <RadioButton fx:id="marsRadioBtn" mnemonicParsing="false" text="Mars" textFill="WHITE" toggleGroup="$gravityButtons" translateX="-2.0">
                      <font>
-                        <Font size="24.0" />
+                        <Font name="System Bold" size="24.0" />
                      </font>
                   </RadioButton>
                </children>
             </VBox>
-            <Button fx:id="startBtn" mnemonicParsing="false" onAction="#playBtnPressed" prefHeight="75.0" prefWidth="160.0" text="Start">
+            <Button fx:id="startBtn" mnemonicParsing="false" onAction="#startButtonPressed" prefHeight="75.0" prefWidth="160.0" styleClass="free-fall-button" text="Start">
                <font>
                   <Font size="36.0" />
                </font>
             </Button>
-            <Button fx:id="resetBtn" layoutX="80.0" layoutY="588.0" mnemonicParsing="false" onAction="#resetBtnPressed" prefHeight="75.0" prefWidth="160.0" text="Reset">
+            <Button fx:id="resetBtn" layoutX="80.0" layoutY="588.0" mnemonicParsing="false" onAction="#resetButtonPressed" prefHeight="75.0" prefWidth="160.0" styleClass="free-fall-button" text="Reset">
                <font>
                   <Font size="36.0" />
                </font>
             </Button>
-            <Button fx:id="returnBtn" layoutX="80.0" layoutY="664.0" mnemonicParsing="false" onAction="#returnBtnPressed" prefHeight="75.0" prefWidth="160.0" text="Return">
+            <Button fx:id="exitBtn" layoutX="80.0" layoutY="664.0" mnemonicParsing="false" onAction="#returnButtonPressed" prefHeight="75.0" prefWidth="160.0" styleClass="free-fall-button" text="Return">
                <font>
                   <Font size="36.0" />
                </font>
             </Button>
          </children>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
       </VBox>
    </right>
    <top>
@@ -78,17 +100,17 @@
          <children>
             <Label fx:id="heightInfo" text="Height: 0m">
                <font>
-                  <Font size="64.0" />
+                  <Font name="System Bold" size="64.0" />
                </font>
             </Label>
             <Label fx:id="velocityInfo" layoutX="10.0" layoutY="10.0" text="Velocity: 0m/s">
                <font>
-                  <Font size="64.0" />
+                  <Font name="System Bold" size="64.0" />
                </font>
             </Label>
             <Label fx:id="accelerationInfo" layoutX="251.0" layoutY="10.0" text="Acceleration: 0m/s²">
                <font>
-                  <Font size="64.0" />
+                  <Font name="System Bold" size="64.0" />
                </font>
             </Label>
          </children>
@@ -97,7 +119,152 @@
    <center>
       <Pane fx:id="simulationPane" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Circle fx:id="freeFallObject" centerX="760.0" centerY="630.0" radius="50.0" stroke="BLACK" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle11" fill="WHITE" layoutX="703.0" layoutY="292.0" radius="34.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle12" fill="WHITE" layoutX="663.0" layoutY="312.0" radius="34.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle9" fill="WHITE" layoutX="663.0" layoutY="271.0" radius="41.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle10" fill="WHITE" layoutX="629.0" layoutY="292.0" radius="34.0" stroke="WHITE" strokeType="INSIDE" />
+            <Polygon fx:id="marsMountains" fill="#d68127" layoutX="155.0" layoutY="641.0" points="-50.0, 40.0, 1329.0, 40.0, 1218.0, 7.5, 1121.0, -88.5, 1054.0, -49.5, 947.0, -151.5, 885.0, -88.5, 773.0, -235.5, 701.0, -169.5, 627.0, -267.5, 568.0, -194.5, 508.0, -295.0, 422.0, -151.5, 365.0, -243.5, 267.0, -94.5, 220.0, -194.5, 122.0, -151.5, 76.0, -49.5, 18.0, -110.5, -27.0, -60.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" visible="false" />
+            <Circle fx:id="freeFallObject" centerX="760.0" centerY="630.0" radius="50.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0">
+               <fill>
+                  <RadialGradient centerX="0.30662983425414364" centerY="0.2725118483412322" radius="0.5">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.24214181303977966" green="0.2869913578033447" blue="0.32894736528396606" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.08315058797597885" green="0.1271016150712967" blue="0.17105263471603394" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </RadialGradient>
+               </fill></Circle>
+            <Rectangle fx:id="building1" arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="560.0" layoutX="210.0" layoutY="120.0" stroke="BLACK" strokeType="INSIDE" width="290.0" />
+            <Rectangle fx:id="building1Window" arcHeight="5.0" arcWidth="5.0" height="550.0" layoutX="220.0" layoutY="130.0" stroke="BLACK" strokeType="INSIDE" width="270.0">
+               <fill>
+                  <LinearGradient endX="0.2369668246445498" endY="0.5165876777251185">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="1.0" green="1.0" blue="1.0" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.47685185074806213" green="0.7733024954795837" blue="1.0" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </fill>
+            </Rectangle>
+            <Line fx:id="hLine10" endX="268.0" layoutX="221.0" layoutY="630.0" />
+            <Line fx:id="hLine9" endX="268.0" layoutX="221.0" layoutY="580.0" />
+            <Line fx:id="hLine8" endX="268.0" layoutX="221.0" layoutY="530.0" />
+            <Line fx:id="hLine7" endX="268.0" layoutX="221.0" layoutY="480.0" />
+            <Line fx:id="hLine6" endX="268.0" layoutX="221.0" layoutY="430.0" />
+            <Line fx:id="hLine5" endX="268.0" layoutX="221.0" layoutY="380.0" />
+            <Line fx:id="hLine4" endX="268.0" layoutX="221.0" layoutY="330.0" />
+            <Line fx:id="hLine3" endX="268.0" layoutX="221.0" layoutY="280.0" />
+            <Line fx:id="hLine2" endX="268.0" layoutX="221.0" layoutY="230.0" />
+            <Line fx:id="hLine1" endX="268.0" layoutX="221.0" layoutY="180.0" />
+            <Line fx:id="vLine1" endY="650.0" layoutX="310.0" layoutY="31.0" startY="100.0" />
+            <Line fx:id="vLine2" endY="650.0" layoutX="400.0" layoutY="31.0" startY="100.0" />
+            <Rectangle fx:id="building2" arcHeight="5.0" arcWidth="5.0" fill="#c9cbcd" height="460.0" layoutX="1126.0" layoutY="220.0" stroke="BLACK" strokeType="INSIDE" width="200.0" />
+            <Rectangle fx:id="building2Window" arcHeight="5.0" arcWidth="5.0" height="450.0" layoutX="1136.0" layoutY="230.0" stroke="BLACK" strokeType="INSIDE" width="180.0">
+               <fill>
+                  <LinearGradient endX="0.2369668246445498" endY="0.5165876777251185">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="1.0" green="1.0" blue="1.0" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.47685185074806213" green="0.7733024954795837" blue="1.0" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </fill>
+            </Rectangle>
+            <Line fx:id="hLine18" endX="178.0" layoutX="1137.0" layoutY="630.0" />
+            <Line fx:id="hLine17" endX="178.0" layoutX="1137.0" layoutY="580.0" />
+            <Line fx:id="hLine16" endX="178.0" layoutX="1137.0" layoutY="530.0" />
+            <Line fx:id="hLine15" endX="178.0" layoutX="1137.0" layoutY="480.0" />
+            <Line fx:id="hLine14" endX="178.0" layoutX="1137.0" layoutY="430.0" />
+            <Line fx:id="hLine13" endX="178.0" layoutX="1137.0" layoutY="380.0" />
+            <Line fx:id="hLine12" endX="178.0" layoutX="1137.0" layoutY="330.0" />
+            <Line fx:id="hLine11" endX="178.0" layoutX="1137.0" layoutY="280.0" />
+            <Line fx:id="vLine3" endY="449.0" layoutX="1226.0" layoutY="231.0" />
+            <Circle fx:id="cloudCircle1" fill="WHITE" layoutX="885.0" layoutY="130.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle3" fill="WHITE" layoutX="920.0" layoutY="155.0" radius="35.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle2" fill="WHITE" layoutX="925.0" layoutY="105.0" radius="40.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle5" fill="WHITE" layoutX="965.0" layoutY="160.0" radius="40.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle4" fill="WHITE" layoutX="980.0" layoutY="91.0" radius="40.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle7" fill="WHITE" layoutX="1020.0" layoutY="145.0" radius="35.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle6" fill="WHITE" layoutX="1030.0" layoutY="105.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" />
+            <Circle fx:id="cloudCircle8" fill="WHITE" layoutX="1055.0" layoutY="131.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" />
+            <Group fx:id="earthObjectsGroup" />
+            <Rectangle fx:id="antenna1" arcHeight="5.0" arcWidth="5.0" height="75.0" layoutX="352.0" layoutY="45.0" stroke="BLACK" strokeType="INSIDE" width="6.0" />
+            <Ellipse fx:id="outerDish2" fill="WHITE" layoutX="370.0" layoutY="80.0" radiusX="15.0" radiusY="19.0" stroke="BLACK" strokeType="INSIDE" />
+            <Ellipse fx:id="outerDish1" fill="WHITE" layoutX="340.0" layoutY="91.0" radiusX="15.0" radiusY="19.0" stroke="BLACK" strokeType="INSIDE" />
+            <Ellipse fx:id="innerDish2" fill="#d0d0d0" layoutX="370.0" layoutY="80.0" radiusX="12.0" radiusY="15.0" stroke="BLACK" strokeType="INSIDE" />
+            <Ellipse fx:id="innerDish1" fill="#d0d0d0" layoutX="340.0" layoutY="91.0" radiusX="12.0" radiusY="15.0" stroke="BLACK" strokeType="INSIDE" />
+            <Rectangle fx:id="antenna2" arcHeight="5.0" arcWidth="5.0" height="75.0" layoutX="1224.0" layoutY="145.0" stroke="BLACK" strokeType="INSIDE" width="6.0" />
+            <Ellipse fx:id="outerDish3" fill="WHITE" layoutX="1211.0" layoutY="183.0" radiusX="15.0" radiusY="19.0" stroke="BLACK" strokeType="INSIDE" />
+            <Ellipse fx:id="innerDish3" fill="#d0d0d0" layoutX="1211.0" layoutY="183.0" radiusX="12.0" radiusY="15.0" stroke="BLACK" strokeType="INSIDE" />
+            <Ellipse fx:id="outerDish4" fill="WHITE" layoutX="1242.0" layoutY="198.0" radiusX="15.0" radiusY="19.0" stroke="BLACK" strokeType="INSIDE" />
+            <Ellipse fx:id="innerDish4" fill="#d0d0d0" layoutX="1242.0" layoutY="198.0" radiusX="12.0" radiusY="15.0" stroke="BLACK" strokeType="INSIDE" />
+            <ImageView fx:id="kinetixLogoView" fitHeight="223.0" fitWidth="209.0" layoutX="254.0" layoutY="145.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo.png" />
+               </image>
+            </ImageView>
+            <Rectangle fx:id="moonFlagpole" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="100.0" layoutX="54.0" layoutY="580.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="11.0" />
+            <Rectangle fx:id="moonFlag" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="60.0" layoutX="65.0" layoutY="580.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="90.0" />
+            <ImageView fx:id="moonFlagView" fitHeight="59.0" fitWidth="63.0" layoutX="80.0" layoutY="581.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo.png" />
+               </image>
+            </ImageView>
+            <Group fx:id="moonObjectsGroup" visible="false" />
+            <Circle fx:id="earth" layoutX="1085.0" layoutY="106.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
+               <fill>
+                  <RadialGradient centerX="0.26243093922651933" centerY="0.476303317535545" radius="0.5">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.5138888955116272" green="0.759113073348999" blue="0.9736841917037964" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.1568627506494522" green="0.5176470875740051" blue="0.8549019694328308" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </RadialGradient>
+               </fill></Circle>
+            <Circle fx:id="land1" fill="#319022" layoutX="1022.0" layoutY="61.0" radius="23.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Circle fx:id="land2" fill="#319022" layoutX="1010.0" layoutY="79.0" radius="19.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Circle fx:id="land3" fill="#319022" layoutX="1023.0" layoutY="130.0" radius="33.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Circle fx:id="land4" fill="#319022" layoutX="1045.0" layoutY="167.0" radius="27.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Circle fx:id="land5" fill="#319022" layoutX="1139.0" layoutY="88.0" radius="43.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Circle fx:id="land6" fill="#319022" layoutX="1143.0" layoutY="138.0" radius="33.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Circle fx:id="sun" fill="YELLOW" layoutX="98.0" layoutY="64.0" radius="59.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
+               <effect>
+                  <BoxBlur height="25.0" width="25.0" />
+               </effect>
+            </Circle>
+            <Ellipse fx:id="cloud1" fill="WHITE" layoutX="1031.0" layoutY="80.0" opacity="0.85" radiusX="14.0" radiusY="24.0" rotate="21.4" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Ellipse fx:id="cloud2" fill="WHITE" layoutX="1049.0" layoutY="140.0" opacity="0.85" radiusX="14.0" radiusY="14.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Ellipse fx:id="cloud3" fill="#ebebeb" layoutX="1058.0" layoutY="158.0" opacity="0.85" radiusX="10.0" radiusY="11.0" rotate="-29.4" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Ellipse fx:id="cloud4" fill="WHITE" layoutX="1134.0" layoutY="78.0" opacity="0.85" radiusX="22.0" radiusY="31.0" rotate="-21.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Ellipse fx:id="cloud5" fill="WHITE" layoutX="1157.0" layoutY="123.0" opacity="0.85" radiusX="21.0" radiusY="18.0" rotate="41.2" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
          </children>
       </Pane>
    </center>

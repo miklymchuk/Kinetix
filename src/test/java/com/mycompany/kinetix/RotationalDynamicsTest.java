@@ -91,6 +91,5 @@ public class RotationalDynamicsTest {
     @Test
     void angularAccelerationIsZeroWhenTorqueIsZero() {
         assertEquals(0.0, MechanicsUtility.angularAcceleration(0, 0.25), DELTA);
-    }
-    
+    } 
 }

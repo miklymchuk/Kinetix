@@ -322,9 +322,8 @@ public class RotDynamicsAnimationController extends SimulationController {
     }
 
     /**
-     * locks or unlocks the sliders and the pull button
-     *
-     * @param locked true to lock the controls, false to unlock them
+     * Disables input controls
+     * @param locked true to disable the controls, false to enable them again
      */
     private void setControlsLocked(boolean locked) {
         radiusSlider.setDisable(locked);

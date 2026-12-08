@@ -1,25 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.RadialGradient?>
+<?import javafx.scene.paint.Stop?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Ellipse?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.LinearMomentumController">
+<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" styleClass="linear-momentum" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.LinearMomentumController">
    <center>
       <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Circle fx:id="massOneCircle" fill="WHITE" layoutX="405.0" layoutY="285.0" radius="50.0" stroke="BLACK" strokeType="INSIDE" />
-            <Circle fx:id="massTwoCircle" fill="WHITE" layoutX="1465.0" layoutY="285.0" radius="50.0" stroke="BLACK" strokeType="INSIDE" />
+            <Ellipse fill="#a498f5" layoutX="914.0" layoutY="204.0" opacity="0.2" radiusX="510.0" radiusY="730.0" rotate="50.7" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Ellipse fill="#8980cd" layoutX="924.0" layoutY="220.0" opacity="0.1" radiusX="510.0" radiusY="730.0" rotate="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+            <Circle fx:id="massOneCircle" layoutX="405.0" layoutY="285.0" radius="50.0" stroke="BLACK" strokeType="INSIDE">
+               <fill>
+                  <RadialGradient centerX="0.6049723756906077" centerY="0.26303317535545023" radius="0.5">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.7137255072593689" green="0.6392157077789307" blue="1.0" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.48235294222831726" green="0.49803921580314636" blue="0.9215686321258545" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </RadialGradient>
+               </fill></Circle>
+            <Circle fx:id="massTwoCircle" layoutX="1465.0" layoutY="285.0" radius="50.0" stroke="BLACK" strokeType="INSIDE">
+               <fill>
+                  <RadialGradient centerX="0.6049723756906077" centerY="0.26303317535545023" radius="0.5">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.7137255072593689" green="0.6392157077789307" blue="1.0" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.48235294222831726" green="0.49803921580314636" blue="0.9215686321258545" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </RadialGradient>
+               </fill></Circle>
             <Label fx:id="massOneCircleLabel" alignment="CENTER" layoutX="355.0" layoutY="275.0" prefHeight="17.0" prefWidth="100.0" text="Mass: 1.0kg">
                <font>
                   <Font name="System Bold" size="15.0" />
@@ -32,6 +70,7 @@
             </Label>
             <Group fx:id="massOneGroup" />
             <Group fx:id="massTwoGroup" />
+            <Ellipse fill="#827cc6" layoutX="996.0" layoutY="560.0" opacity="0.15" radiusX="510.0" radiusY="1135.0" rotate="90.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
          </children></Pane>
    </center>
    <top>
@@ -50,59 +89,75 @@
          <children>
             <Label fx:id="massOneTitle" alignment="CENTER" prefHeight="30.0" prefWidth="795.0" text="Mass 1:" GridPane.rowIndex="1">
                <font>
-                  <Font size="20.0" />
+                  <Font name="System Bold" size="20.0" />
                </font>
             </Label>
             <Label fx:id="massTwoTitle" alignment="CENTER" prefHeight="17.0" prefWidth="639.0" text="Mass 2:" GridPane.columnIndex="1" GridPane.rowIndex="1">
                <font>
-                  <Font size="20.0" />
+                  <Font name="System Bold" size="20.0" />
                </font>
             </Label>
             <HBox fx:id="massSliderBoxOne" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.rowIndex="2">
                <children>
-                  <Label fx:id="massOneLabel" alignment="CENTER_RIGHT" prefWidth="70.0" text="Mass">
+                  <Label fx:id="massOneLabel" alignment="CENTER_RIGHT" prefHeight="30.0" prefWidth="80.0" text="Mass">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Slider fx:id="massOneSlider" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" value="1.0" />
-                  <TextField fx:id="massOneText" alignment="CENTER" maxWidth="50.0" prefWidth="50.0" />
+                  <Slider fx:id="massOneSlider" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" styleClass="momentum-slider" value="1.0" />
+                  <Label fx:id="massOneText" text="Label">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
                </children>
             </HBox>
             <HBox fx:id="velocitySliderBoxOne" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.rowIndex="3">
                <children>
-                  <Label fx:id="velocityOneLabel" alignment="CENTER_RIGHT" prefWidth="70.0" text="Velocity">
+                  <Label fx:id="velocityOneLabel" alignment="CENTER_RIGHT" prefHeight="30.0" prefWidth="80.0" text="Velocity">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Slider fx:id="velocityOneSlider" majorTickUnit="1.0" max="5.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" />
-                  <TextField fx:id="velocityOneText" alignment="CENTER" maxWidth="50.0" prefWidth="50.0" />
+                  <Slider fx:id="velocityOneSlider" majorTickUnit="1.0" max="5.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" styleClass="momentum-slider" />
+                  <Label fx:id="velocityOneText" text="Label">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
                </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
                <children>
-                  <Label fx:id="massTwoLabel" alignment="CENTER_RIGHT" prefWidth="70.0" text="Mass">
+                  <Label fx:id="massTwoLabel" alignment="CENTER_RIGHT" prefHeight="30.0" prefWidth="80.0" text="Mass">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Slider fx:id="massTwoSlider" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" value="1.0" />
-                  <TextField fx:id="massTwoText" alignment="CENTER" maxWidth="50.0" prefWidth="50.0" />
+                  <Slider fx:id="massTwoSlider" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" styleClass="momentum-slider" value="1.0" />
+                  <Label fx:id="massTwoText" text="Label">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
                </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
                <children>
-                  <Label fx:id="velocityTwoLabel" alignment="CENTER_RIGHT" prefWidth="70.0" text="Velocity">
+                  <Label fx:id="velocityTwoLabel" alignment="CENTER_RIGHT" prefHeight="30.0" prefWidth="80.0" text="Velocity">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Slider fx:id="velocityTwoSlider" majorTickUnit="1.0" max="5.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" />
-                  <TextField fx:id="velocityTwoText" alignment="CENTER" maxWidth="50.0" prefWidth="50.0" />
+                  <Slider fx:id="velocityTwoSlider" majorTickUnit="1.0" max="5.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" styleClass="momentum-slider" />
+                  <Label fx:id="velocityTwoText" text="Label">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
                </children>
             </HBox>
-            <GridPane fx:id="buttonGrid" prefHeight="55.0" prefWidth="633.0" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.rowSpan="2147483647">
+            <GridPane fx:id="buttonGrid" prefHeight="55.0" prefWidth="633.0" vgap="15.0" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.rowSpan="2147483647">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -112,22 +167,22 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button fx:id="startBtn" mnemonicParsing="false" onAction="#playBtnPressed" prefWidth="150.0" text="Start">
+                  <Button fx:id="startBtn" mnemonicParsing="false" onAction="#startBtnPressed" prefWidth="150.0" styleClass="momentum-button" text="Start">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Button fx:id="resetBtn" mnemonicParsing="false" onAction="#resetBtnPressed" prefWidth="150.0" text="Reset" GridPane.columnIndex="1">
+                  <Button fx:id="resetBtn" mnemonicParsing="false" onAction="#resetBtnPressed" prefWidth="150.0" styleClass="momentum-button" text="Reset" GridPane.columnIndex="1">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Button fx:id="pauseBtn" mnemonicParsing="false" onAction="#pauseBtnPressed" prefWidth="150.0" text="Pause" GridPane.rowIndex="1">
+                  <Button fx:id="pauseBtn" mnemonicParsing="false" onAction="#pauseBtnPressed" prefWidth="150.0" styleClass="momentum-button" text="Pause" GridPane.rowIndex="1">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Button fx:id="returnBtn" mnemonicParsing="false" onAction="#returnBtnPressed" prefWidth="150.0" text="Return" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <Button fx:id="returnBtn" mnemonicParsing="false" onAction="#returnBtnPressed" prefWidth="150.0" styleClass="momentum-button" text="Return" GridPane.columnIndex="1" GridPane.rowIndex="1">
                      <font>
                         <Font size="24.0" />
                      </font>
@@ -140,6 +195,9 @@
                </font>
             </Label>
          </children>
+         <BorderPane.margin>
+            <Insets top="10.0" />
+         </BorderPane.margin>
       </GridPane>
    </top>
 </BorderPane>
