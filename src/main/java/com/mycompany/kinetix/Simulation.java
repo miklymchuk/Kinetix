@@ -1,4 +1,4 @@
-package com.mycompany.kinetix.controller;
+package com.mycompany.kinetix;
 
 /**
  * The methods that every simulation page has to have, each page decides how it

@@ -1,5 +1,6 @@
 package com.mycompany.kinetix.controller;
 
+import com.mycompany.kinetix.Simulation;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
