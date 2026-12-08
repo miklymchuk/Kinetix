@@ -16,7 +16,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -39,7 +38,7 @@ public class LinearMomentumController implements Initializable {
     private Slider massOneSlider;
 
     @FXML
-    private TextField massOneText;
+    private Label massOneText;
 
     @FXML
     private Label massOneTitle;
@@ -54,7 +53,7 @@ public class LinearMomentumController implements Initializable {
     private Slider massTwoSlider;
 
     @FXML
-    private TextField massTwoText;
+    private Label massTwoText;
 
     @FXML
     private Label massTwoTitle;
@@ -84,7 +83,7 @@ public class LinearMomentumController implements Initializable {
     private Slider velocityOneSlider;
 
     @FXML
-    private TextField velocityOneText;
+    private Label velocityOneText;
 
     @FXML
     private HBox velocitySliderBoxOne;
@@ -96,7 +95,7 @@ public class LinearMomentumController implements Initializable {
     private Slider velocityTwoSlider;
 
     @FXML
-    private TextField velocityTwoText;
+    private Label velocityTwoText;
     
     @FXML
     private Circle massOneCircle;
@@ -299,7 +298,6 @@ public class LinearMomentumController implements Initializable {
         postCollision = false;
         
         massTwoGroup.translateXProperty().addListener(cl -> {
-            System.out.println(massTwoGroup.getTranslateX());
             if ((massOneCircle.getLayoutX() + massOneGroup.getTranslateX() + 100 > massTwoCircle.getLayoutX() + massTwoGroup.getTranslateX()) && postCollision == false) {
                 preCollisionTransition.stop();
                 double oldVelocityOne = velocityOne;
