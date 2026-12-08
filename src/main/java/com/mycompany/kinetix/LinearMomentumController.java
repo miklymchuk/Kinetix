@@ -1,6 +1,5 @@
 package com.mycompany.kinetix;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.animation.Animation.Status;
@@ -9,10 +8,7 @@ import javafx.animation.ParallelTransition;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Group;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
@@ -20,11 +16,17 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.shape.Circle;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class LinearMomentumController implements Initializable {
+/**
+ * controller for the linear momentum page, where two masses collide and
+ * bounce away using conservation of momentum
+ * 
+ * @author Michael Klymchuk
+ */
+public class LinearMomentumController extends SimulationController {
 
+    //FXML elements
     @FXML
     private GridPane buttonGrid;
 
@@ -64,8 +66,6 @@ public class LinearMomentumController implements Initializable {
     @FXML
     private Button resetBtn;
 
-    @FXML
-    private Button returnBtn;
 
     @FXML
     private BorderPane root;
@@ -115,6 +115,7 @@ public class LinearMomentumController implements Initializable {
     @FXML
     private Group massTwoGroup;
     
+    //Values of the two masses, taken from the sliders
     private double massOne;
     
     private double velocityOne;
@@ -131,29 +132,38 @@ public class LinearMomentumController implements Initializable {
     
     private double momentumTwo;
     
+    //Movement of the masses before the collision
     private TranslateTransition massOnePreCollisionTransition;
     
     private TranslateTransition massTwoPreCollisionTransition;
     
     private ParallelTransition preCollisionTransition;
     
+    //Movement of the masses after the collision
     private TranslateTransition massOnePostCollisionTransition;
     
     private TranslateTransition massTwoPostCollisionTransition;
     
     private ParallelTransition postCollisionTransition;
     
+    //Whether the masses already collided
     private Boolean postCollision;
     
-    @FXML
-    void startBtnPressed(ActionEvent event) {
+    /**
+     * starts the two masses moving towards each other
+     */
+    @Override
+    public void play() {
+        //Not starting if nothing moves or if the masses are already moving
         if ((velocityOne == 0 && velocityTwo == 0) || preCollisionTransition.getStatus() == Status.RUNNING || preCollisionTransition.getStatus() == Status.PAUSED || postCollisionTransition.getStatus() == Status.RUNNING || postCollisionTransition.getStatus() == Status.PAUSED) {
             return;
         }
         
+        //Calculating the momentum of each mass
         momentumOne = MechanicsUtility.momentum(massOne, velocityOne);
         momentumTwo = MechanicsUtility.momentum(massTwo, velocityTwo);
         
+        //Setting how long each mass takes to travel according to its speed
         massOneTime = MechanicsUtility.timeFromVelocity(20, velocityOne);
         massOnePreCollisionTransition.setDuration(Duration.seconds(massOneTime));
         
@@ -163,6 +173,7 @@ public class LinearMomentumController implements Initializable {
         }
         massTwoPreCollisionTransition.setDuration(Duration.seconds(massTwoTime));
         
+        //Locking the sliders while the masses move
         massOneSlider.setDisable(true);
         velocityOneSlider.setDisable(true);
         massTwoSlider.setDisable(true);
@@ -170,8 +181,12 @@ public class LinearMomentumController implements Initializable {
         preCollisionTransition.play();
     }
     
-    @FXML
-    void pauseBtnPressed(ActionEvent event) {
+    /**
+     * pauses the masses, or continues them if they were paused, and changes the text of the pause button
+     */
+    @Override
+    public void pause() {
+        //Pausing or continuing, depending on if the masses collided yet
         if (postCollision == false && preCollisionTransition.getStatus() == Status.RUNNING) {
             preCollisionTransition.pause();
             pauseBtn.setText("Play");
@@ -187,16 +202,23 @@ public class LinearMomentumController implements Initializable {
         }
     }
     
-    @FXML
-    void resetBtnPressed(ActionEvent event) {
+    /**
+     * puts the masses and the sliders back to the start
+     */
+    @Override
+    public void reset() {
+        //Stopping the masses
         preCollisionTransition.stop();
         postCollisionTransition.stop();
+
+        //Unlocking the sliders and putting the masses back
         massOneSlider.setDisable(false);
         velocityOneSlider.setDisable(false);
         massTwoSlider.setDisable(false);
         velocityTwoSlider.setDisable(false);
         massOneGroup.setTranslateX(0);
         massTwoGroup.setTranslateX(0);
+        //Getting the velocities from the sliders again, mass two moves to the left
         velocityOne = velocityOneSlider.getValue();
         velocityTwo = velocityTwoSlider.getValue();
         if (velocityTwo > 0) {
@@ -206,33 +228,31 @@ public class LinearMomentumController implements Initializable {
         postCollision = false;
     }
     
-    @FXML
-    void returnBtnPressed(ActionEvent event) {
-        switchScene("selectpage.fxml");
-    }
-    
     /**
-     * switches the scene of the stage
-     * @param fxml the fxml file
+     * gets the page the return button goes back to
+     *
+     * @return the fxml file of the select page
      */
-    public void switchScene(String fxml) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-            Stage stage = (Stage) returnBtn.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    @Override
+    protected String getParentPage() {
+        return "selectpage.fxml";
     }
-    
+
+    /**
+     * sets up the sliders, the masses and the collision detection
+     *
+     * @param url the location used to resolve relative paths
+     * @param rb the resources used to localize the root object
+     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        //Starting values
         massOne = 1;
         massTwo = 1;
         velocityOne = 0;
         velocityTwo = 0;
         
+        //Binding each slider to its text field and saving its value
         massOneText.textProperty().bind(massOneSlider.valueProperty().asString("%.1fkg"));
         massOneSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
             massOne = newValue.doubleValue();
@@ -272,9 +292,11 @@ public class LinearMomentumController implements Initializable {
             }
         });
         
+        //Putting each circle and its label together in a group
         massOneGroup.getChildren().addAll(massOneCircle, massOneCircleLabel);
         massTwoGroup.getChildren().addAll(massTwoCircle, massTwoCircleLabel);
         
+        //Building the movements, the duration is set when play is pressed
         massOnePreCollisionTransition = new TranslateTransition(Duration.ZERO, massOneGroup);
         massOnePreCollisionTransition.setToX(2000);
         massOnePreCollisionTransition.setInterpolator(Interpolator.LINEAR);
@@ -291,13 +313,16 @@ public class LinearMomentumController implements Initializable {
         massTwoPostCollisionTransition.setToX(-2000);
         massTwoPostCollisionTransition.setInterpolator(Interpolator.LINEAR);
         
+        //Playing the two masses together
         preCollisionTransition = new ParallelTransition();
         preCollisionTransition.getChildren().addAll(massOnePreCollisionTransition, massTwoPreCollisionTransition);
         postCollisionTransition = new ParallelTransition();
         postCollisionTransition.getChildren().addAll(massOnePostCollisionTransition, massTwoPostCollisionTransition);
         postCollision = false;
         
+        //Checking every frame if the masses touched
         massTwoGroup.translateXProperty().addListener(cl -> {
+            //Collision: calculating the final velocities and sending the masses away
             if ((massOneCircle.getLayoutX() + massOneGroup.getTranslateX() + 100 > massTwoCircle.getLayoutX() + massTwoGroup.getTranslateX()) && postCollision == false) {
                 preCollisionTransition.stop();
                 double oldVelocityOne = velocityOne;
@@ -313,6 +338,7 @@ public class LinearMomentumController implements Initializable {
                 postCollisionTransition.play();
             }
             
+            //End of the post collision movement: putting everything back to the start
             if (postCollisionTransition.getCurrentTime().toString().equals(massTwoPostCollisionTransition.getDuration().toString()) && postCollision == true) {
                 massOneSlider.setDisable(false);
                 velocityOneSlider.setDisable(false);
@@ -330,5 +356,5 @@ public class LinearMomentumController implements Initializable {
         });
         
         
-    }   
+    }
 }

@@ -1,48 +1,35 @@
 package com.mycompany.kinetix;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.stage.Stage;
 
 /**
- * FXML Main Menu controller class
+ * Controller for the main menu, where the user starts the app or exits it
  *
- * @author 2540408
+ * @author Daniel Savulescu
  */
-public class MainMenu implements Initializable {
+public class MainMenu extends PageController implements Initializable {
     
+    //FXML elements
     @FXML
     private Button startBtn;
     @FXML
     private Button exitBtn;
+
     /**
-     * Initializes the controller class.
+     * sets what the start and exit buttons do
+     *
+     * @param url the location used to resolve relative paths
+     * @param rb the resources used to localize the root object
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        startBtn.setOnAction(event -> switchScene("selectpage.fxml"));
+        //Start goes to the select page, exit closes the app
+        startBtn.setOnAction(event -> switchScene("selectpage.fxml", startBtn));
         exitBtn.setOnAction(event-> Platform.exit());
-    }    
-    
-    /**
-     * switches the scene of the stage
-     * @param fxml the fxml file
-     */
-    private void switchScene(String fxml) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-            Stage stage = (Stage) startBtn.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 }

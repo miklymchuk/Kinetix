@@ -1,15 +1,17 @@
 package com.mycompany.kinetix;
 
-import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.stage.Stage;
 
-public class SelectPageController {
+/**
+ * Controller for the page where the user chooses which topic to open
+ * 
+ * @author Paul Djeudo
+ */
+public class SelectPageController extends PageController {
 
+    //FXML elements
     @FXML
     private Button linMomentumButton;
 
@@ -25,43 +27,53 @@ public class SelectPageController {
     @FXML
     private Button returnButton;
     
+    /**
+     * opens the linear momentum page
+     *
+     * @param event the click on the linear momentum button
+     */
     @FXML
     void linMomentumButtonPressed(ActionEvent event) {
-        switchScene("linearMomentum.fxml");
+        switchScene("linearMomentum.fxml", returnButton);
     }
 
+    /**
+     * opens the page where the user chooses a 1D motion simulation
+     *
+     * @param event the click on the straight line motion button
+     */
     @FXML
     void linearMotionButtonPressed(ActionEvent event) {
-        switchScene("linearMotionSelection.fxml");
+        switchScene("linearMotionSelection.fxml", returnButton);
     }
 
+    /**
+     * opens the 2D kinematics page
+     *
+     * @param event the click on the projectile motion button
+     */
     @FXML
     void projectileMotionButtonPressed(ActionEvent event) {
-        switchScene("TwoDKinematics.fxml");
+        switchScene("TwoDKinematics.fxml", returnButton);
     }
 
+    /**
+     * opens the rotational dynamics page
+     *
+     * @param event the click on the rotational dynamics button
+     */
     @FXML
     void rotDynamicsButtonPressed(ActionEvent event) {
-         switchScene("RotDynamicsAnimation.fxml");
-    }
-    
-    @FXML
-    public void returnButtonPressed(ActionEvent event) {
-        switchScene("MainMenu.fxml");
+        switchScene("RotDynamicsAnimation.fxml", returnButton);
     }
     
     /**
-     * switches the scene of the stage
-     * @param fxml the FXML file
+     * goes back to the main menu
+     *
+     * @param event the click on the return button
      */
-    public void switchScene(String fxml) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-            Stage stage = (Stage) returnButton.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    @FXML
+    public void returnButtonPressed(ActionEvent event) {
+        switchScene("MainMenu.fxml", returnButton);
     }
 }

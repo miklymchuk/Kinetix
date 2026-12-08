@@ -3,34 +3,41 @@ import java.lang.Math;
 import javafx.animation.Interpolator;
 
 /**
+ * Static formulas for kinematics, momentum and rotational dynamics used by the
+ * simulations
  *
  * @author Daniel Savulescu
  */
 public class MechanicsUtility {
+    //Gravity of each planet in m/s²
     public static final double GRAVITY_CONSTANT = 9.81;
     public static final double MOON_GRAVITY_CONSTANT = 1.62;
     public static final double MARS_GRAVITY_CONSTANT = 3.72;
-    public static Interpolator accelerationInterpolator = new Interpolator() { //Custom interpolator
+
+    //Interpolator for an object that accelerates from rest: the distance covered grows with t²
+    public static Interpolator accelerationInterpolator = new Interpolator() {
         @Override
         protected double curve(double t) {
             return t * t;
         }
     };
     
+    /**
+     * creates the utility, every method is static so it is not needed
+     */
     public MechanicsUtility() {};
     /*
     Note: all measurements are in meters, meters per second, meters per second square, seconds, radians, kilograms, newtons,
     kilogram meter per second, newton meter, depending on the situation
     */
     
-    
     //1D Kinematics
     
     /**
      * calculates the final position of an object with a constant velocity
      * @param v the velocity
-     * @param a the time
-     * @return the time
+     * @param t the time
+     * @return the final position
      */
     public static double finalPosition(double v, double t) {
         return v * t;
@@ -135,6 +142,14 @@ public class MechanicsUtility {
         return Math.hypot(vx, vy);
     }
     
+    /**
+     * calculates how long a projectile stays in the air
+     *
+     * @param v the velocity
+     * @param angleRad the angle at which the projectile is launched
+     * @param startHeight the height the projectile starts from
+     * @return the flight time
+     */
     public static double flightTime(double v, double angleRad, double startHeight) {
         double vy = velocityY(v, angleRad);
         return (vy + Math.sqrt(vy * vy + 2 * GRAVITY_CONSTANT * startHeight)) / GRAVITY_CONSTANT;
@@ -176,5 +191,25 @@ public class MechanicsUtility {
      */
     public static double torque(double force, double radius, double angleRad) {
         return radius * force * Math.sin(angleRad);
+    }
+    
+    /**
+     * calculates the moment of inertia of a solid disk
+     * @param mass the mass of the disk
+     * @param radius the radius of the disk
+     * @return the moment of inertia of the disk
+     */
+    public static double diskMomentOfInertia(double mass, double radius) {
+        return 0.5 * mass * radius * radius;
+    }
+
+    /**
+     * calculates the angular acceleration of an object
+     * @param torque the net torque on the object
+     * @param momentOfInertia the moment of inertia of the object
+     * @return the angular acceleration of the object
+     */
+    public static double angularAcceleration(double torque, double momentOfInertia) {
+        return torque / momentOfInertia;
     }
 }

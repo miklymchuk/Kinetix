@@ -206,6 +206,229 @@
 
 .height-slider .track {
     -fx-background-color: #b3dcff;
+    -fx-background-color: #dfe3ff;
+}
+
+/*------------------------ Select Page (unit selection) -----------------------------------*/
+
+.select-title {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 60px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -kx-ink;
+    -fx-padding: 30 0 0 0;
+}
+
+/*------------------------ Rotational Dynamics Page ---------------------------------------*/
+
+/* Soft indigo gradient, same colors as the main menu */
+.rot-page {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -kx-bg-start, -kx-bg-end);
+}
+
+/* Frosted panels holding the sliders and the readouts */
+.rot-card {
+    -fx-background-color: rgba(255, 255, 255, 0.65);
+    -fx-background-radius: 22;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 22;
+    -fx-effect: dropshadow(gaussian, rgba(20, 16, 58, 0.15), 20, 0.1, 0, 6);
+}
+
+/* Text */
+.rot-title {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -kx-indigo;
+}
+
+.rot-label {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 22px;
+    -fx-text-fill: -kx-ink;
+}
+
+.rot-readout-name {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 22px;
+    -fx-text-fill: -kx-ink;
+}
+
+.rot-readout-value {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -kx-indigo;
+}
+
+/* Sliders */
+.rot-slider .track {
+    -fx-background-color: #c9cfff;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-padding: 4px;
+}
+
+.rot-slider .thumb {
+    -fx-background-color: linear-gradient(to bottom, -kx-indigo-light, -kx-indigo);
+    -fx-background-radius: 20;
+    -fx-background-insets: 0;
+    -fx-padding: 11px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(58, 31, 209, 0.40), 10, 0.15, 0, 3);
+}
+
+.rot-slider .thumb:hover {
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+    -fx-background-color: linear-gradient(to bottom, #7d63ff, -kx-indigo-light);
+}
+
+.rot-slider .thumb:pressed {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+    -fx-background-color: linear-gradient(to bottom, -kx-indigo, -kx-indigo-dark);
+}
+
+.rot-slider:focused .thumb {
+    -fx-background-insets: 0;
+}
+
+.rot-slider .axis {
+    -fx-tick-label-fill: -kx-ink;
+    -fx-tick-label-font-family: -kx-font-family;
+}
+
+.rot-slider .axis .axis-tick-mark {
+    -fx-stroke: -kx-indigo;
+}
+
+.rot-slider .axis .axis-minor-tick-mark {
+    -fx-stroke: -kx-indigo-light;
+}
+
+/* Buttons: primary = Start style, secondary = Exit style */
+.rot-primary-button {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+    -fx-background-color: linear-gradient(to bottom, -kx-indigo-light, -kx-indigo);
+    -fx-text-fill: white;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(58, 31, 209, 0.40), 22, 0.15, 0, 8);
+}
+
+.rot-primary-button:hover {
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+    -fx-background-color: linear-gradient(to bottom, #7d63ff, -kx-indigo-light);
+    -fx-effect: dropshadow(gaussian, rgba(58, 31, 209, 0.60), 30, 0.25, 0, 10);
+}
+
+.rot-primary-button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-background-color: linear-gradient(to bottom, -kx-indigo, -kx-indigo-dark);
+    -fx-effect: dropshadow(gaussian, rgba(58, 31, 209, 0.30), 12, 0.1, 0, 3);
+}
+
+.rot-secondary-button {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+    -fx-background-color: white;
+    -fx-border-color: -kx-indigo;
+    -fx-border-width: 3;
+    -fx-text-fill: -kx-indigo;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(20, 16, 58, 0.12), 14, 0.1, 0, 5);
+}
+
+.rot-secondary-button:hover {
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+    -fx-background-color: #eef0ff;
+    -fx-effect: dropshadow(gaussian, rgba(20, 16, 58, 0.22), 20, 0.15, 0, 7);
+}
+
+.rot-secondary-button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-background-color: #dfe3ff;
+}
+
+/* Pull and sliders are disabled while the animation runs */
+.rot-secondary-button:disabled {
+    -fx-opacity: 0.5;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+}
+
+
+/*------------------------ 2D Kinematics Page ---------------------------------------------*/
+
+.twod-page {
+    -fx-background-color: linear-gradient(to bottom, #7fb8ff 0%, #dcecff 75%, #f4f9ff 100%);
+}
+
+/* the ground is the bottom edge of this pane: a strip of grass the cannon and balls sit in.
+   Layers (top to bottom of the list): clear sky, a light blade line, then the grass body.
+   The insets are measured from the top of the 200px pane, so the grass is the bottom 16px. */
+.twod-ground {
+    -fx-background-color: transparent, #8fd45c, linear-gradient(to bottom, #5dbb3f, #2f7d27);
+    -fx-background-insets: 0, 184 0 0 0, 188 0 0 0;
+}
+
+/* The sun: a yellow disc with a soft glow around it */
+.twod-sun {
+    -fx-fill: #ffe56a;
+    -fx-effect: dropshadow(gaussian, rgba(255, 229, 106, 0.85), 90, 0.45, 0, 0);
+}
+
+/* Frosted panels holding the readouts and the sliders */
+.twod-card {
+    -fx-background-color: rgba(255, 255, 255, 0.65);
+    -fx-background-radius: 22;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 22;
+    -fx-effect: dropshadow(gaussian, rgba(20, 16, 58, 0.15), 20, 0.1, 0, 6);
+}
+
+/* Text */
+.twod-title {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -kx-indigo;
+}
+
+.twod-label {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 22px;
+    -fx-text-fill: -kx-ink;
+}
+
+.twod-readout {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -kx-indigo;
+}
+
+/* Sliders */
+.twod-slider .track {
+    -fx-background-color: #c9cfff;
     -fx-background-radius: 6;
     -fx-background-insets: 0;
     -fx-padding: 4px;
@@ -213,6 +436,12 @@
 
 .height-slider .thumb {
     -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-background-insets: 0;
+    -fx-padding: 11px;
+    -fx-cursor: hand;
+.twod-slider .thumb {
+    -fx-background-color: linear-gradient(to bottom, -kx-indigo-light, -kx-indigo);
     -fx-background-radius: 20;
     -fx-background-insets: 0;
     -fx-padding: 11px;
@@ -251,6 +480,42 @@
 .momentum-button {
     -fx-font-family: -kx-font-family;
     -fx-font-size: 24px;
+    -fx-effect: dropshadow(gaussian, rgba(58, 31, 209, 0.40), 10, 0.15, 0, 3);
+}
+
+.twod-slider .thumb:hover {
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+    -fx-background-color: linear-gradient(to bottom, #7d63ff, -kx-indigo-light);
+}
+
+.twod-slider .thumb:pressed {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+    -fx-background-color: linear-gradient(to bottom, -kx-indigo, -kx-indigo-dark);
+}
+
+.twod-slider:focused .thumb {
+    -fx-background-insets: 0;
+}
+
+.twod-slider .axis {
+    -fx-tick-label-fill: -kx-ink;
+    -fx-tick-label-font-family: -kx-font-family;
+}
+
+.twod-slider .axis .axis-tick-mark {
+    -fx-stroke: -kx-indigo;
+}
+
+.twod-slider .axis .axis-minor-tick-mark {
+    -fx-stroke: -kx-indigo-light;
+}
+
+/* Buttons: primary = Start style, secondary = Exit style */
+.twod-primary-button {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 26px;
     -fx-font-weight: bold;
     -fx-cursor: hand;
     -fx-background-radius: 22;
@@ -268,8 +533,20 @@
     -fx-background-color: linear-gradient(to bottom, #7d63ff, -kx-indigo-light);
     -fx-effect: dropshadow(gaussian, rgba(58, 31, 209, 0.60), 30, 0.25, 0, 10);
 }
+.twod-primary-button:hover {
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+    -fx-background-color: linear-gradient(to bottom, #7d63ff, -kx-indigo-light);
+    -fx-effect: dropshadow(gaussian, rgba(58, 31, 209, 0.60), 30, 0.25, 0, 10);
+}
 
 .momentum-button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-background-color: linear-gradient(to bottom, -kx-indigo, -kx-indigo-dark);
+    -fx-effect: dropshadow(gaussian, rgba(58, 31, 209, 0.30), 12, 0.1, 0, 3);
+}
+.twod-primary-button:pressed {
     -fx-scale-x: 0.98;
     -fx-scale-y: 0.98;
     -fx-background-color: linear-gradient(to bottom, -kx-indigo, -kx-indigo-dark);
@@ -319,3 +596,138 @@
     -fx-stroke: -kx-indigo;
 }
 
+.twod-secondary-button {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+    -fx-background-color: white;
+    -fx-border-color: -kx-indigo;
+    -fx-border-width: 3;
+    -fx-text-fill: -kx-indigo;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(20, 16, 58, 0.12), 14, 0.1, 0, 5);
+}
+
+.twod-secondary-button:hover {
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+    -fx-background-color: #eef0ff;
+    -fx-effect: dropshadow(gaussian, rgba(20, 16, 58, 0.22), 20, 0.15, 0, 7);
+}
+
+.twod-secondary-button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-background-color: #dfe3ff;
+}
+
+/* ===== Car Simulation page ===== */
+/* Buttons, title, cards and sliders reuse the twod- classes. */
+.car-page {
+    -fx-background-color: linear-gradient(to bottom, #070b24 0%, #141a4a 45%, #2b2a7a 80%, #4a3d9a 100%);
+}
+
+.car-page .twod-title {
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(140, 150, 255, 0.55), 18, 0.2, 0, 0);
+}
+
+.car-road {
+    -fx-fill: linear-gradient(to bottom, #3a3f52, #1c1f2b);
+    -fx-stroke: transparent;
+}
+
+/* City skyline: far layer is pale, near layer is darker with lit windows */
+.car-building-far {
+    -fx-background-color: #2a2f6b;
+    -fx-background-radius: 4 4 0 0;
+}
+
+.car-building-near {
+    -fx-background-color: #151a47;
+    -fx-background-radius: 4 4 0 0;
+    -fx-border-color: #232a6b;
+    -fx-border-width: 2 2 0 2;
+    -fx-border-radius: 4 4 0 0;
+}
+
+.car-window {
+    -fx-fill: #ffe98a;
+    -fx-arc-width: 3;
+    -fx-arc-height: 3;
+    -fx-effect: dropshadow(gaussian, rgba(255, 233, 138, 0.7), 8, 0.3, 0, 0);
+}
+
+/* Moon: give a Circle the style class car-moon */
+.car-moon {
+    -fx-fill: radial-gradient(center 40% 40%, radius 70%, #fffdf0, #e8e6d0);
+    -fx-effect: dropshadow(gaussian, rgba(230, 235, 255, 0.75), 70, 0.4, 0, 0);
+}
+
+/* Horn button (amber) with animated sound waves */
+.car-horn-button {
+    -fx-font-family: -kx-font-family;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+    -fx-background-color: linear-gradient(to bottom, #ffd84d, #f5a800);
+    -fx-text-fill: -kx-ink;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(245, 168, 0, 0.45), 22, 0.15, 0, 8);
+}
+
+.car-horn-button:hover {
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+    -fx-background-color: linear-gradient(to bottom, #ffe27a, #ffb914);
+    -fx-effect: dropshadow(gaussian, rgba(245, 168, 0, 0.70), 30, 0.25, 0, 10);
+}
+
+.car-horn-button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #f5a800, #d98c00);
+    -fx-effect: dropshadow(gaussian, rgba(245, 168, 0, 0.30), 12, 0.1, 0, 3);
+}
+
+.car-horn-icon {
+    -fx-fill: -kx-ink;
+    -fx-stroke: -kx-ink;
+    -fx-stroke-width: 1.5;
+    -fx-stroke-line-join: round;
+}
+
+.car-horn-shine {
+    -fx-fill: #fff6cc;
+}
+
+.car-horn-ring {
+    -fx-fill: #fff6cc;
+    -fx-stroke: -kx-ink;
+    -fx-stroke-width: 1.4;
+}
+
+.car-horn-wave {
+    -fx-fill: transparent;
+    -fx-stroke: -kx-ink;
+    -fx-stroke-width: 3;
+    -fx-stroke-line-cap: round;
+}
+
+/* Mountain range behind the grass: far = hazy blue, near = deeper blue, snow on the tall peaks */
+.twod-mountain-far {
+    -fx-fill: #a7bcea;
+}
+
+.twod-mountain-near {
+    -fx-fill: #7f9bd8;
+}
+
+.twod-snow {
+    -fx-fill: white;
+}
