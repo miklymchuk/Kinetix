@@ -385,8 +385,7 @@ public class RotDynamicsAnimationController extends SimulationController {
     }
 
     /**
-     * gets the page the return button goes back to
-     *
+     * gets the page the return button goes back to previous page (start page)
      * @return the fxml file of the select page
      */
     @Override
