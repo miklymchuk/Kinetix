@@ -31,7 +31,6 @@ public class MechanicsUtility {
     kilogram meter per second, newton meter, depending on the situation
     */
     
-    
     //1D Kinematics
     
     /**
@@ -213,5 +212,4 @@ public class MechanicsUtility {
     public static double angularAcceleration(double torque, double momentOfInertia) {
         return torque / momentOfInertia;
     }
-    
 }
