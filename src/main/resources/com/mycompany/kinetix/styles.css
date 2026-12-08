@@ -482,7 +482,15 @@
 .momentum-button {
     -fx-font-family: -kx-font-family;
     -fx-font-size: 24px;
-    -fx-effect: dropshadow(gaussian, rgba(58, 31, 209, 0.40), 10, 0.15, 0, 3);
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+    -fx-background-color: linear-gradient(to bottom, -kx-indigo-light, -kx-indigo);
+    -fx-text-fill: white;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(58, 31, 209, 0.40), 22, 0.15, 0, 8);
 }
 
 .twod-slider .thumb:hover {
