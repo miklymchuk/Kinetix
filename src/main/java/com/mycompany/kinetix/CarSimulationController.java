@@ -1,6 +1,5 @@
 package com.mycompany.kinetix;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.animation.Animation;
@@ -13,9 +12,6 @@ import javafx.animation.SequentialTransition;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
@@ -24,10 +20,14 @@ import javafx.scene.media.MediaPlayer;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Polygon;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class CarSimulationController implements Initializable {
+/**
+ * Controller for the car animation 
+ * 
+ * @author Daniel Savulescu
+ */
+public class CarSimulationController extends SimulationController {
 
     @FXML
     private Label accelerationSliderLabel;
@@ -43,8 +43,6 @@ public class CarSimulationController implements Initializable {
 
     @FXML
     private Button resetBtn;
-    
-    @FXML Button returnBtn;
 
     @FXML
     private Slider accelerationSlider;
@@ -68,9 +66,14 @@ public class CarSimulationController implements Initializable {
     private Arc hornWave3;
 
     private SequentialTransition hornAnimation;
-    
+
     private MediaPlayer beepSound;
 
+    /**
+     * plays the beep beep sound and the horn animation when the horn is clicked
+     *
+     * @param event the click on the horn button
+     */
     @FXML
     void hornBtnPressed(ActionEvent event) {
         if (beepSound != null) {
@@ -80,15 +83,21 @@ public class CarSimulationController implements Initializable {
         hornAnimation();
     }
 
-    @FXML
-    void pauseBtnPressed(ActionEvent event) {
+    /**
+     * pauses the car animation
+     */
+    @Override
+    public void pause() {
         if (movingCar != null) {
             movingCar.pause();
         }
     }
 
-    @FXML
-    void playBtnPressed(ActionEvent event) {
+    /**
+     * starts the car animation, or continues it if it was paused
+     */
+    @Override
+    public void play() {
         if (movingCar != null && movingCar.getStatus() == Animation.Status.RUNNING) {
             return;
         }
@@ -101,8 +110,11 @@ public class CarSimulationController implements Initializable {
         carMovement();
     }
 
-    @FXML
-    void resetBtnPressed(ActionEvent event) {
+    /**
+     * stops the car animation and puts it and its wheels back at the start
+     */
+    @Override
+    public void reset() {
         if (movingCar != null) {
             movingCar.stop();
         }
@@ -114,36 +126,57 @@ public class CarSimulationController implements Initializable {
         wheel2.setRotate(0);
         accelerationSlider.setDisable(false);
     }
-    
-    @FXML
-    void returnBtnPressed(ActionEvent event) {
-        switchScene("linearMotionSelection.fxml");
+
+    /**
+     * gets the page of the return button to go back to the 1D Kinematics selection
+     * page
+     *
+     * @return the fxml file of the 1D selection page
+     */
+    @Override
+    protected String getParentPage() {
+        return "linearMotionSelection.fxml";
     }
 
+    //Moving car animations
     private TranslateTransition movingCarBody = new TranslateTransition();
     private TranslateTransition movingWheel1 = new TranslateTransition();
     private TranslateTransition movingWheel2 = new TranslateTransition();
     private RotateTransition rotatingWheel1 = new RotateTransition();
     private RotateTransition rotatingWheel2 = new RotateTransition();
     private ParallelTransition movingCar;
+
+    //Distance/movement the car covers during the animation
     private double distance = 1900;
     private static final double PIXELS_PER_METER = 5;
 
+    /**
+     * Sets up the transitions of the car and its wheels and binds the
+     * acceleration label to the slider
+     *
+     * @param url the location
+     * @param rb the resources
+     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        //Building the car
         movingCarBody.setNode(carBody);
         movingWheel1.setNode(wheel1);
         movingWheel2.setNode(wheel2);
         rotatingWheel1.setNode(wheel1);
         rotatingWheel2.setNode(wheel2);
 
+        //Setting interpolators for the car's body
         movingCarBody.setInterpolator(MechanicsUtility.accelerationInterpolator);
         movingWheel1.setInterpolator(MechanicsUtility.accelerationInterpolator);
         movingWheel2.setInterpolator(MechanicsUtility.accelerationInterpolator);
         rotatingWheel1.setInterpolator(MechanicsUtility.accelerationInterpolator);
         rotatingWheel2.setInterpolator(MechanicsUtility.accelerationInterpolator);
-        
+
+        //Binding the acceleration slider to its allocated label
         accelerationSliderLabel.textProperty().bind(accelerationSlider.valueProperty().asString("%.1f m/s²"));
+
+        //Adding the beep beep sound
         //Source: https://youtu.be/pNoGHcIHzYo?si=6q5MYn2D-Qcicfs7
         URL soundLink = getClass().getResource("/com/mycompany/kinetix/sounds/carSound.mp3");
 
@@ -152,11 +185,12 @@ public class CarSimulationController implements Initializable {
             beepSound = new MediaPlayer(media);
         }
     }
-    
+
     /**
      * provides movement for the car and its components
      */
     public void carMovement() {
+        //Getting the slider chosen by the user
         double acceleration = accelerationSlider.getValue();
         if (acceleration <= 0) {
             return;
@@ -166,10 +200,12 @@ public class CarSimulationController implements Initializable {
             movingCar.stop();
         }
 
+        //Finding the values needed for the calculations
         double distanceInMeters = distance / PIXELS_PER_METER;
         double seconds = MechanicsUtility.time(distanceInMeters, acceleration);
         Duration time = Duration.seconds(seconds);
 
+        //Setting the values to the car body and wheels
         double startBodyX = carBody.getTranslateX();
         movingCarBody.setDuration(time);
         movingCarBody.setFromX(startBodyX);
@@ -193,12 +229,13 @@ public class CarSimulationController implements Initializable {
         rotatingWheel2.setFromAngle(wheel2.getRotate());
         rotatingWheel2.setByAngle(degrees);
 
+        //Setting the animations to the car
         movingCar = new ParallelTransition(movingCarBody, movingWheel1, movingWheel2, rotatingWheel1, rotatingWheel2);
         accelerationSlider.setDisable(true);
         movingCar.play();
         movingCar.setOnFinished(event -> accelerationSlider.setDisable(false));
     }
-    
+
     /**
      * plays the "beep beep" animation: the button pops and the sound waves
      * light up outward, twice, with a short gap in between
@@ -216,6 +253,7 @@ public class CarSimulationController implements Initializable {
 
     /**
      * one beep: the button pops and the three waves flash from inner to outer
+     *
      * @return the animation for a single beep
      */
     private ParallelTransition singleBeep() {
@@ -235,20 +273,5 @@ public class CarSimulationController implements Initializable {
             beep.getChildren().add(flash);
         }
         return beep;
-    }
-
-    /**
-     * switches the scene of the stage
-     * @param fxml the fxml file
-     */
-    public void switchScene(String fxml) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-            Stage stage = (Stage) returnBtn.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 }
