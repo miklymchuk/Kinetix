@@ -394,7 +394,6 @@ public class RotDynamicsAnimationController extends SimulationController {
         return "selectpage.fxml";
     }
 
-
     /**
      * pulls the rope and spins the wheel, or continues the spin if it was paused
      */
@@ -437,7 +436,6 @@ public class RotDynamicsAnimationController extends SimulationController {
         paused = true;
         pauseWheelSound();
     }
-
 
     /**
      * stops the wheel and puts the sliders back to their starting values
