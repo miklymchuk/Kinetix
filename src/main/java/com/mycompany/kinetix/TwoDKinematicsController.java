@@ -254,8 +254,8 @@ public class TwoDKinematicsController extends SimulationController {
         final double speed = ballVelocity;
         final double angleRad = Math.toRadians(angle);
 
-        //Finding how high the ball starts above the ground
-        double groundY = groundLevel.getHeight() > 0 ? groundLevel.getHeight() : groundLevel.getPrefHeight();
+        //Finding how high the ball starts above the base of the cannon, where it lands
+        double groundY = cannon.getLayoutY() + cannon.getHeight();
         final double startHeight = Math.max(0, (groundY - BALL_RADIUS - circle.getCenterY()) / PIXELS_PER_METER);
 
         final double flightTime = Math.max(0.01, MechanicsUtility.flightTime(speed, angleRad, startHeight));

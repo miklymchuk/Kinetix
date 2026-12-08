@@ -176,7 +176,6 @@ public class RotDynamicsAnimationController extends SimulationController {
      */
     private void buildRopeTexture() {
         for (Shape rope : new Shape[] { ropeLeft, ropeRight, ropeArc }) {
-            rope.setStyle("");
             rope.getStrokeDashArray().clear();
             rope.setStrokeLineCap(StrokeLineCap.ROUND);
         }

@@ -10,7 +10,7 @@ import javafx.stage.Stage;
  * The base class of every page, it holds the code every page needs so it does
  * not get copied into each controller
  * 
- * @author Michael Klymchuk
+ * @author Daniel Savulescu
  */
 public abstract class PageController {
 

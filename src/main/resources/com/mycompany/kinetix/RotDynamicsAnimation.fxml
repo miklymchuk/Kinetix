@@ -28,17 +28,17 @@
          <children>
             <Pane>
                <children>
-                  <Line fx:id="ropeLeft" endX="508.0" endY="382.0" startX="508.0" startY="775.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0" style="-fx-stroke-dash-array: 7;">
+                  <Line fx:id="ropeLeft" endX="508.0" endY="382.0" startX="508.0" startY="775.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0">
                      <effect>
                         <InnerShadow />
                      </effect>
                   </Line>
-                  <Line fx:id="ropeRight" endX="818.0" endY="382.0" startX="818.0" startY="775.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0" style="-fx-stroke-dash-array: 7;">
+                  <Line fx:id="ropeRight" endX="818.0" endY="382.0" startX="818.0" startY="775.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0">
                      <effect>
                         <InnerShadow />
                      </effect>
                   </Line>
-                  <Arc fx:id="ropeArc" centerX="663.0" centerY="386.0" fill="TRANSPARENT" length="180.0" radiusX="160.0" radiusY="160.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0" style="-fx-stroke-dash-array: 8;">
+                  <Arc fx:id="ropeArc" centerX="663.0" centerY="386.0" fill="TRANSPARENT" length="180.0" radiusX="160.0" radiusY="160.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0">
                      <effect>
                         <InnerShadow />
                      </effect>

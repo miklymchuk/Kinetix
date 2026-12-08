@@ -206,7 +206,28 @@
 
 .height-slider .track {
     -fx-background-color: #b3dcff;
-    -fx-background-color: #dfe3ff;
+}
+
+/* CSS for the Moon and Mars themes, switched on by FreeFallController */
+
+.free-fall-moon {
+    -fx-background-color: black;
+}
+
+.free-fall-mars {
+    -fx-background-color: linear-gradient(to bottom, #ff933a, #9a5c2f);
+}
+
+.free-fall-moon .free-fall-info {
+    -fx-text-fill: white;
+}
+
+.free-fall-moon .height-slider .track {
+    -fx-background-color: #f0f0f0;
+}
+
+.free-fall-mars .height-slider .track {
+    -fx-background-color: #ffeccf;
 }
 
 /*------------------------ Select Page (unit selection) -----------------------------------*/
