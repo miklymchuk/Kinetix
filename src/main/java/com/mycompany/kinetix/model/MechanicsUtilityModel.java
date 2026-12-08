@@ -1,4 +1,4 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.model;
 import java.lang.Math;
 import javafx.animation.Interpolator;
 
@@ -8,7 +8,7 @@ import javafx.animation.Interpolator;
  *
  * @author Daniel Savulescu
  */
-public class MechanicsUtility {
+public class MechanicsUtilityModel {
     //Gravity of each planet in m/s²
     public static final double GRAVITY_CONSTANT = 9.81;
     public static final double MOON_GRAVITY_CONSTANT = 1.62;
@@ -25,7 +25,7 @@ public class MechanicsUtility {
     /**
      * creates the utility, every method is static so it is not needed
      */
-    public MechanicsUtility() {};
+    public MechanicsUtilityModel() {};
     /*
     Note: all measurements are in meters, meters per second, meters per second square, seconds, radians, kilograms, newtons,
     kilogram meter per second, newton meter, depending on the situation

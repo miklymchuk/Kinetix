@@ -30,7 +30,7 @@ Physics formulas are easier to understand when you can see them in action. Kinet
 - Sliders (and text fields on some pages) for every input, with live readouts.
 - Play, pause and reset controls on the animated simulations.
 - Sound effects for the car horn and the cannon.
-- All physics formulas gathered in one shared class, `MechanicsUtility`, so the controllers only handle the interface.
+- All physics formulas gathered in one shared class, `MechanicsUtilityModel`, so the controllers only handle the interface.
 - Unit tests for the formulas.
  
 ---
@@ -69,18 +69,37 @@ mvn test
  
 You can also right-click a test class in NetBeans and choose **Test File**.
  
-## 3. Unit testing
+## 3. Project structure
+
+```
+src/main/java/com/mycompany/kinetix/
+    App.java                      starts the application
+    controller/                   Controllers: one per page, plus the shared base classes
+        PageController            base of every page (switching pages)
+        SimulationController      base of every simulation page (play, pause, reset, return)
+        Simulation                interface every simulation implements
+    model/
+        MechanicsUtilityModel     the physics formulas and constants
+src/main/resources/com/mycompany/kinetix/
+    *.fxml                        Views: the layout of each page
+    styles.css                    the shared CSS theme
+    sounds/, logo.png             audio and image assets
+src/test/java/com/mycompany/kinetix/model/
+    *Test.java                    JUnit tests of the formulas
+```
+
+## 4. Unit testing
  
-The controller methods that contain logic call methods from `MechanicsUtility`, so the unit tests target that class. There is one test class per module, covering normal cases, edge cases (zero values, negative directions, large values) and checks that the formulas agree with each other, such as conservation of momentum and energy in collisions.
+The controller methods that contain logic call methods from `MechanicsUtilityModel`, so the unit tests target that class. There is one test class per module, covering normal cases, edge cases (zero values, negative directions, large values) and checks that the formulas agree with each other, such as conservation of momentum and energy in collisions.
  
 ---
  
-## 4. Teamwork summary
+## 5. Teamwork summary
  
 | Team member | Contributions |
 |---|---|
-| **Daniel Savulescu** | Main menu and application setup; the shared visual theme (`styles.css`) and logo; the **Car** and **2D kinematics (projectile)** simulations, including the cannon animation; created `MechanicsUtility` with its constants and first formulas (including the projectile formulas), and the custom acceleration interpolator used by the animations. |
-| **Michael Klymchuk** | The **Free fall** simulation (height input and Earth/Moon/Mars gravity) and the **Linear momentum** simulation (two-object collision); the 1D motion selection page; the `time` formula and Javadoc for `MechanicsUtility`. |
-| **Paul Djeudo** | The "Select a Unit" page; the **Rotational dynamics** simulation: the wheel and rope animation, the sliders, the live torque and moment of inertia readouts, and its styling; the moment of inertia and angular acceleration formulas, and connecting the controller to `MechanicsUtility`; the **unit tests** for all four modules and the JUnit setup. |
+| **Daniel Savulescu** | Main menu and application setup; the shared visual theme (`styles.css`) and logo; the **Car** and **2D kinematics (projectile)** simulations, including the cannon animation; created `MechanicsUtilityModel` with its constants and first formulas (including the projectile formulas), and the custom acceleration interpolator used by the animations. |
+| **Michael Klymchuk** | The **Free fall** simulation (height input and Earth/Moon/Mars gravity) and the **Linear momentum** simulation (two-object collision); the 1D motion selection page; the `time` formula and Javadoc for `MechanicsUtilityModel`. |
+| **Paul Djeudo** | The "Select a Unit" page; the **Rotational dynamics** simulation: the wheel and rope animation, the sliders, the live torque and moment of inertia readouts, and its styling; the moment of inertia and angular acceleration formulas, and connecting the controller to `MechanicsUtilityModel`; the **unit tests** for all four modules and the JUnit setup. |
  
 Tasks, progress and deadlines were tracked on the [Trello board](https://trello.com/b/468zdAW0). Work was done on separate branches and merged into `master` through pull requests.

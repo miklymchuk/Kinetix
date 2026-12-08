@@ -1,4 +1,6 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
+
+import com.mycompany.kinetix.model.MechanicsUtilityModel;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -151,7 +153,7 @@ public class TwoDKinematicsController extends SimulationController {
      */
     @Override
     protected String getParentPage() {
-        return "selectpage.fxml";
+        return "SelectPage.fxml";
     }
 
     /**
@@ -258,11 +260,11 @@ public class TwoDKinematicsController extends SimulationController {
         double groundY = cannon.getLayoutY() + cannon.getHeight();
         final double startHeight = Math.max(0, (groundY - BALL_RADIUS - circle.getCenterY()) / PIXELS_PER_METER);
 
-        final double flightTime = Math.max(0.01, MechanicsUtility.flightTime(speed, angleRad, startHeight));
+        final double flightTime = Math.max(0.01, MechanicsUtilityModel.flightTime(speed, angleRad, startHeight));
 
         //Moving the ball horizontally at a constant speed
         TranslateTransition transX = new TranslateTransition(Duration.seconds(flightTime), circle);
-        transX.setByX(MechanicsUtility.projectileX(speed, angleRad, flightTime) * PIXELS_PER_METER);
+        transX.setByX(MechanicsUtilityModel.projectileX(speed, angleRad, flightTime) * PIXELS_PER_METER);
         transX.setInterpolator(Interpolator.LINEAR);
 
         //Moving the ball vertically along the projectile curve
@@ -271,7 +273,7 @@ public class TwoDKinematicsController extends SimulationController {
         transY.setInterpolator(new Interpolator() {
             @Override
             protected double curve(double fraction) {
-                return MechanicsUtility.projectileY(speed, angleRad, fraction * flightTime);
+                return MechanicsUtilityModel.projectileY(speed, angleRad, fraction * flightTime);
             }
         });
 
@@ -316,14 +318,14 @@ public class TwoDKinematicsController extends SimulationController {
      */
     private void updateInfoLabels(double speed, double angleRad, double startHeight, double t) {
         //Getting the velocity components and the height at time t
-        double g = MechanicsUtility.GRAVITY_CONSTANT;
-        double vx = MechanicsUtility.velocityX(speed, angleRad);
-        double vy = MechanicsUtility.finalVelocity((MechanicsUtility.velocityY(speed, angleRad)), -g, t);
-        double h = startHeight + MechanicsUtility.projectileY(speed, angleRad, t);
+        double g = MechanicsUtilityModel.GRAVITY_CONSTANT;
+        double vx = MechanicsUtilityModel.velocityX(speed, angleRad);
+        double vy = MechanicsUtilityModel.finalVelocity((MechanicsUtilityModel.velocityY(speed, angleRad)), -g, t);
+        double h = startHeight + MechanicsUtilityModel.projectileY(speed, angleRad, t);
 
         //Showing the values
         height.setText(String.format("Height: %.1f m", Math.max(0, h)));
-        velocity.setText(String.format("Velocity: %.1f m/s", MechanicsUtility.speed(vx, vy)));
+        velocity.setText(String.format("Velocity: %.1f m/s", MechanicsUtilityModel.speed(vx, vy)));
         acceleration.setText("Acceleration: 9.8 m/s²");
     }
 

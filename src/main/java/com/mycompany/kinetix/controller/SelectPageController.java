@@ -1,4 +1,4 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -34,7 +34,7 @@ public class SelectPageController extends PageController {
      */
     @FXML
     void linMomentumButtonPressed(ActionEvent event) {
-        switchScene("linearMomentum.fxml", returnButton);
+        switchScene("LinearMomentum.fxml", returnButton);
     }
 
     /**
@@ -44,7 +44,7 @@ public class SelectPageController extends PageController {
      */
     @FXML
     void linearMotionButtonPressed(ActionEvent event) {
-        switchScene("linearMotionSelection.fxml", returnButton);
+        switchScene("LinearMotionSelection.fxml", returnButton);
     }
 
     /**

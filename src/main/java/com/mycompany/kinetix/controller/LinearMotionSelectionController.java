@@ -1,4 +1,4 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -38,7 +38,7 @@ public class LinearMotionSelectionController extends PageController implements I
      */
     @FXML
     void returnButtonPressed(ActionEvent event) {
-        switchScene("selectpage.fxml", returnBtn);
+        switchScene("SelectPage.fxml", returnBtn);
     }
     
     /**
@@ -58,7 +58,7 @@ public class LinearMotionSelectionController extends PageController implements I
      */
     @FXML
     void freeFallButtonPressed(ActionEvent event) {
-        switchScene("freeFall.fxml", returnBtn);
+        switchScene("FreeFall.fxml", returnBtn);
     }
 
     /**

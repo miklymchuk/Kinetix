@@ -1,4 +1,6 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
+
+import com.mycompany.kinetix.model.MechanicsUtilityModel;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -220,7 +222,7 @@ public class FreeFallController extends SimulationController {
     
     private double currentVelocity;
     
-    private double acceleration = MechanicsUtility.GRAVITY_CONSTANT;
+    private double acceleration = MechanicsUtilityModel.GRAVITY_CONSTANT;
     
     //The falling animation
     TranslateTransition animation = new TranslateTransition();
@@ -245,12 +247,12 @@ public class FreeFallController extends SimulationController {
         //Placing the object at the chosen height
         freeFallObject.setTranslateY(height * -10);
         //Dropping it with the fall time of the chosen gravity
-        time = MechanicsUtility.time(height, acceleration);
+        time = MechanicsUtilityModel.time(height, acceleration);
         animation.setNode(freeFallObject);
         animation.setDuration(Duration.seconds(time));
         animation.setFromY(freeFallObject.getTranslateY());
         animation.setToY(0);
-        animation.setInterpolator(MechanicsUtility.accelerationInterpolator);
+        animation.setInterpolator(MechanicsUtilityModel.accelerationInterpolator);
         animation.play();
     }
 
@@ -281,7 +283,7 @@ public class FreeFallController extends SimulationController {
      */
     @Override
     protected String getParentPage() {
-        return "linearMotionSelection.fxml";
+        return "LinearMotionSelection.fxml";
     }
 
     /**
@@ -344,8 +346,8 @@ public class FreeFallController extends SimulationController {
             heightInfo.setText("Height: " + currentHeightText + "m");
             
             //Velocity
-            currentTime = MechanicsUtility.time(height - currentHeight, acceleration);
-            currentVelocity = MechanicsUtility.finalVelocity(0, acceleration, currentTime);
+            currentTime = MechanicsUtilityModel.time(height - currentHeight, acceleration);
+            currentVelocity = MechanicsUtilityModel.finalVelocity(0, acceleration, currentTime);
             String currentVelocityText = "" + currentVelocity;
             if (currentVelocity >= 10) {
                 currentVelocityText = currentVelocityText.substring(0, 4);
@@ -368,7 +370,7 @@ public class FreeFallController extends SimulationController {
         //Changing the gravity and the theme when another planet is selected
         gravityButtons.selectedToggleProperty().addListener((ov, oldButton, newButton) -> {
             if (earthRadioBtn.isSelected()) {
-                acceleration = MechanicsUtility.GRAVITY_CONSTANT;
+                acceleration = MechanicsUtilityModel.GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(true);
                 moonObjectsGroup.setVisible(false);
                 sun.setVisible(true);
@@ -376,7 +378,7 @@ public class FreeFallController extends SimulationController {
                 applyTheme("");
                 freeFallObject.setStrokeWidth(0);
             } else if (moonRadioBtn.isSelected()) {
-                acceleration = MechanicsUtility.MOON_GRAVITY_CONSTANT;
+                acceleration = MechanicsUtilityModel.MOON_GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(false);
                 moonObjectsGroup.setVisible(true);
                 sun.setVisible(true);
@@ -384,7 +386,7 @@ public class FreeFallController extends SimulationController {
                 applyTheme("-moon");
                 freeFallObject.setStrokeWidth(2);
             } else {
-                acceleration = MechanicsUtility.MARS_GRAVITY_CONSTANT;
+                acceleration = MechanicsUtilityModel.MARS_GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(false);
                 moonObjectsGroup.setVisible(false);
                 marsMountains.setVisible(true);

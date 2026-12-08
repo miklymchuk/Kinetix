@@ -1,4 +1,4 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
 
 import java.io.IOException;
 import javafx.fxml.FXMLLoader;
@@ -22,7 +22,7 @@ public abstract class PageController {
      */
     protected void switchScene(String fxml, Node nodeOnThisPage) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mycompany/kinetix/" + fxml));
             Stage stage = (Stage) nodeOnThisPage.getScene().getWindow();
             stage.setScene(new Scene(loader.load()));
             stage.show();

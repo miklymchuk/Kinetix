@@ -1,4 +1,4 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -12,7 +12,7 @@ import javafx.scene.control.Button;
  *
  * @author Daniel Savulescu
  */
-public class MainMenu extends PageController implements Initializable {
+public class MainMenuController extends PageController implements Initializable {
     
     //FXML elements
     @FXML
@@ -29,7 +29,7 @@ public class MainMenu extends PageController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         //Start goes to the select page, exit closes the app
-        startBtn.setOnAction(event -> switchScene("selectpage.fxml", startBtn));
+        startBtn.setOnAction(event -> switchScene("SelectPage.fxml", startBtn));
         exitBtn.setOnAction(event-> Platform.exit());
     }
 }

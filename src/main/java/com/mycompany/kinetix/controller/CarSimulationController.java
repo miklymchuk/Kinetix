@@ -1,4 +1,6 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
+
+import com.mycompany.kinetix.model.MechanicsUtilityModel;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -135,7 +137,7 @@ public class CarSimulationController extends SimulationController {
      */
     @Override
     protected String getParentPage() {
-        return "linearMotionSelection.fxml";
+        return "LinearMotionSelection.fxml";
     }
 
     //Moving car animations
@@ -167,11 +169,11 @@ public class CarSimulationController extends SimulationController {
         rotatingWheel2.setNode(wheel2);
 
         //Setting interpolators for the car's body
-        movingCarBody.setInterpolator(MechanicsUtility.accelerationInterpolator);
-        movingWheel1.setInterpolator(MechanicsUtility.accelerationInterpolator);
-        movingWheel2.setInterpolator(MechanicsUtility.accelerationInterpolator);
-        rotatingWheel1.setInterpolator(MechanicsUtility.accelerationInterpolator);
-        rotatingWheel2.setInterpolator(MechanicsUtility.accelerationInterpolator);
+        movingCarBody.setInterpolator(MechanicsUtilityModel.accelerationInterpolator);
+        movingWheel1.setInterpolator(MechanicsUtilityModel.accelerationInterpolator);
+        movingWheel2.setInterpolator(MechanicsUtilityModel.accelerationInterpolator);
+        rotatingWheel1.setInterpolator(MechanicsUtilityModel.accelerationInterpolator);
+        rotatingWheel2.setInterpolator(MechanicsUtilityModel.accelerationInterpolator);
 
         //Binding the acceleration slider to its allocated label
         accelerationSliderLabel.textProperty().bind(accelerationSlider.valueProperty().asString("%.1f m/s²"));
@@ -202,7 +204,7 @@ public class CarSimulationController extends SimulationController {
 
         //Finding the values needed for the calculations
         double distanceInMeters = distance / PIXELS_PER_METER;
-        double seconds = MechanicsUtility.time(distanceInMeters, acceleration);
+        double seconds = MechanicsUtilityModel.time(distanceInMeters, acceleration);
         Duration time = Duration.seconds(seconds);
 
         //Setting the values to the car body and wheels
