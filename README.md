@@ -69,51 +69,13 @@ mvn test
  
 You can also right-click a test class in NetBeans and choose **Test File**.
  
----
- 
-## 3. Project structure
- 
-The project follows the **MVC** pattern. Views are FXML files, each with a matching controller class. The shared physics logic lives in a model class.
- 
-```
-src/
-  main/
-    java/com/mycompany/kinetix/
-      App.java                          Application entry point
-      MainMenu.java                     Main menu
-      SelectPageController.java         "Select a Unit" page
-      LinearMotionSelectionController   Picks the car or free fall simulation
-      CarSimulationController.java      1D car simulation
-      FreeFallController.java           1D free fall simulation
-      TwoDKinematicsController.java     Projectile motion
-      LinearMomentumController.java     Two-object collision
-      RotDynamicsAnimationController    Rotational dynamics
-      MechanicsUtility.java             Shared physics formulas (model)
-    resources/com/mycompany/kinetix/
-      *.fxml                            One view per page
-      styles.css                        Shared stylesheet
-      sounds/                           Car horn and cannon sounds
-  test/
-    java/com/mycompany/kinetix/
-      Kinematics1DTest.java             1D kinematics formulas
-      Kinematics2DTest.java             Projectile formulas
-      LinearMomentumTest.java           Momentum and collision formulas
-      RotationalDynamicsTest.java       Torque, inertia, angular acceleration
-```
- 
-### Built with
- 
-Java 17, JavaFX 21, Maven, JUnit 6.
- 
----
- 
-## 4. Unit testing
+## 3. Unit testing
  
 The controller methods that contain logic call methods from `MechanicsUtility`, so the unit tests target that class. There is one test class per module, covering normal cases, edge cases (zero values, negative directions, large values) and checks that the formulas agree with each other, such as conservation of momentum and energy in collisions.
  
 ---
  
-## 5. Teamwork summary
+## 4. Teamwork summary
  
 | Team member | Contributions |
 |---|---|
