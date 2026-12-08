@@ -1,4 +1,6 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
+
+import com.mycompany.kinetix.model.MechanicsUtilityModel;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -164,14 +166,14 @@ public class LinearMomentumController extends SimulationController {
         }
         
         //Calculating the momentum of each mass
-        momentumOne = MechanicsUtility.momentum(massOne, velocityOne);
-        momentumTwo = MechanicsUtility.momentum(massTwo, velocityTwo);
+        momentumOne = MechanicsUtilityModel.momentum(massOne, velocityOne);
+        momentumTwo = MechanicsUtilityModel.momentum(massTwo, velocityTwo);
         
         //Setting how long each mass takes to travel according to its speed
-        massOneTime = MechanicsUtility.timeFromVelocity(20, velocityOne);
+        massOneTime = MechanicsUtilityModel.timeFromVelocity(20, velocityOne);
         massOnePreCollisionTransition.setDuration(Duration.seconds(massOneTime));
         
-        massTwoTime = MechanicsUtility.timeFromVelocity(20, velocityTwo);
+        massTwoTime = MechanicsUtilityModel.timeFromVelocity(20, velocityTwo);
         if (massTwoTime < 0) {
             massTwoTime*=-1;
         }
@@ -239,7 +241,7 @@ public class LinearMomentumController extends SimulationController {
      */
     @Override
     protected String getParentPage() {
-        return "selectpage.fxml";
+        return "SelectPage.fxml";
     }
 
     /**
@@ -338,12 +340,12 @@ public class LinearMomentumController extends SimulationController {
             if ((massOneCircle.getLayoutX() + massOneGroup.getTranslateX() + 100 > massTwoCircle.getLayoutX() + massTwoGroup.getTranslateX()) && postCollision == false) {
                 preCollisionTransition.stop();
                 double oldVelocityOne = velocityOne;
-                velocityOne = MechanicsUtility.finalVelocity(massOne, velocityOne, massTwo, velocityTwo, momentumTwo);
-                velocityTwo = MechanicsUtility.finalVelocity(massTwo, velocityTwo, massOne, oldVelocityOne, momentumOne);
+                velocityOne = MechanicsUtilityModel.finalVelocity(massOne, velocityOne, massTwo, velocityTwo, momentumTwo);
+                velocityTwo = MechanicsUtilityModel.finalVelocity(massTwo, velocityTwo, massOne, oldVelocityOne, momentumOne);
                 massOnePostCollisionTransition.setDuration(Duration.seconds(10));
                 massTwoPostCollisionTransition.setDuration(Duration.seconds(10));
-                double displacementOne = MechanicsUtility.finalPosition(velocityOne, 10) * 100;
-                double displacementTwo = MechanicsUtility.finalPosition(velocityTwo, 10) * 100;
+                double displacementOne = MechanicsUtilityModel.finalPosition(velocityOne, 10) * 100;
+                double displacementTwo = MechanicsUtilityModel.finalPosition(velocityTwo, 10) * 100;
                 massOnePostCollisionTransition.setToX(massOneGroup.getTranslateX() + displacementOne);
                 massTwoPostCollisionTransition.setToX(massTwoGroup.getTranslateX() + displacementTwo);
                 //Playing the collision sound from the start

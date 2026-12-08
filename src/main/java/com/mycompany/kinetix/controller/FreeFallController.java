@@ -1,4 +1,6 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
+
+import com.mycompany.kinetix.model.MechanicsUtilityModel;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -220,7 +222,7 @@ public class FreeFallController extends SimulationController {
     
     private double currentVelocity;
     
-    private double acceleration = MechanicsUtility.GRAVITY_CONSTANT;
+    private double acceleration = MechanicsUtilityModel.GRAVITY_CONSTANT;
     
     //The falling animation
     TranslateTransition animation = new TranslateTransition();
@@ -245,12 +247,12 @@ public class FreeFallController extends SimulationController {
         //Placing the object at the chosen height
         freeFallObject.setTranslateY(height * -10);
         //Dropping it with the fall time of the chosen gravity
-        time = MechanicsUtility.time(height, acceleration);
+        time = MechanicsUtilityModel.time(height, acceleration);
         animation.setNode(freeFallObject);
         animation.setDuration(Duration.seconds(time));
         animation.setFromY(freeFallObject.getTranslateY());
         animation.setToY(0);
-        animation.setInterpolator(MechanicsUtility.accelerationInterpolator);
+        animation.setInterpolator(MechanicsUtilityModel.accelerationInterpolator);
         animation.play();
     }
 
@@ -281,7 +283,7 @@ public class FreeFallController extends SimulationController {
      */
     @Override
     protected String getParentPage() {
-        return "linearMotionSelection.fxml";
+        return "LinearMotionSelection.fxml";
     }
 
     /**
@@ -344,8 +346,8 @@ public class FreeFallController extends SimulationController {
             heightInfo.setText("Height: " + currentHeightText + "m");
             
             //Velocity
-            currentTime = MechanicsUtility.time(height - currentHeight, acceleration);
-            currentVelocity = MechanicsUtility.finalVelocity(0, acceleration, currentTime);
+            currentTime = MechanicsUtilityModel.time(height - currentHeight, acceleration);
+            currentVelocity = MechanicsUtilityModel.finalVelocity(0, acceleration, currentTime);
             String currentVelocityText = "" + currentVelocity;
             if (currentVelocity >= 10) {
                 currentVelocityText = currentVelocityText.substring(0, 4);
@@ -360,69 +362,62 @@ public class FreeFallController extends SimulationController {
             accelerationInfo.setText("Acceleration: " + acceleration + "m/s²");
         });
         
-        //Changing the gravity when another planet is selected
+        //Giving the info labels their style class so the theme can color them
+        for (Label infoLabel : infoLabels) {
+            infoLabel.getStyleClass().add("free-fall-info");
+        }
+        
+        //Changing the gravity and the theme when another planet is selected
         gravityButtons.selectedToggleProperty().addListener((ov, oldButton, newButton) -> {
             if (earthRadioBtn.isSelected()) {
-                acceleration = MechanicsUtility.GRAVITY_CONSTANT;
+                acceleration = MechanicsUtilityModel.GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(true);
                 moonObjectsGroup.setVisible(false);
                 sun.setVisible(true);
                 marsMountains.setVisible(false);
-                root.setStyle("");
-                for (int a = 0; a < 3; a++) {
-                    buttons[a].getStyleClass().remove("free-fall-button-moon");
-                    buttons[a].getStyleClass().remove("free-fall-button-mars");
-                    buttons[a].getStyleClass().add("free-fall-button");
-                }              
-                fieldsBox.getStyleClass().remove("free-fall-box-moon");
-                fieldsBox.getStyleClass().remove("free-fall-box-mars");
-                fieldsBox.getStyleClass().add("free-fall-box");
-                for (int a = 0; a < 3; a++) {
-                    infoLabels[a].setStyle("");
-                }
-                heightSlider.lookup(".track").setStyle("-fx-background-color: #b3dcff;");
+                applyTheme("");
                 freeFallObject.setStrokeWidth(0);
             } else if (moonRadioBtn.isSelected()) {
-                acceleration = MechanicsUtility.MOON_GRAVITY_CONSTANT;
+                acceleration = MechanicsUtilityModel.MOON_GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(false);
                 moonObjectsGroup.setVisible(true);
                 sun.setVisible(true);
                 marsMountains.setVisible(false);
-                root.setStyle("-fx-background-color: black;");
-                for (int a = 0; a < 3; a++) {
-                    buttons[a].getStyleClass().remove("free-fall-button");
-                    buttons[a].getStyleClass().remove("free-fall-button-mars");
-                    buttons[a].getStyleClass().add("free-fall-button-moon");
-                }              
-                fieldsBox.getStyleClass().remove("free-fall-box");
-                fieldsBox.getStyleClass().remove("free-fall-box-mars");
-                fieldsBox.getStyleClass().add("free-fall-box-moon");
-                for (int a = 0; a < 3; a++) {
-                    infoLabels[a].setStyle("-fx-text-fill: white;");
-                }
-                heightSlider.lookup(".track").setStyle("-fx-background-color: #f0f0f0;");
+                applyTheme("-moon");
                 freeFallObject.setStrokeWidth(2);
             } else {
-                acceleration = MechanicsUtility.MARS_GRAVITY_CONSTANT;
+                acceleration = MechanicsUtilityModel.MARS_GRAVITY_CONSTANT;
                 earthObjectsGroup.setVisible(false);
                 moonObjectsGroup.setVisible(false);
                 marsMountains.setVisible(true);
                 sun.setVisible(false);
-                root.setStyle("-fx-background-color: linear-gradient(to bottom, #ff933a, #9a5c2f);");
-                for (int a = 0; a < 3; a++) {
-                    buttons[a].getStyleClass().remove("free-fall-button-moon");
-                    buttons[a].getStyleClass().remove("free-fall-button");
-                    buttons[a].getStyleClass().add("free-fall-button-mars");
-                }              
-                fieldsBox.getStyleClass().remove("free-fall-box-moon");
-                fieldsBox.getStyleClass().remove("free-fall-box");
-                fieldsBox.getStyleClass().add("free-fall-box-mars");
-                for (int a = 0; a < 3; a++) {
-                    infoLabels[a].setStyle("");
-                }
-                heightSlider.lookup(".track").setStyle("-fx-background-color: #ffeccf;");
+                applyTheme("-mars");
                 freeFallObject.setStrokeWidth(0);
             }
         });
+    }
+
+    /**
+     * switches the style classes of the page to the theme of a planet, the
+     * colors themselves are in styles.css
+     *
+     * @param suffix the end of the style class names: "" for earth, "-moon" or "-mars"
+     */
+    private void applyTheme(String suffix) {
+        //Page background
+        root.getStyleClass().removeAll("free-fall-moon", "free-fall-mars");
+        if (!suffix.isEmpty()) {
+            root.getStyleClass().add("free-fall" + suffix);
+        }
+        
+        //Buttons
+        for (Button button : buttons) {
+            button.getStyleClass().removeAll("free-fall-button", "free-fall-button-moon", "free-fall-button-mars");
+            button.getStyleClass().add("free-fall-button" + suffix);
+        }
+        
+        //Box holding the controls
+        fieldsBox.getStyleClass().removeAll("free-fall-box", "free-fall-box-moon", "free-fall-box-mars");
+        fieldsBox.getStyleClass().add("free-fall-box" + suffix);
     }
 }

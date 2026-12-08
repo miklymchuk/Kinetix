@@ -1,10 +1,10 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
 
 /**
  * The methods that every simulation page has to have, each page decides how it
  * does them
  * 
- * @author Paul Djeudo
+ * @author Daniel Savulescu
  */
 public interface Simulation {
 

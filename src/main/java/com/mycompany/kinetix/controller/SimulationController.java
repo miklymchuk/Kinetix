@@ -1,4 +1,4 @@
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

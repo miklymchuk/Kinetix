@@ -22,23 +22,23 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 
-<AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" styleClass="rot-page" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.RotDynamicsAnimationController">
+<AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="780.0" prefWidth="1920.0" styleClass="rot-page" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.kinetix.controller.RotDynamicsAnimationController">
    <children>
       <Pane>
          <children>
             <Pane>
                <children>
-                  <Line fx:id="ropeLeft" endX="508.0" endY="382.0" startX="508.0" startY="775.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0" style="-fx-stroke-dash-array: 7;">
+                  <Line fx:id="ropeLeft" endX="508.0" endY="382.0" startX="508.0" startY="775.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0">
                      <effect>
                         <InnerShadow />
                      </effect>
                   </Line>
-                  <Line fx:id="ropeRight" endX="818.0" endY="382.0" startX="818.0" startY="775.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0" style="-fx-stroke-dash-array: 7;">
+                  <Line fx:id="ropeRight" endX="818.0" endY="382.0" startX="818.0" startY="775.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0">
                      <effect>
                         <InnerShadow />
                      </effect>
                   </Line>
-                  <Arc fx:id="ropeArc" centerX="663.0" centerY="386.0" fill="TRANSPARENT" length="180.0" radiusX="160.0" radiusY="160.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0" style="-fx-stroke-dash-array: 8;">
+                  <Arc fx:id="ropeArc" centerX="663.0" centerY="386.0" fill="TRANSPARENT" length="180.0" radiusX="160.0" radiusY="160.0" stroke="#a67c52" strokeLineCap="ROUND" strokeWidth="10.0">
                      <effect>
                         <InnerShadow />
                      </effect>

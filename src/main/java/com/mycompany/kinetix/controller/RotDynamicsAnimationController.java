@@ -2,7 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
  */
-package com.mycompany.kinetix;
+package com.mycompany.kinetix.controller;
+
+import com.mycompany.kinetix.model.MechanicsUtilityModel;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -107,12 +109,12 @@ public class RotDynamicsAnimationController extends SimulationController {
             //Speeding up the wheel only while the rope is being pulled
             if (pullElapsed < PULL_DURATION_S) {
                 double step = Math.min(dt, PULL_DURATION_S - pullElapsed);
-                omega = MechanicsUtility.finalVelocity(omega, alpha, step);   // ω = ω₀ + αt
+                omega = MechanicsUtilityModel.finalVelocity(omega, alpha, step);   // ω = ω₀ + αt
                 pullElapsed += step;
             }
 
             //Turning the wheel and moving the rope marks with it
-            wheelAngle += MechanicsUtility.finalPosition(omega, dt);          // Δθ = ωt
+            wheelAngle += MechanicsUtilityModel.finalPosition(omega, dt);          // Δθ = ωt
             wheel.setRotate(-Math.toDegrees(wheelAngle) % 360.0);
             updateRopeMotion();
         }
@@ -176,7 +178,6 @@ public class RotDynamicsAnimationController extends SimulationController {
      */
     private void buildRopeTexture() {
         for (Shape rope : new Shape[] { ropeLeft, ropeRight, ropeArc }) {
-            rope.setStyle("");
             rope.getStrokeDashArray().clear();
             rope.setStrokeLineCap(StrokeLineCap.ROUND);
         }
@@ -301,7 +302,7 @@ public class RotDynamicsAnimationController extends SimulationController {
      * @return the torque of the spinning wheel
      */
     private double computeTorque() {
-        return MechanicsUtility.torque(forceSlider.getValue(), radiusSlider.getValue(),
+        return MechanicsUtilityModel.torque(forceSlider.getValue(), radiusSlider.getValue(),
                 Math.toRadians(angleSlider.getValue()));
     }
 
@@ -310,7 +311,7 @@ public class RotDynamicsAnimationController extends SimulationController {
      * @return the moment of inertia of the spinning wheel
      */
     private double computeInertia() {
-        return MechanicsUtility.diskMomentOfInertia(DISK_MASS_KG, radiusSlider.getValue());
+        return MechanicsUtilityModel.diskMomentOfInertia(DISK_MASS_KG, radiusSlider.getValue());
     }
 
     /**
@@ -390,7 +391,7 @@ public class RotDynamicsAnimationController extends SimulationController {
      */
     @Override
     protected String getParentPage() {
-        return "selectpage.fxml";
+        return "SelectPage.fxml";
     }
 
     /**
@@ -414,7 +415,7 @@ public class RotDynamicsAnimationController extends SimulationController {
         }
 
         //Calculating the angular acceleration and starting from rest
-        alpha = MechanicsUtility.angularAcceleration(torque, computeInertia());
+        alpha = MechanicsUtilityModel.angularAcceleration(torque, computeInertia());
         omega = 0;
         wheelAngle = 0;
         pullElapsed = 0;
