@@ -15,6 +15,8 @@ import javafx.scene.control.Slider;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.scene.shape.Circle;
 import javafx.util.Duration;
 
@@ -149,11 +151,13 @@ public class LinearMomentumController extends SimulationController {
     //Whether the masses already collided
     private Boolean postCollision;
     
+    private MediaPlayer collisionSound;
+    
     /**
      * starts the two masses moving towards each other
      */
     @Override
-    public void play() {
+    public void play() {       
         //Not starting if nothing moves or if the masses are already moving
         if ((velocityOne == 0 && velocityTwo == 0) || preCollisionTransition.getStatus() == Status.RUNNING || preCollisionTransition.getStatus() == Status.PAUSED || postCollisionTransition.getStatus() == Status.RUNNING || postCollisionTransition.getStatus() == Status.PAUSED) {
             return;
@@ -252,6 +256,14 @@ public class LinearMomentumController extends SimulationController {
         velocityOne = 0;
         velocityTwo = 0;
         
+        //Link to the sound: https://pixabay.com/sound-effects/search/pool%20ball/
+        URL soundLink = getClass().getResource("/com/mycompany/kinetix/sounds/collision.mp3");
+        
+        if (soundLink != null) {
+            Media media = new Media(soundLink.toExternalForm());
+            collisionSound = new MediaPlayer(media);
+        }
+        
         //Binding each slider to its text field and saving its value
         massOneText.textProperty().bind(massOneSlider.valueProperty().asString("%.1fkg"));
         massOneSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
@@ -334,6 +346,12 @@ public class LinearMomentumController extends SimulationController {
                 double displacementTwo = MechanicsUtility.finalPosition(velocityTwo, 10) * 100;
                 massOnePostCollisionTransition.setToX(massOneGroup.getTranslateX() + displacementOne);
                 massTwoPostCollisionTransition.setToX(massTwoGroup.getTranslateX() + displacementTwo);
+                //Playing the collision sound from the start
+                if (collisionSound != null) {
+                    collisionSound.stop();
+                    collisionSound.seek(Duration.ZERO);
+                    collisionSound.play();
+                }
                 postCollision = true;
                 postCollisionTransition.play();
             }

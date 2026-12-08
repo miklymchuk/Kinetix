@@ -385,15 +385,13 @@ public class RotDynamicsAnimationController extends SimulationController {
     }
 
     /**
-     * gets the page the return button goes back to
-     *
+     * gets the page the return button goes back to previous page (start page)
      * @return the fxml file of the select page
      */
     @Override
     protected String getParentPage() {
         return "selectpage.fxml";
     }
-
 
     /**
      * pulls the rope and spins the wheel, or continues the spin if it was paused
@@ -437,7 +435,6 @@ public class RotDynamicsAnimationController extends SimulationController {
         paused = true;
         pauseWheelSound();
     }
-
 
     /**
      * stops the wheel and puts the sliders back to their starting values

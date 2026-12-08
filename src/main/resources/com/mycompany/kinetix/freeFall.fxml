@@ -39,7 +39,7 @@
                   <Slider fx:id="heightSlider" max="50.0" maxWidth="300.0" prefWidth="300.0" showTickLabels="true" showTickMarks="true" styleClass="height-slider" />
                   <Label fx:id="heightValue" text="Label" textFill="WHITE">
                      <font>
-                        <Font name="System Bold" size="14.0" />
+                        <Font name="System Bold" size="12.0" />
                      </font>
                   </Label>
                </children>
