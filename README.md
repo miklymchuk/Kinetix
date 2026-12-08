@@ -45,29 +45,13 @@ Physics formulas are easier to understand when you can see them in action. Kinet
  
 JavaFX is downloaded by Maven automatically, so you do not need to install it separately.
  
-### Run from the command line
- 
-```bash
-git clone https://github.com/miklymchuk/Kinetix.git
-cd Kinetix
-mvn clean javafx:run
-```
- 
-The main menu opens. Click **Start**, choose a unit and pick a simulation.
- 
 ### Run from NetBeans
  
 1. Open the `Kinetix` folder as a Maven project (File > Open Project).
 2. Make sure the project uses a JDK 17 or newer (Project Properties > Build > Compile).
 3. Right-click the project and choose **Run**. The main class is `com.mycompany.kinetix.App`.
- 
-### Run the unit tests
- 
-```bash
-mvn test
-```
- 
-You can also right-click a test class in NetBeans and choose **Test File**.
+
+The main menu opens. Click **Start**, choose a unit and pick a simulation.
  
 ## 3. Project structure
 
