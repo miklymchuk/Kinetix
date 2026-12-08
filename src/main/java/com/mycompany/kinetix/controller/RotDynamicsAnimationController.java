@@ -391,7 +391,7 @@ public class RotDynamicsAnimationController extends SimulationController {
      */
     @Override
     protected String getParentPage() {
-        return "SelectPage.fxml";
+        return "SelectPageView.fxml";
     }
 
     /**

@@ -29,7 +29,7 @@ public class MainMenuController extends PageController implements Initializable 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         //Start goes to the select page, exit closes the app
-        startBtn.setOnAction(event -> switchScene("SelectPage.fxml", startBtn));
+        startBtn.setOnAction(event -> switchScene("SelectPageView.fxml", startBtn));
         exitBtn.setOnAction(event-> Platform.exit());
     }
 }
