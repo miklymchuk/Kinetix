@@ -11,12 +11,13 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 /**
- * FXML Controller class
+ * Controller for the page where the user chooses a 1D motion simulation
  *
- * @author Michael Klymchuk
+ * @author Daniel Savulescu
  */
 public class LinearMotionSelectionController extends PageController implements Initializable {
 
+    //FXML elements
     @FXML
     private BorderPane root;
     @FXML
@@ -30,29 +31,43 @@ public class LinearMotionSelectionController extends PageController implements I
     @FXML
     private Button freeFallBtn;
     
+    /**
+     * goes back to the select page
+     *
+     * @param event the click on the return button
+     */
     @FXML
     void returnButtonPressed(ActionEvent event) {
         switchScene("selectpage.fxml", returnBtn);
     }
     
+    /**
+     * opens the car animation page
+     *
+     * @param event the click on the car animation button
+     */
     @FXML
     void carAnimationBtnPressed(ActionEvent event) {
         switchScene("CarAnimation.fxml", returnBtn);
     }
 
+    /**
+     * opens the free fall page
+     *
+     * @param event the click on the free fall button
+     */
     @FXML
     void freeFallButtonPressed(ActionEvent event) {
         switchScene("freeFall.fxml", returnBtn);
     }
-    
-    
+
     /**
+     * does nothing, there is nothing to set up on this page
      *
-     * @param url
-     * @param rb
+     * @param url the location used to resolve relative paths
+     * @param rb the resources used to localize the root object
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
-    }    
+    }
 }

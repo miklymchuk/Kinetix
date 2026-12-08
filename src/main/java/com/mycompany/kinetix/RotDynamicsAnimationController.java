@@ -24,12 +24,14 @@ import javafx.scene.shape.StrokeLineCap;
 import javafx.util.Duration;
 
 /**
- * FXML Controller class
+ * Controller for the rotational dynamics page, where the user pulls a rope
+ * around a wheel and watches it spin from the torque
  *
  * @author Paul Djeudo
  */
 public class RotDynamicsAnimationController extends SimulationController {
 
+    //FXML elements
     @FXML private Label calculatedTorqueLabel;
     @FXML private Button pullBtn;
     @FXML private Button resetBtn;
@@ -59,6 +61,7 @@ public class RotDynamicsAnimationController extends SimulationController {
     private static final double WHEEL_BASE_PX = 152.0;
     private static final double PULL_ROPE_LENGTH_PX = 5000.0;
 
+    //Position and size of the wheel and rope in pixels
     private double centerX;
     private double centerY;
     private double ropeHalfStroke;
@@ -70,6 +73,7 @@ public class RotDynamicsAnimationController extends SimulationController {
     private double defaultAngle;
 
     // Animation state
+    //Angular acceleration, angular velocity and angle of the wheel, and the time of the pull
     private double alpha;
     private double omega;
     private double wheelAngle;
@@ -86,37 +90,51 @@ public class RotDynamicsAnimationController extends SimulationController {
     private AudioClip spinLoopSound;
     private PauseTransition loopHandoff;
 
+    //Updates the wheel every frame
     private final AnimationTimer timer = new AnimationTimer() {
         @Override
         public void handle(long now) {
+            //Skipping the first frame to get a starting time
             if (lastNanos == 0) {
                 lastNanos = now;
                 return;
             }
+            //Getting the time since the last frame, slowed down by the time scale
             double realDt = Math.min((now - lastNanos) / 1e9, 0.05);
             lastNanos = now;
             double dt = realDt * TIME_SCALE;
 
+            //Speeding up the wheel only while the rope is being pulled
             if (pullElapsed < PULL_DURATION_S) {
                 double step = Math.min(dt, PULL_DURATION_S - pullElapsed);
                 omega = MechanicsUtility.finalVelocity(omega, alpha, step);   // ω = ω₀ + αt
                 pullElapsed += step;
             }
 
+            //Turning the wheel and moving the rope marks with it
             wheelAngle += MechanicsUtility.finalPosition(omega, dt);          // Δθ = ωt
             wheel.setRotate(-Math.toDegrees(wheelAngle) % 360.0);
             updateRopeMotion();
         }
     };
 
+    /**
+     * sets up the wheel, the rope, the sound and the sliders
+     *
+     * @param url the location used to resolve relative paths
+     * @param rb the resources used to localize the root object
+     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        //Finding the center of the wheel
         centerX = wheel.getLayoutX() + WHEEL_BASE_PX;
         centerY = wheel.getLayoutY() + WHEEL_BASE_PX;
         ropeHalfStroke = ropeArc.getStrokeWidth() / 2.0;
 
         buildRopeTexture();
-
+        
+        //Loading the wheel sound
+        //Source: https://youtu.be/cLNeLAj89vA?si=Rkqu0vQS3C7D3k4R
         URL spinUpLink = getClass().getResource("/com/mycompany/kinetix/sounds/wheelSpinStart.wav");
         URL spinLoopLink = getClass().getResource("/com/mycompany/kinetix/sounds/wheelSpinLoop.wav");
         if (spinUpLink != null && spinLoopLink != null) {
@@ -128,10 +146,12 @@ public class RotDynamicsAnimationController extends SimulationController {
             loopHandoff.setOnFinished(e -> spinLoopSound.play());
         }
 
+        //Saving the starting slider values for reset
         defaultRadius = radiusSlider.getValue();
         defaultForce = forceSlider.getValue();
         defaultAngle = angleSlider.getValue();
 
+        //Resizing the wheel and rope when a slider moves
         radiusSlider.valueProperty().addListener((obs, oldVal, newVal) -> {
             applyRadius(newVal.doubleValue());
             updateReadouts();
@@ -144,11 +164,12 @@ public class RotDynamicsAnimationController extends SimulationController {
 
         forceSlider.valueProperty().addListener((obs, oldVal, newVal) -> updateReadouts());
 
+        //Showing the starting wheel and values
         applyRadius(radiusSlider.getValue());
         updateReadouts();
     }
 
-    // Rope visuals 
+    //Rope visuals
 
     /** 
      * Makes the base rope solid and adds a moving dark-mark layer on top. 
@@ -168,7 +189,7 @@ public class RotDynamicsAnimationController extends SimulationController {
         parent.getChildren().addAll(ropeLeftTex, ropeRightTex, ropeArcTex);
     }
 
-     /**
+    /**
      * Creates a dashed overlay line whose endpoints are bound to the base rope
      * line, so it follows any resize or re-angle.
      * @param base the solid rope line to mirror
@@ -229,7 +250,7 @@ public class RotDynamicsAnimationController extends SimulationController {
         ropeRightTex.setStrokeDashOffset(-s);
     }
 
-    // Geometry
+    //Geometry
 
     /**
      * Scales the wheel and repositions the rope so it hugs the wheel at every
@@ -273,7 +294,7 @@ public class RotDynamicsAnimationController extends SimulationController {
         ropeLeft.setStartY(contactY + PULL_ROPE_LENGTH_PX * Math.sin(theta));
     }
 
-    // Physics
+    //Physics
 
     /**
      * Calculates the torque of the spinning wheel.
@@ -301,8 +322,9 @@ public class RotDynamicsAnimationController extends SimulationController {
     }
 
     /**
-     * Disables input controls
-     * @param locked 
+     * locks or unlocks the sliders and the pull button
+     *
+     * @param locked true to lock the controls, false to unlock them
      */
     private void setControlsLocked(boolean locked) {
         radiusSlider.setDisable(locked);
@@ -311,8 +333,13 @@ public class RotDynamicsAnimationController extends SimulationController {
         pullBtn.setDisable(locked);
     }
 
-    // Handlers
+    //Handlers
 
+    /**
+     * stops the wheel and its sound before going back to the select page
+     *
+     * @param event the click on the return button
+     */
     @Override
     protected void returnBtnPressed(ActionEvent event) {
         timer.stop();
@@ -358,14 +385,23 @@ public class RotDynamicsAnimationController extends SimulationController {
         }
     }
 
+    /**
+     * gets the page the return button goes back to
+     *
+     * @return the fxml file of the select page
+     */
     @Override
     protected String getParentPage() {
         return "selectpage.fxml";
     }
 
 
+    /**
+     * pulls the rope and spins the wheel, or continues the spin if it was paused
+     */
     @Override
     public void play() {
+        //Continuing if it was paused
         if (paused) {
             paused = false;
             lastNanos = 0;
@@ -374,22 +410,28 @@ public class RotDynamicsAnimationController extends SimulationController {
             return;
         }
 
+        //Not spinning if there is no torque
         double torque = computeTorque();
         if (torque <= 0) {
             return;
         }
 
+        //Calculating the angular acceleration and starting from rest
         alpha = MechanicsUtility.angularAcceleration(torque, computeInertia());
         omega = 0;
         wheelAngle = 0;
         pullElapsed = 0;
         lastNanos = 0;
 
+        //Locking the controls and starting the wheel with its sound
         setControlsLocked(true);
         timer.start();
         startWheelSound();
     }
 
+    /**
+     * pauses the wheel and silences its sound
+     */
     @Override
     public void pause() {
         timer.stop();
@@ -398,11 +440,16 @@ public class RotDynamicsAnimationController extends SimulationController {
     }
 
 
+    /**
+     * stops the wheel and puts the sliders back to their starting values
+     */
     @Override
     public void reset() {
+        //Stopping the wheel and its sound
         timer.stop();
         paused = false;
         stopWheelSound();
+        //Putting the wheel and rope back
         alpha = 0;
         omega = 0;
         wheelAngle = 0;
@@ -411,10 +458,10 @@ public class RotDynamicsAnimationController extends SimulationController {
         wheel.setRotate(0);
         updateRopeMotion();
 
+        //Unlocking the controls and restoring the starting values
         setControlsLocked(false);
         radiusSlider.setValue(defaultRadius);
         forceSlider.setValue(defaultForce);
         angleSlider.setValue(defaultAngle);
     }
-
 }

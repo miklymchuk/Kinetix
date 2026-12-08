@@ -6,40 +6,63 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 
 /**
- * Base class for every simulation page (inheritance + abstraction).
- *
- * It owns the Return button and the Play / Pause / Reset button handlers.
- * The handlers only call the abstract methods of {@link Simulation}, and each
- * subclass supplies its own version (polymorphism): the same button click
- * moves a car on one page and fires cannon balls on another.
+ * The base class of every simulation page, it has the return, play, pause and
+ * reset buttons and calls the methods of Simulation, which each page does in
+ * its own way
+ * 
+ * @author Daniel Savulescu
  */
 public abstract class SimulationController extends PageController
         implements Initializable, Simulation {
 
-    /** the Return button, injected from the FXML of whichever page extends this class */
+    /**
+     * the return button, it comes from the fxml of the page
+     */
     @FXML
     protected Button returnBtn;
 
     /**
-     * @return the FXML file of the page the Return button goes back to
+     * gets the page the return button goes back to
+     *
+     * @return the fxml file of that page
      */
     protected abstract String getParentPage();
 
+    /**
+     * plays the simulation when the play button is pressed
+     *
+     * @param event the click on the play button
+     */
     @FXML
     protected void playBtnPressed(ActionEvent event) {
         play();
     }
 
+    /**
+     * pauses the simulation when the pause button is pressed
+     *
+     * @param event the click on the pause button
+     */
     @FXML
     protected void pauseBtnPressed(ActionEvent event) {
         pause();
     }
 
+    /**
+     * resets the simulation when the reset button is pressed
+     *
+     * @param event the click on the reset button
+     */
     @FXML
     protected void resetBtnPressed(ActionEvent event) {
         reset();
     }
 
+    /**
+     * goes back to the parent page when the return button is pressed
+     *
+     * @param event the click on the return button
+     */
     @FXML
     protected void returnBtnPressed(ActionEvent event) {
         switchScene(getParentPage(), returnBtn);

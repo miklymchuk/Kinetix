@@ -3,20 +3,28 @@ import java.lang.Math;
 import javafx.animation.Interpolator;
 
 /**
+ * Static formulas for kinematics, momentum and rotational dynamics used by the
+ * simulations
  *
  * @author Daniel Savulescu
  */
 public class MechanicsUtility {
+    //Gravity of each planet in m/s²
     public static final double GRAVITY_CONSTANT = 9.81;
     public static final double MOON_GRAVITY_CONSTANT = 1.62;
     public static final double MARS_GRAVITY_CONSTANT = 3.72;
-    public static Interpolator accelerationInterpolator = new Interpolator() { //Custom interpolator
+
+    //Interpolator for an object that accelerates from rest: the distance covered grows with t²
+    public static Interpolator accelerationInterpolator = new Interpolator() {
         @Override
         protected double curve(double t) {
             return t * t;
         }
     };
     
+    /**
+     * creates the utility, every method is static so it is not needed
+     */
     public MechanicsUtility() {};
     /*
     Note: all measurements are in meters, meters per second, meters per second square, seconds, radians, kilograms, newtons,
@@ -135,6 +143,14 @@ public class MechanicsUtility {
         return Math.hypot(vx, vy);
     }
     
+    /**
+     * calculates how long a projectile stays in the air
+     *
+     * @param v the velocity
+     * @param angleRad the angle at which the projectile is launched
+     * @param startHeight the height the projectile starts from
+     * @return the flight time
+     */
     public static double flightTime(double v, double angleRad, double startHeight) {
         double vy = velocityY(v, angleRad);
         return (vy + Math.sqrt(vy * vy + 2 * GRAVITY_CONSTANT * startHeight)) / GRAVITY_CONSTANT;

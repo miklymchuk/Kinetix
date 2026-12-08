@@ -22,6 +22,11 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Polygon;
 import javafx.util.Duration;
 
+/**
+ * Controller for the car animation 
+ * 
+ * @author Daniel Savulescu
+ */
 public class CarSimulationController extends SimulationController {
 
     @FXML
@@ -38,7 +43,6 @@ public class CarSimulationController extends SimulationController {
 
     @FXML
     private Button resetBtn;
-    
 
     @FXML
     private Slider accelerationSlider;
@@ -62,9 +66,14 @@ public class CarSimulationController extends SimulationController {
     private Arc hornWave3;
 
     private SequentialTransition hornAnimation;
-    
+
     private MediaPlayer beepSound;
 
+    /**
+     * plays the beep beep sound and the horn animation when the horn is clicked
+     *
+     * @param event the click on the horn button
+     */
     @FXML
     void hornBtnPressed(ActionEvent event) {
         if (beepSound != null) {
@@ -74,6 +83,9 @@ public class CarSimulationController extends SimulationController {
         hornAnimation();
     }
 
+    /**
+     * pauses the car animation
+     */
     @Override
     public void pause() {
         if (movingCar != null) {
@@ -81,6 +93,9 @@ public class CarSimulationController extends SimulationController {
         }
     }
 
+    /**
+     * starts the car animation, or continues it if it was paused
+     */
     @Override
     public void play() {
         if (movingCar != null && movingCar.getStatus() == Animation.Status.RUNNING) {
@@ -95,6 +110,9 @@ public class CarSimulationController extends SimulationController {
         carMovement();
     }
 
+    /**
+     * stops the car animation and puts it and its wheels back at the start
+     */
     @Override
     public void reset() {
         if (movingCar != null) {
@@ -109,35 +127,56 @@ public class CarSimulationController extends SimulationController {
         accelerationSlider.setDisable(false);
     }
 
+    /**
+     * gets the page of the return button to go back to the 1D Kinematics selection
+     * page
+     *
+     * @return the fxml file of the 1D selection page
+     */
     @Override
     protected String getParentPage() {
         return "linearMotionSelection.fxml";
     }
 
+    //Moving car animations
     private TranslateTransition movingCarBody = new TranslateTransition();
     private TranslateTransition movingWheel1 = new TranslateTransition();
     private TranslateTransition movingWheel2 = new TranslateTransition();
     private RotateTransition rotatingWheel1 = new RotateTransition();
     private RotateTransition rotatingWheel2 = new RotateTransition();
     private ParallelTransition movingCar;
+
+    //Distance/movement the car covers during the animation
     private double distance = 1900;
     private static final double PIXELS_PER_METER = 5;
 
+    /**
+     * Sets up the transitions of the car and its wheels and binds the
+     * acceleration label to the slider
+     *
+     * @param url the location
+     * @param rb the resources
+     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        //Building the car
         movingCarBody.setNode(carBody);
         movingWheel1.setNode(wheel1);
         movingWheel2.setNode(wheel2);
         rotatingWheel1.setNode(wheel1);
         rotatingWheel2.setNode(wheel2);
 
+        //Setting interpolators for the car's body
         movingCarBody.setInterpolator(MechanicsUtility.accelerationInterpolator);
         movingWheel1.setInterpolator(MechanicsUtility.accelerationInterpolator);
         movingWheel2.setInterpolator(MechanicsUtility.accelerationInterpolator);
         rotatingWheel1.setInterpolator(MechanicsUtility.accelerationInterpolator);
         rotatingWheel2.setInterpolator(MechanicsUtility.accelerationInterpolator);
-        
+
+        //Binding the acceleration slider to its allocated label
         accelerationSliderLabel.textProperty().bind(accelerationSlider.valueProperty().asString("%.1f m/s²"));
+
+        //Adding the beep beep sound
         //Source: https://youtu.be/pNoGHcIHzYo?si=6q5MYn2D-Qcicfs7
         URL soundLink = getClass().getResource("/com/mycompany/kinetix/sounds/carSound.mp3");
 
@@ -146,11 +185,12 @@ public class CarSimulationController extends SimulationController {
             beepSound = new MediaPlayer(media);
         }
     }
-    
+
     /**
      * provides movement for the car and its components
      */
     public void carMovement() {
+        //Getting the slider chosen by the user
         double acceleration = accelerationSlider.getValue();
         if (acceleration <= 0) {
             return;
@@ -160,10 +200,12 @@ public class CarSimulationController extends SimulationController {
             movingCar.stop();
         }
 
+        //Finding the values needed for the calculations
         double distanceInMeters = distance / PIXELS_PER_METER;
         double seconds = MechanicsUtility.time(distanceInMeters, acceleration);
         Duration time = Duration.seconds(seconds);
 
+        //Setting the values to the car body and wheels
         double startBodyX = carBody.getTranslateX();
         movingCarBody.setDuration(time);
         movingCarBody.setFromX(startBodyX);
@@ -187,12 +229,13 @@ public class CarSimulationController extends SimulationController {
         rotatingWheel2.setFromAngle(wheel2.getRotate());
         rotatingWheel2.setByAngle(degrees);
 
+        //Setting the animations to the car
         movingCar = new ParallelTransition(movingCarBody, movingWheel1, movingWheel2, rotatingWheel1, rotatingWheel2);
         accelerationSlider.setDisable(true);
         movingCar.play();
         movingCar.setOnFinished(event -> accelerationSlider.setDisable(false));
     }
-    
+
     /**
      * plays the "beep beep" animation: the button pops and the sound waves
      * light up outward, twice, with a short gap in between
@@ -210,6 +253,7 @@ public class CarSimulationController extends SimulationController {
 
     /**
      * one beep: the button pops and the three waves flash from inner to outer
+     *
      * @return the animation for a single beep
      */
     private ParallelTransition singleBeep() {

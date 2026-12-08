@@ -7,16 +7,17 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
- * Base class for every page of the app. It holds the code that every page
- * needs (changing to another page), so that code is written once and
- * inherited, not copy-pasted into each controller.
+ * The base class of every page, it holds the code every page needs so it does
+ * not get copied into each controller
+ * 
+ * @author Michael Klymchuk
  */
 public abstract class PageController {
 
     /**
      * switches the scene of the stage
      *
-     * @param fxml the FXML file of the page to show
+     * @param fxml the fxml file of the page to show
      * @param nodeOnThisPage any node of the current page, used to find the stage
      */
     protected void switchScene(String fxml, Node nodeOnThisPage) {

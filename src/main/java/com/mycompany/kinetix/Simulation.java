@@ -1,18 +1,25 @@
 package com.mycompany.kinetix;
 
 /**
- * Abstraction: what every simulation page can do, without saying HOW.
- * Each simulation (car, cannon, free fall, ...) decides for itself what
- * play, pause and reset actually mean.
+ * The methods that every simulation page has to have, each page decides how it
+ * does them
+ * 
+ * @author Paul Djeudo
  */
 public interface Simulation {
 
-    /** starts the simulation, or resumes it if it was paused */
+    /**
+     * starts the simulation, or continues it if it was paused
+     */
     void play();
 
-    /** freezes the simulation where it is */
+    /**
+     * pauses the simulation
+     */
     void pause();
 
-    /** puts the simulation back to its starting state */
+    /**
+     * puts the simulation back to the start
+     */
     void reset();
 }
