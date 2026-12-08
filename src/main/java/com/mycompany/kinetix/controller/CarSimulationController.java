@@ -137,7 +137,7 @@ public class CarSimulationController extends SimulationController {
      */
     @Override
     protected String getParentPage() {
-        return "LinearMotionSelection.fxml";
+        return "LinearMotionSelectionView.fxml";
     }
 
     //Moving car animations

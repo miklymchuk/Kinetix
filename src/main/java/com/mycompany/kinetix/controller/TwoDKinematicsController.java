@@ -153,7 +153,7 @@ public class TwoDKinematicsController extends SimulationController {
      */
     @Override
     protected String getParentPage() {
-        return "SelectPage.fxml";
+        return "SelectPageView.fxml";
     }
 
     /**

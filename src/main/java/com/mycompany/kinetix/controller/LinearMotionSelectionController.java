@@ -38,7 +38,7 @@ public class LinearMotionSelectionController extends PageController implements I
      */
     @FXML
     void returnButtonPressed(ActionEvent event) {
-        switchScene("SelectPage.fxml", returnBtn);
+        switchScene("SelectPageView.fxml", returnBtn);
     }
     
     /**
@@ -58,7 +58,7 @@ public class LinearMotionSelectionController extends PageController implements I
      */
     @FXML
     void freeFallButtonPressed(ActionEvent event) {
-        switchScene("FreeFall.fxml", returnBtn);
+        switchScene("FreeFallView.fxml", returnBtn);
     }
 
     /**

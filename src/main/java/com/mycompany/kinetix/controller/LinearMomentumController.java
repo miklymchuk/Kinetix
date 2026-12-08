@@ -241,7 +241,7 @@ public class LinearMomentumController extends SimulationController {
      */
     @Override
     protected String getParentPage() {
-        return "SelectPage.fxml";
+        return "SelectPageView.fxml";
     }
 
     /**

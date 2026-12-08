@@ -34,7 +34,7 @@ public class SelectPageController extends PageController {
      */
     @FXML
     void linMomentumButtonPressed(ActionEvent event) {
-        switchScene("LinearMomentum.fxml", returnButton);
+        switchScene("LinearMomentumView.fxml", returnButton);
     }
 
     /**
@@ -44,7 +44,7 @@ public class SelectPageController extends PageController {
      */
     @FXML
     void linearMotionButtonPressed(ActionEvent event) {
-        switchScene("LinearMotionSelection.fxml", returnButton);
+        switchScene("LinearMotionSelectionView.fxml", returnButton);
     }
 
     /**
