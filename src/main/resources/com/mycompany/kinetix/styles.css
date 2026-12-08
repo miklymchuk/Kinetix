@@ -440,6 +440,8 @@
     -fx-background-insets: 0;
     -fx-padding: 11px;
     -fx-cursor: hand;
+}
+
 .twod-slider .thumb {
     -fx-background-color: linear-gradient(to bottom, -kx-indigo-light, -kx-indigo);
     -fx-background-radius: 20;

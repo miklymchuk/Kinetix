@@ -133,6 +133,7 @@ public class TwoDKinematicsController extends SimulationController {
         });
         
         //Loading the cannon sound
+        //Source: https://youtu.be/ULw8_gmSq4g?si=SzDqGQeP7uPFGzAm
         URL soundLink = getClass().getResource("/com/mycompany/kinetix/sounds/cannonFire.mp3");
 
         if (soundLink != null) {
