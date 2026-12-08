@@ -4,12 +4,8 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.animation.Animation;
 import javafx.animation.TranslateTransition;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Group;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
@@ -27,11 +23,6 @@ import javafx.scene.shape.Ellipse;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
-import javafx.util.Duration;
-
-public class FreeFallController implements Initializable {
-    
 import javafx.util.Duration;
 
 /**
@@ -242,8 +233,6 @@ public class FreeFallController extends SimulationController {
     
     private Label[] infoLabels = new Label[3];
     
-    @FXML
-    private void startButtonPressed(ActionEvent event) {
     /**
      * drops the object, or continues the drop if it was paused
      */
@@ -305,7 +294,7 @@ public class FreeFallController extends SimulationController {
     public void initialize(URL url, ResourceBundle rb) {
         buttons[0] = startBtn;
         buttons[1] = resetBtn;
-        buttons[2] = exitBtn;
+        buttons[2] = returnBtn;
         
         infoLabels[0] = heightInfo;
         infoLabels[1] = velocityInfo;
@@ -319,8 +308,6 @@ public class FreeFallController extends SimulationController {
             bounceSound = new MediaPlayer(media);
         }
         
-        
-        heightValue.textProperty().bind(heightSlider.valueProperty().asString("%.1fm"));
         //Binding the height slider to its label and saving the chosen height
         heightValue.textProperty().bind(heightSlider.valueProperty().asString("%.1f m"));
         heightSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
@@ -345,9 +332,12 @@ public class FreeFallController extends SimulationController {
                 currentHeightText = currentHeightText.substring(0, 4);
             } else if (currentHeight == 0) {
                 currentHeightText = "0";
-                bounceSound.stop();
-                bounceSound.seek(Duration.ZERO);
-                bounceSound.play();
+                //Playing the bounce sound when the object reaches the ground
+                if (bounceSound != null) {
+                    bounceSound.stop();
+                    bounceSound.seek(Duration.ZERO);
+                    bounceSound.play();
+                }
             } else {
                 currentHeightText = currentHeightText.substring(0, 3);
             }

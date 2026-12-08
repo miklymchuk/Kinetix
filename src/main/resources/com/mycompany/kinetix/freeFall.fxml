@@ -71,17 +71,17 @@
                   </RadioButton>
                </children>
             </VBox>
-            <Button fx:id="startBtn" mnemonicParsing="false" onAction="#startButtonPressed" prefHeight="75.0" prefWidth="160.0" styleClass="free-fall-button" text="Start">
+            <Button fx:id="startBtn" mnemonicParsing="false" onAction="#playBtnPressed" prefHeight="75.0" prefWidth="160.0" styleClass="free-fall-button" text="Start">
                <font>
                   <Font size="36.0" />
                </font>
             </Button>
-            <Button fx:id="resetBtn" layoutX="80.0" layoutY="588.0" mnemonicParsing="false" onAction="#resetButtonPressed" prefHeight="75.0" prefWidth="160.0" styleClass="free-fall-button" text="Reset">
+            <Button fx:id="resetBtn" layoutX="80.0" layoutY="588.0" mnemonicParsing="false" onAction="#resetBtnPressed" prefHeight="75.0" prefWidth="160.0" styleClass="free-fall-button" text="Reset">
                <font>
                   <Font size="36.0" />
                </font>
             </Button>
-            <Button fx:id="exitBtn" layoutX="80.0" layoutY="664.0" mnemonicParsing="false" onAction="#returnButtonPressed" prefHeight="75.0" prefWidth="160.0" styleClass="free-fall-button" text="Return">
+            <Button fx:id="returnBtn" layoutX="80.0" layoutY="664.0" mnemonicParsing="false" onAction="#returnBtnPressed" prefHeight="75.0" prefWidth="160.0" styleClass="free-fall-button" text="Return">
                <font>
                   <Font size="36.0" />
                </font>
