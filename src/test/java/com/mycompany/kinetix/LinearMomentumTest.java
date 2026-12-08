@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Test;
  * @author Paul Djeudo
  */
 public class LinearMomentumTest {
-
     private static final double DELTA = 1e-9;
 
     // momentum(mass, velocity) 

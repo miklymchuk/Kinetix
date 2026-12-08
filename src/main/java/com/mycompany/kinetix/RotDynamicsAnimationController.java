@@ -284,7 +284,7 @@ public class RotDynamicsAnimationController implements Initializable {
 
     /**
      * Disables input controls
-     * @param locked 
+     * @param locked true to disable the controls, false to enable them again
      */
     private void setControlsLocked(boolean locked) {
         radiusSlider.setDisable(locked);
